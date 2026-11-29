@@ -3,206 +3,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gymi-Prep</title>
+<title>Gymi-Prep &middot; Vorbereitung auf die Gymi-Aufnahmepr&uuml;fung</title>
+<meta name="description" content="Leitf&auml;den, &Uuml;bungen und fr&uuml;here Aufnahmepr&uuml;fungen f&uuml;r Deutsch und Mathematik &ndash; Langgymnasium Kanton Z&uuml;rich und weitere Kantone.">
 <style>
   :root {
-    --bg: #faf8f5;
-    --panel: #ffffff;
-    --ink: #2b2420;
-    --ink-soft: #5c524a;
-    --accent: #8a4b2e;
-    --accent-soft: #c97b4a;
-    --line: #e7ddd1;
+    --bg: #faf8f5; --panel: #ffffff; --ink: #2b2420; --ink-soft: #5c524a;
+    --accent: #8a4b2e; --accent-soft: #c97b4a; --line: #e7ddd1;
+    --de: #2f6fb5; --ma: #2e9e6b;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #1c1814;
-      --panel: #26211c;
-      --ink: #f1ebe3;
-      --ink-soft: #c9bfb3;
-      --accent: #e0a179;
-      --accent-soft: #c97b4a;
-      --line: #3a332c;
+      --bg: #1c1814; --panel: #26211c; --ink: #f1ebe3; --ink-soft: #c9bfb3;
+      --accent: #e0a179; --accent-soft: #c97b4a; --line: #3a332c;
+      --de: #6aa6e8; --ma: #4cc58d;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #1c1814;
-    --panel: #26211c;
-    --ink: #f1ebe3;
-    --ink-soft: #c9bfb3;
-    --accent: #e0a179;
-    --accent-soft: #c97b4a;
-    --line: #3a332c;
+    --bg: #1c1814; --panel: #26211c; --ink: #f1ebe3; --ink-soft: #c9bfb3;
+    --accent: #e0a179; --accent-soft: #c97b4a; --line: #3a332c;
+    --de: #6aa6e8; --ma: #4cc58d;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Iowan Old Style", "Georgia", "Charter", serif;
-    line-height: 1.6;
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Iowan Old Style", Georgia, Charter, serif; line-height: 1.6; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 20px 80px; }
+
+  /* Hero */
+  .hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+  .eyebrow { font-family: var(--sans); text-transform: uppercase; letter-spacing: .12em; font-size: 12px;
+    color: var(--accent-soft); font-weight: 700; margin: 0 0 10px; }
+  h1 { font-size: 2.6em; line-height: 1.1; margin: 0 0 12px; }
+  .subtitle { color: var(--ink-soft); font-size: 1.1em; margin: 0; max-width: 560px; }
+  .stats { display: flex; gap: 10px; font-family: var(--sans); }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; text-align: center; min-width: 88px; }
+  .stat b { display: block; font-size: 1.5em; line-height: 1.1; color: var(--accent); }
+  .stat span { font-size: 12px; color: var(--ink-soft); }
+
+  /* Section headings */
+  .sec { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+  h2 { font-family: var(--sans); font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); margin: 0; }
+  .sec p { font-family: var(--sans); font-size: 13px; color: var(--ink-soft); margin: 0; }
+  section + section { margin-top: 48px; }
+
+  /* Subject cards */
+  .subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .subject { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 24px 24px 20px; display: flex; flex-direction: column; border-top: 5px solid var(--c);
+    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+  .subject:hover { box-shadow: 0 6px 22px rgba(0,0,0,.06); transform: translateY(-2px); }
+  .subject.de { --c: var(--de); } .subject.ma { --c: var(--ma); }
+  .subj-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0;
+    background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c);
+    font-family: var(--sans); font-weight: 800; font-size: 22px; }
+  .subject h3 { font-size: 1.6em; margin: 0; line-height: 1.15; }
+  .subject h3 a { text-decoration: none; }
+  .subject h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+  .count { font-family: var(--sans); font-size: 12.5px; color: var(--ink-soft); }
+  .subject p.desc { color: var(--ink-soft); margin: 4px 0 14px; font-size: .98em; }
+  .group { font-family: var(--sans); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin: 6px 0 6px; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .chip { position: relative; z-index: 1; font-family: var(--sans); font-size: 13px; text-decoration: none;
+    padding: 4px 11px; border-radius: 100px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    transition: border-color .12s, color .12s, background .12s; }
+  .chip:hover { border-color: var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 8%, var(--panel)); }
+  .chip.new::after { content: "neu"; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-left: 6px;
+    color: var(--accent); }
+  .cta { margin-top: auto; padding-top: 12px; font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--c); }
+
+  /* Canton grid */
+  .cantons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  a.canton { display: flex; flex-direction: column; gap: 10px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px; text-decoration: none; color: var(--ink);
+    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease; }
+  a.canton:hover { border-color: var(--accent-soft); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.06); }
+  .c-head { display: flex; align-items: center; gap: 12px; }
+  .flag { width: 40px; height: 40px; border-radius: 6px; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,.12); background: #fff; }
+  .c-name { font-weight: 700; font-size: 1.08em; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+  .c-kurz { font-family: var(--sans); font-size: 11.5px; color: var(--ink-soft); }
+  .c-rows { font-family: var(--sans); font-size: 12.5px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 3px; }
+  .c-rows span b { color: var(--ink); font-weight: 600; }
+  .tag { display: inline-block; font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: .04em;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 100px; margin-right: 4px; }
+  .tag.ma { background: color-mix(in srgb, var(--ma) 15%, transparent); color: var(--ma); }
+  .tag.de { background: color-mix(in srgb, var(--de) 15%, transparent); color: var(--de); }
+  .tag.zap { background: var(--accent); color: #fff; }
+  a.canton.featured { border-color: color-mix(in srgb, var(--accent-soft) 60%, var(--line)); }
+  .canton.soon { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    border: 1.5px dashed var(--line); border-radius: 14px; padding: 16px; color: var(--ink-soft);
+    font-family: var(--sans); font-size: 13px; }
+
+  .tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; font-family: var(--sans); font-size: 13.5px; }
+  .tip { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; color: var(--ink-soft); }
+  .tip b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 2px; }
+
+  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--sans);
+    font-size: 12px; color: var(--ink-soft); text-align: center; }
+
+  @media (max-width: 860px) { .cantons { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 720px) {
+    .subjects, .tips { grid-template-columns: 1fr; }
+    .cantons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    a.canton { padding: 12px; } .flag { width: 32px; height: 32px; } .c-head { gap: 9px; }
+    .c-name { font-size: 1em; } .sec { flex-direction: column; gap: 2px; }
+    h1 { font-size: 2em; }
+    .stats { width: 100%; } .stat { flex: 1; min-width: 0; }
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 16px 80px; }
-  .eyebrow {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-size: 12px;
-    color: var(--accent-soft);
-    font-weight: 700;
-    margin: 0 0 10px;
-  }
-  h1 { font-size: 2.1em; margin: 0 0 10px; }
-  .subtitle { color: var(--ink-soft); font-size: 1.05em; margin: 0 0 40px; }
-  .list { display: flex; flex-direction: column; gap: 14px; }
-  a.card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 20px 22px;
-    text-decoration: none;
-    color: var(--ink);
-    transition: border-color 0.15s ease, transform 0.15s ease;
-  }
-  a.card:hover {
-    border-color: var(--accent-soft);
-    transform: translateY(-1px);
-  }
-  a.card.disabled {
-    opacity: 0.45;
-    pointer-events: none;
-  }
-  .card-text .card-title {
-    font-size: 1.15em;
-    font-weight: 700;
-    margin: 0 0 4px;
-  }
-  .card-text .card-desc {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 13px;
-    color: var(--ink-soft);
-  }
-  .arrow {
-    font-size: 1.4em;
-    color: var(--accent-soft);
-    flex-shrink: 0;
-  }
-  .status {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 100px;
-    background: color-mix(in srgb, var(--accent-soft) 18%, transparent);
-    color: var(--accent);
-    margin-left: 10px;
-  }
-  footer {
-    margin-top: 60px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 12px;
-    color: var(--ink-soft);
-    text-align: center;
-  }
-  @media (max-width: 480px) {
-    h1 { font-size: 1.6em; }
-    a.card { padding: 16px; }
-  }
+  @media (max-width: 380px) { .cantons { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <p class="eyebrow">Kanton Z&uuml;rich &middot; Langgymnasium</p>
-  <h1>Gymi-Prep</h1>
-  <p class="subtitle">Materialien und Reviews f&uuml;r die Vorbereitung auf die ZAP-Aufnahmepr&uuml;fung.</p>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Langgymnasium &middot; Aufnahmepr&uuml;fung nach der 6. Klasse</p>
+      <h1>Gymi-Prep</h1>
+      <p class="subtitle">Leitf&auml;den mit Beispielen und &Uuml;bungen f&uuml;r Deutsch und Mathematik &ndash; und fr&uuml;here Aufnahmepr&uuml;fungen aus sieben Kantonen zum Trainieren.</p>
+    </div>
+    <div class="stats" aria-label="&Uuml;bersicht">
+      <div class="stat"><b>18</b><span>Leitf&auml;den</span></div>
+      <div class="stat"><b>79</b><span>Pr&uuml;fungen</span></div>
+      <div class="stat"><b>7</b><span>Kantone</span></div>
+    </div>
+  </header>
 
-  <div class="list">
-    <a class="card" href="deutsch/">
-      <div class="card-text">
-        <p class="card-title">Deutsch</p>
-        <p class="card-desc">Aufsatz, Aufsatz-Phrasen, Wortschatz &middot; Grammatik: Dativ &amp; Akkusativ, Nomen, Artikel &amp; Adjektive in allen vier F&auml;llen &middot; fr&uuml;here Pr&uuml;fungen Kantone Z&uuml;rich und Glarus</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
+  <section aria-labelledby="lernen">
+    <div class="sec"><h2 id="lernen">Lernen &amp; &Uuml;ben</h2><p>Tippe auf ein Thema, um direkt hinzuspringen</p></div>
+    <div class="subjects">
 
-    <a class="card" href="mathematik/">
-      <div class="card-text">
-        <p class="card-title">Mathematik</p>
-        <p class="card-desc">Leitf&auml;den mit Zeichnungen und &Uuml;bungen in 3 Stufen: Potenzen, Masseinheiten, Spiegelung, Drehung, Vergr&ouml;ssern, W&uuml;rfel kippen, Geometrie, Terme und Gleichungen, periodische Dezimalzahlen &middot; fr&uuml;here Pr&uuml;fungen Kantone Z&uuml;rich, Bern, Glarus, Thurgau, St.&nbsp;Gallen, Schaffhausen und Graub&uuml;nden</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
+      <article class="subject de">
+        <div class="subj-head">
+          <div class="icon" aria-hidden="true">Aa</div>
+          <div>
+            <h3><a href="deutsch/">Deutsch</a></h3>
+            <span class="count">7 Leitf&auml;den &middot; Pr&uuml;fungen ZH &amp; GL</span>
+          </div>
+        </div>
+        <p class="desc">Aufsatz schreiben, Wortschatz erweitern und Grammatik sicher anwenden.</p>
+        <p class="group">Aufsatz &amp; Wortschatz</p>
+        <div class="chips">
+          <a class="chip" href="aufsatz/">Aufsatz</a>
+          <a class="chip" href="aufsatz-phrasen/">Aufsatz-Phrasen</a>
+          <a class="chip" href="wortschatz/">Wortschatz</a>
+          <a class="chip new" href="wortfamilien/">Wortfamilien</a>
+        </div>
+        <p class="group">Grammatik</p>
+        <div class="chips">
+          <a class="chip new" href="artikel-der-die-das/">der, die, das</a>
+          <a class="chip" href="dativ-akkusativ/">Dativ &amp; Akkusativ</a>
+          <a class="chip" href="artikel-kasus/">Nomen, Artikel &amp; Adjektive</a>
+        </div>
+        <span class="cta">Alle Deutsch-Inhalte &rarr;</span>
+      </article>
 
-    <a class="card" href="zuerich/">
-      <div class="card-text">
-        <p class="card-title">Kanton Z&uuml;rich &middot; Fr&uuml;here Pr&uuml;fungen (ZAP)</p>
-        <p class="card-desc">Zentrale Aufnahmepr&uuml;fungen Langgymnasium: Mathematik 2007&ndash;2025 und Deutsch 2015&ndash;2025 (Sprachpr&uuml;fung mit Textblatt, Aufsatz) &mdash; als PDF ansehen und herunterladen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
+      <article class="subject ma">
+        <div class="subj-head">
+          <div class="icon" aria-hidden="true">&#8721;</div>
+          <div>
+            <h3><a href="mathematik/">Mathematik</a></h3>
+            <span class="count">11 Leitf&auml;den &middot; Pr&uuml;fungen aus 7 Kantonen</span>
+          </div>
+        </div>
+        <p class="desc">Jeder Leitfaden mit Zeichnungen, Tricks und &Uuml;bungen in drei Stufen &ndash; mit L&ouml;sungen.</p>
+        <p class="group">Zahlen, Algebra &amp; Sachrechnen</p>
+        <div class="chips">
+          <a class="chip" href="mathematik/potenzen/">Potenzen</a>
+          <a class="chip" href="mathematik/terme-gleichungen/">Terme &amp; Gleichungen</a>
+          <a class="chip" href="mathematik/periodische-dezimalzahlen/">Periodische Dezimalzahlen</a>
+          <a class="chip" href="mathematik/masseinheiten/">Masseinheiten</a>
+          <a class="chip new" href="mathematik/umgekehrt-proportional/">Umgekehrt proportional</a>
+        </div>
+        <p class="group">Geometrie</p>
+        <div class="chips">
+          <a class="chip" href="mathematik/geometrie/">Geometrie</a>
+          <a class="chip" href="mathematik/spiegelung/">Spiegelung</a>
+          <a class="chip" href="mathematik/drehung/">Drehung</a>
+          <a class="chip" href="mathematik/vergroessern/">Vergr&ouml;ssern</a>
+          <a class="chip" href="mathematik/wuerfel/">W&uuml;rfel kippen</a>
+          <a class="chip new" href="mathematik/wege-rahmen/">Wege &amp; Rahmen</a>
+        </div>
+        <span class="cta">Alle Mathematik-Inhalte &rarr;</span>
+      </article>
 
-    <a class="card" href="mathe-bern/">
-      <div class="card-text">
-        <p class="card-title">Kanton Bern &middot; Fr&uuml;here Pr&uuml;fungen</p>
-        <p class="card-desc">Aufnahmepr&uuml;fungen GYM1 2020&ndash;2026: Mathematik&nbsp;I &mdash; als PDF ansehen und herunterladen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
+    </div>
+  </section>
 
-    <a class="card" href="glarus/">
-      <div class="card-text">
-        <p class="card-title">Kanton Glarus &middot; Fr&uuml;here Pr&uuml;fungen</p>
-        <p class="card-desc">Aufnahmepr&uuml;fungen 1. Klasse 2019&ndash;2025: Mathematik und Deutsch (Sprachkunde mit Textblatt, Aufsatz) &mdash; als PDF ansehen und herunterladen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
+  <section aria-labelledby="pruefungen">
+    <div class="sec"><h2 id="pruefungen">Fr&uuml;here Pr&uuml;fungen</h2><p>Als PDF ansehen, ausdrucken und auf Zeit l&ouml;sen</p></div>
+    <div class="cantons">
 
-    <a class="card" href="thurgau/">
-      <div class="card-text">
-        <p class="card-title">Kanton Thurgau &middot; Fr&uuml;here Pr&uuml;fungen</p>
-        <p class="card-desc">Aufnahmepr&uuml;fungen Gymnasium 2016&ndash;2025: Mathematik (nur Aufgaben) &mdash; als PDF ansehen und herunterladen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
+      <a class="canton featured" href="zuerich/">
+        <div class="c-head"><img class="flag" src="assets/flags/zh.svg" alt="" width="40" height="40">
+          <div><div class="c-name">Z&uuml;rich</div><div class="c-kurz">ZAP &middot; Langgymnasium</div></div></div>
+        <div><span class="tag zap">ZAP</span><span class="tag ma">Mathe</span><span class="tag de">Deutsch</span></div>
+        <div class="c-rows"><span>Mathe <b>2007&ndash;2025</b></span><span>Deutsch <b>2015&ndash;2025</b></span></div>
+      </a>
 
-    <a class="card" href="stgallen/">
-      <div class="card-text">
-        <p class="card-title">Kanton St.&nbsp;Gallen &middot; Fr&uuml;here Pr&uuml;fungen</p>
-        <p class="card-desc">Aufnahmepr&uuml;fungen Gymnasium 2022&ndash;2026: Mathematik (nur Aufgaben) &mdash; als PDF ansehen und herunterladen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
+      <a class="canton" href="mathe-bern/">
+        <div class="c-head"><img class="flag" src="assets/flags/be.svg" alt="" width="40" height="40">
+          <div><div class="c-name">Bern</div><div class="c-kurz">GYM1</div></div></div>
+        <div><span class="tag ma">Mathe</span></div>
+        <div class="c-rows"><span>Mathematik&nbsp;I <b>2020&ndash;2026</b></span></div>
+      </a>
 
-    <a class="card" href="schaffhausen/">
-      <div class="card-text">
-        <p class="card-title">Kanton Schaffhausen &middot; Fr&uuml;here Pr&uuml;fungen</p>
-        <p class="card-desc">Aufnahmepr&uuml;fungen Gymnasium 2014&ndash;2024: Mathematik (nur Aufgaben) &mdash; als PDF ansehen und herunterladen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
+      <a class="canton" href="glarus/">
+        <div class="c-head"><img class="flag" src="assets/flags/gl.svg" alt="" width="40" height="40">
+          <div><div class="c-name">Glarus</div><div class="c-kurz">1. Klasse Gymnasium</div></div></div>
+        <div><span class="tag ma">Mathe</span><span class="tag de">Deutsch</span></div>
+        <div class="c-rows"><span>Mathe <b>2019&ndash;2025</b></span><span>Deutsch <b>2019&ndash;2025</b></span></div>
+      </a>
 
-    <a class="card" href="graubuenden/">
-      <div class="card-text">
-        <p class="card-title">Kanton Graub&uuml;nden &middot; Fr&uuml;here Pr&uuml;fungen</p>
-        <p class="card-desc">Aufnahmepr&uuml;fungen Gymnasium 2023&ndash;2026: Mathematik (nur Aufgaben) &mdash; als PDF ansehen und herunterladen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-  </div>
+      <a class="canton" href="graubuenden/">
+        <div class="c-head"><img class="flag" src="assets/flags/gr.svg" alt="" width="40" height="40">
+          <div><div class="c-name">Graub&uuml;nden</div><div class="c-kurz">1G &middot; Untergymnasium</div></div></div>
+        <div><span class="tag ma">Mathe</span></div>
+        <div class="c-rows"><span>Mathe <b>2023&ndash;2026</b></span><span>deutsch / italienisch</span></div>
+      </a>
 
-  <footer>
-    gymi-prep &middot; laufend erg&auml;nzt
-  </footer>
+      <a class="canton" href="schaffhausen/">
+        <div class="c-head"><img class="flag" src="assets/flags/sh.svg" alt="" width="40" height="40">
+          <div><div class="c-name">Schaffhausen</div><div class="c-kurz">Kantonsschule</div></div></div>
+        <div><span class="tag ma">Mathe</span></div>
+        <div class="c-rows"><span>Mathe <b>2014&ndash;2024</b></span><span>mit Taschenrechner</span></div>
+      </a>
 
+      <a class="canton" href="stgallen/">
+        <div class="c-head"><img class="flag" src="assets/flags/sg.svg" alt="" width="40" height="40">
+          <div><div class="c-name">St.&nbsp;Gallen</div><div class="c-kurz">Gymnasium</div></div></div>
+        <div><span class="tag ma">Mathe</span></div>
+        <div class="c-rows"><span>Mathematik&nbsp;1 <b>2022&ndash;2026</b></span></div>
+      </a>
+
+      <a class="canton" href="thurgau/">
+        <div class="c-head"><img class="flag" src="assets/flags/tg.svg" alt="" width="40" height="40">
+          <div><div class="c-name">Thurgau</div><div class="c-kurz">Kantonsschulen</div></div></div>
+        <div><span class="tag ma">Mathe</span></div>
+        <div class="c-rows"><span>Mathe <b>2016&ndash;2025</b></span><span>ohne Taschenrechner</span></div>
+      </a>
+
+      <div class="canton soon" aria-hidden="true">Weitere Kantone<br>folgen</div>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="tipps">
+    <div class="sec"><h2 id="tipps">So &uuml;bst du am besten</h2></div>
+    <div class="tips">
+      <div class="tip"><b>1. Thema lernen</b>Leitfaden lesen, Beispiele nachrechnen, dann die &Uuml;bungen der Stufe&nbsp;1 l&ouml;sen.</div>
+      <div class="tip"><b>2. Vertiefen</b>Stufe&nbsp;2 und 3 ohne L&ouml;sung versuchen. Tipps erst aufklappen, wenn du feststeckst.</div>
+      <div class="tip"><b>3. Pr&uuml;fung simulieren</b>Eine alte Pr&uuml;fung ausdrucken, Zeit stoppen und danach Fehler-Themen wiederholen.</div>
+    </div>
+  </section>
+
+  <footer>gymi-prep &middot; laufend erg&auml;nzt &middot; Kantonswappen: Wikimedia Commons (gemeinfrei)</footer>
 </div>
 </body>
 </html>
