@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wortkarten">
+<meta name="theme-color" content="#e0662f">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Wortkarten &middot; Wortschatz &middot; Gymi-Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf9f3; --panel: #ffffff; --ink: #2b2420; --ink-soft: #625850; --line: #eee3d6;
+    --ok: #22a06b; --no: #e5487c; --c: #e0662f; --shadow: 0 10px 30px rgba(80, 50, 20, .12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1c1814; --panel: #2a241f; --ink: #f1ebe3; --ink-soft: #c9bfb3; --line: #3a332c; --shadow: 0 10px 30px rgba(0,0,0,.45); }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--ink); overscroll-behavior: none;
+    font-family: "Nunito", ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+    -webkit-user-select: none; user-select: none; -webkit-text-size-adjust: 100%; }
+  button { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; }
+  .app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+    padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    max-width: 920px; margin: 0 auto; }
+  [hidden] { display: none !important; }
+
+  /* ---------- menu ---------- */
+  .top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .top a { color: var(--ink-soft); text-decoration: none; font-weight: 800; font-size: 15px; }
+  .hero { border-radius: 26px; padding: 22px 22px 20px; color: #fff; background: linear-gradient(135deg, #e0662f, #e5487c); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .hero::after { content: "Aa"; position: absolute; right: -6px; bottom: -34px; font-size: 140px; font-weight: 900; opacity: .14; line-height: 1; }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(28px, 7vw, 42px); font-weight: 900; line-height: 1.05; }
+  .hero p { margin: 0; font-weight: 700; opacity: .95; font-size: 15.5px; max-width: 520px; }
+  .howto { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .howto span { background: rgba(255,255,255,.22); border: 1.5px solid rgba(255,255,255,.5); border-radius: 100px; padding: 4px 12px; font-weight: 800; font-size: 13.5px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); margin: 22px 4px 10px; font-weight: 900; }
+  .decks { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .deck { display: flex; align-items: center; gap: 14px; text-align: left; background: var(--panel); border: 2px solid var(--line);
+    border-radius: 20px; padding: 14px 16px; box-shadow: 0 4px 14px rgba(80,50,20,.06); transition: transform .15s, border-color .15s; }
+  .deck:active { transform: scale(.98); }
+  .deck.sel { border-color: var(--dc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dc) 25%, transparent); }
+  .deck .di { width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; font-size: 26px; flex-shrink: 0;
+    background: color-mix(in srgb, var(--dc) 16%, var(--panel)); }
+  .deck b { display: block; font-size: 17px; font-weight: 900; line-height: 1.2; }
+  .deck small { display: block; color: var(--ink-soft); font-weight: 700; font-size: 13.5px; }
+  .meter { height: 7px; border-radius: 10px; background: var(--line); margin-top: 7px; overflow: hidden; width: 100%; }
+  .meter i { display: block; height: 100%; background: var(--dc); border-radius: 10px; }
+  .deck .txt { flex: 1; min-width: 0; }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .seg { display: inline-flex; background: var(--panel); border: 2px solid var(--line); border-radius: 100px; padding: 4px; }
+  .seg button { border: 0; background: transparent; border-radius: 100px; padding: 8px 14px; font-weight: 800; font-size: 14.5px; color: var(--ink-soft); }
+  .seg button.on { background: var(--c); color: #fff; }
+  .start { margin-top: 22px; width: 100%; border: 0; border-radius: 20px; padding: 17px; font-size: 20px; font-weight: 900; color: #fff;
+    background: linear-gradient(135deg, #e0662f, #e5487c); box-shadow: 0 6px 0 #b8325e; }
+  .start:active { transform: translateY(3px); box-shadow: 0 3px 0 #b8325e; }
+  .foot { text-align: center; color: var(--ink-soft); font-size: 13px; font-weight: 700; margin-top: 18px; }
+  .foot button { background: none; border: 0; color: var(--ink-soft); text-decoration: underline; font-weight: 700; font-size: 13px; }
+
+  /* ---------- study ---------- */
+  .bar { display: flex; align-items: center; gap: 10px; }
+  .iconbtn { width: 44px; height: 44px; border-radius: 14px; border: 2px solid var(--line); background: var(--panel); font-size: 20px; font-weight: 900; display: grid; place-items: center; flex-shrink: 0; }
+  .prog { flex: 1; }
+  .prog .line { height: 12px; border-radius: 10px; background: var(--line); overflow: hidden; }
+  .prog .line i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--ok), #4cc58d); border-radius: 10px; transition: width .3s; }
+  .prog .nums { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 800; color: var(--ink-soft); margin-top: 4px; }
+  .nums .k { color: var(--ok); } .nums .a { color: var(--no); }
+
+  .stage { position: relative; flex: 1; display: grid; place-items: center; margin: 14px 0 10px; min-height: 300px; touch-action: none; }
+  .card { position: absolute; width: min(100%, 640px); height: min(100%, 520px); perspective: 1400px; touch-action: none; will-change: transform; }
+  .card.behind { transform: scale(.94) translateY(16px); opacity: .55; pointer-events: none; }
+  .flip { position: relative; width: 100%; height: 100%; transition: transform .45s cubic-bezier(.2,.8,.25,1); transform-style: preserve-3d; }
+  .card.flipped .flip { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 28px; background: var(--panel);
+    border: 3px solid color-mix(in srgb, var(--dc) 45%, var(--line)); box-shadow: var(--shadow); padding: 22px 22px 18px; display: flex; flex-direction: column; overflow: hidden; }
+  .face.back { transform: rotateY(180deg); background: color-mix(in srgb, var(--dc) 7%, var(--panel)); }
+  .face .tagline { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 900; color: var(--dc); text-transform: uppercase; letter-spacing: .08em; }
+  .face .tagline .no { background: color-mix(in srgb, var(--dc) 15%, transparent); border-radius: 100px; padding: 3px 10px; }
+  .face .center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 12px; padding: 6px 0; }
+  .big { font-size: clamp(30px, 8.5vw, 58px); font-weight: 900; line-height: 1.1; word-break: break-word; hyphens: auto; }
+  .big.phrase { font-size: clamp(25px, 6.6vw, 44px); }
+  .mean { font-size: clamp(21px, 5.4vw, 32px); font-weight: 800; line-height: 1.25; }
+  .rep { display: inline-block; font-weight: 800; font-size: 15px; color: var(--ink-soft); background: var(--bg); border: 2px dashed var(--line); border-radius: 100px; padding: 4px 14px; }
+  .q { font-size: 15px; color: var(--ink-soft); font-weight: 800; }
+  .tapme { text-align: center; font-size: 13.5px; font-weight: 800; color: var(--ink-soft); opacity: .85; }
+  .back .answer { font-size: clamp(26px, 6.8vw, 44px); font-weight: 900; line-height: 1.1; color: var(--dc); }
+  .back .center { justify-content: flex-start; align-items: stretch; text-align: left; gap: 10px; overflow-y: auto; }
+  .back .answer { text-align: center; margin: 2px 0 4px; }
+  .box { border-radius: 16px; padding: 10px 14px; background: var(--panel); border: 2px solid var(--line); }
+  .box .lab { font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin-bottom: 2px; }
+  .box .val { font-size: clamp(17px, 4.3vw, 22px); font-weight: 700; line-height: 1.35; }
+  .box.ex .val { font-style: italic; }
+  .box.tip { border-color: color-mix(in srgb, #e0a500 45%, var(--line)); background: color-mix(in srgb, #e0a500 9%, var(--panel)); }
+  .stamp { position: absolute; top: 26px; padding: 6px 14px; border: 4px solid; border-radius: 14px; font-size: 26px; font-weight: 900; opacity: 0; z-index: 3; pointer-events: none; }
+  .stamp.ok { left: 24px; color: var(--ok); transform: rotate(-12deg); }
+  .stamp.no { right: 24px; color: var(--no); transform: rotate(12deg); }
+
+  .actions { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 10px; }
+  .act { border: 0; border-radius: 18px; padding: 14px 8px; font-weight: 900; font-size: 17px; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .act small { font-size: 12px; font-weight: 800; opacity: .9; }
+  .act.no { background: var(--no); box-shadow: 0 5px 0 #b8325e; }
+  .act.ok { background: var(--ok); box-shadow: 0 5px 0 #17774e; }
+  .act.turn { background: var(--panel); color: var(--ink); border: 2px solid var(--line); box-shadow: 0 5px 0 var(--line); }
+  .act:active { transform: translateY(3px); box-shadow: none; }
+  .hint { text-align: center; font-size: 13px; color: var(--ink-soft); font-weight: 800; margin-top: 12px; }
+
+  /* ---------- done ---------- */
+  .done { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; padding: 20px 0; }
+  .done .trophy { font-size: 74px; line-height: 1; animation: pop .6s cubic-bezier(.2,1.6,.4,1); }
+  .done h2 { font-size: 30px; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0; }
+  .done p { margin: 0; font-weight: 700; color: var(--ink-soft); font-size: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 620px; }
+  .chips span { background: color-mix(in srgb, var(--no) 12%, var(--panel)); border: 2px solid color-mix(in srgb, var(--no) 35%, transparent); border-radius: 100px; padding: 4px 12px; font-weight: 800; font-size: 14.5px; }
+  .done .start { max-width: 420px; }
+  .linkbtn { background: none; border: 2px solid var(--line); border-radius: 16px; padding: 12px 20px; font-weight: 900; font-size: 16px; width: 100%; max-width: 420px; }
+  @keyframes pop { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes enter { from { transform: scale(.9) translateY(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .card.enter { animation: enter .28s ease-out; }
+
+  @media (orientation: landscape) and (max-height: 500px) {
+    .stage { min-height: 200px; margin: 8px 0 6px; } .face { padding: 14px 18px 12px; }
+    .hint { display: none; } .act { padding: 9px 8px; } .act small { display: none; }
+  }
+  @media (min-width: 760px) and (min-height: 760px) { .stage { min-height: 520px; } .act { font-size: 19px; padding: 16px 8px; } }
+  @media (prefers-reduced-motion: reduce) { .flip { transition: none; } .card.enter, .done .trophy { animation: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="top"><a href="../">&larr; Wortschatz-Guide</a></div>
+    <div class="hero">
+      <h1>Wortkarten</h1>
+      <p>50 starke Wörter und 50 Redewendungen zum Üben. Karte antippen, um die Lösung zu sehen &ndash; dann wischen.</p>
+      <div class="howto"><span>👆 Tippen = umdrehen</span><span>👉 Wischen = gewusst</span><span>👈 Wischen = nochmal</span></div>
+    </div>
+    <h2>1. Stapel wählen</h2>
+    <div class="decks" id="decks"></div>
+    <h2>2. Wie üben?</h2>
+    <div class="opts">
+      <div class="seg" id="dir"><button data-v="front" class="on">Wort &rarr; Bedeutung</button><button data-v="back">Bedeutung &rarr; Wort</button></div>
+      <div class="seg" id="order"><button data-v="mix" class="on">🔀 Gemischt</button><button data-v="seq">1, 2, 3 …</button></div>
+    </div>
+    <button class="start" id="startBtn">Los geht's!</button>
+    <p class="foot">Dein Fortschritt wird auf diesem Gerät gespeichert. <button id="resetBtn">Fortschritt löschen</button></p>
+  </section>
+
+  <!-- STUDY -->
+  <section id="study" hidden style="display:flex;flex-direction:column;flex:1">
+    <div class="bar">
+      <button class="iconbtn" id="closeBtn" aria-label="Zurück zur Auswahl">✕</button>
+      <div class="prog"><div class="line"><i id="progFill"></i></div>
+        <div class="nums"><span id="deckName"></span><span><span class="k" id="nK">✓ 0</span> &nbsp; <span class="a" id="nA">✗ 0</span> &nbsp; <span id="nLeft"></span></span></div></div>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="actions">
+      <button class="act no" id="noBtn">✗<small>Nochmal</small></button>
+      <button class="act turn" id="turnBtn">↻<small>Umdrehen</small></button>
+      <button class="act ok" id="okBtn">✓<small>Gewusst</small></button>
+    </div>
+    <p class="hint">Wischen: nach rechts = gewusst &middot; nach links = nochmal</p>
+  </section>
+
+  <!-- DONE -->
+  <section id="done" hidden style="display:flex;flex-direction:column;flex:1">
+    <div class="done">
+      <div class="trophy" id="trophy">🏆</div>
+      <h2 id="doneTitle">Super gemacht!</h2>
+      <p id="doneText"></p>
+      <div class="chips" id="hardList"></div>
+      <button class="start" id="againBtn">Schwierige Karten nochmal</button>
+      <button class="linkbtn" id="restartBtn">Ganzen Stapel neu starten</button>
+      <button class="linkbtn" id="menuBtn">Anderen Stapel wählen</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const DATA = {"cards": [{"id": "w1", "g": "verben", "n": 1, "front": "schlendern", "rep": "gehen", "mean": "gemütlich, langsam gehen", "ex": "Ich schlenderte durch den Park.", "tip": "\"Schlendrian\" = gemütliches Bummeln."}, {"id": "w2", "g": "verben", "n": 2, "front": "rennen", "rep": "gehen/laufen", "mean": "sehr schnell laufen", "ex": "Er rannte zur Bushaltestelle.", "tip": "Man ruft \"Renn!\", wenn es eilt."}, {"id": "w3", "g": "verben", "n": 3, "front": "schleichen", "rep": "gehen", "mean": "leise, oft heimlich gehen", "ex": "Die Katze schlich ums Haus.", "tip": "Wie eine Schlange: lautlos, langsam."}, {"id": "w4", "g": "verben", "n": 4, "front": "stapfen", "rep": "gehen", "mean": "schwer, mit festen Schritten gehen", "ex": "Er stapfte durch den Schnee.", "tip": "\"Stampf, stampf\" — schwere Schritte."}, {"id": "w5", "g": "verben", "n": 5, "front": "flüstern", "rep": "sagen", "mean": "sehr leise sprechen", "ex": "«Sei still», flüsterte sie.", "tip": "Klingt wie ein leiser Windhauch: \"fffl\"."}, {"id": "w6", "g": "verben", "n": 6, "front": "brüllen", "rep": "sagen/rufen", "mean": "sehr laut schreien", "ex": "Der Trainer brüllte Anweisungen.", "tip": "Ein Löwe brüllt laut."}, {"id": "w7", "g": "verben", "n": 7, "front": "murmeln", "rep": "sagen", "mean": "undeutlich, leise vor sich hin sprechen", "ex": "Er murmelte etwas Unverständliches.", "tip": "\"Mmmurmeln\" klingt selbst undeutlich."}, {"id": "w8", "g": "verben", "n": 8, "front": "erblicken", "rep": "sehen", "mean": "etwas plötzlich sehen, entdecken", "ex": "Ich erblickte das Schiff am Horizont.", "tip": "\"Blick\" steckt im Wort — ein kurzer Blick."}, {"id": "w9", "g": "verben", "n": 9, "front": "beobachten", "rep": "sehen", "mean": "über längere Zeit ansehen", "ex": "Wir beobachteten die Vögel.", "tip": "Ein Beobachter schaut lange mit Fernglas."}, {"id": "w10", "g": "verben", "n": 10, "front": "starren", "rep": "sehen", "mean": "lange, unbeweglich ansehen", "ex": "Er starrte auf sein Handy.", "tip": "\"Starr\" = steif, bewegungslos."}, {"id": "w11", "g": "verben", "n": 11, "front": "basteln", "rep": "machen", "mean": "etwas mit den Händen herstellen", "ex": "Wir bastelten eine Laterne.", "tip": "Denk an Bastelkleber und Schere."}, {"id": "w12", "g": "verben", "n": 12, "front": "erledigen", "rep": "machen", "mean": "eine Aufgabe fertig machen", "ex": "Ich erledigte meine Hausaufgaben.", "tip": "Danach ist man \"ledig\" von der Aufgabe."}, {"id": "w13", "g": "verben", "n": 13, "front": "reparieren", "rep": "machen", "mean": "etwas Kaputtes wieder ganz machen", "ex": "Papa reparierte das Velo.", "tip": "Ähnlich wie Englisch \"repair\"."}, {"id": "w14", "g": "verben", "n": 14, "front": "überlegen", "rep": "denken", "mean": "über etwas nachdenken", "ex": "Ich überlegte lange.", "tip": "Man denkt \"über\" das Problem nach."}, {"id": "w15", "g": "verben", "n": 15, "front": "grübeln", "rep": "denken", "mean": "intensiv, oft sorgenvoll nachdenken", "ex": "Sie grübelte über die Prüfung.", "tip": "Viel Denken \"gräbt\" im Kopf."}, {"id": "w16", "g": "verben", "n": 16, "front": "vermuten", "rep": "denken", "mean": "etwas für wahrscheinlich halten", "ex": "Ich vermute, dass er kommt.", "tip": "\"Mut\" zum Raten steckt im Wort."}, {"id": "w17", "g": "verben", "n": 17, "front": "verspeisen", "rep": "essen", "mean": "etwas genüsslich essen", "ex": "Wir verspeisten den Kuchen.", "tip": "\"Speise\" bedeutet Essen."}, {"id": "w18", "g": "verben", "n": 18, "front": "naschen", "rep": "essen", "mean": "kleine, süsse Sachen (oft heimlich) essen", "ex": "Er naschte Guetzli.", "tip": "\"Nasch, nasch\" — kleine Häppchen."}, {"id": "w19", "g": "verben", "n": 19, "front": "schlürfen", "rep": "trinken", "mean": "eine Flüssigkeit geräuschvoll trinken", "ex": "Er schlürfte die Suppe.", "tip": "Das Wort klingt wie das Geräusch selbst."}, {"id": "w20", "g": "verben", "n": 20, "front": "kichern", "rep": "lachen", "mean": "leise, hell lachen", "ex": "Die Mädchen kicherten.", "tip": "Klingt wie \"hihi\"."}, {"id": "w21", "g": "adjektive", "n": 21, "front": "prächtig", "rep": "schön", "mean": "sehr schön, prunkvoll", "ex": "Ein prächtiges Schloss.", "tip": "\"Pracht\" = viel Glanz."}, {"id": "w22", "g": "adjektive", "n": 22, "front": "zauberhaft", "rep": "schön", "mean": "schön wie Magie", "ex": "Ein zauberhafter Garten.", "tip": "\"Zauber\" steckt direkt im Wort."}, {"id": "w23", "g": "adjektive", "n": 23, "front": "gewaltig", "rep": "gross", "mean": "sehr gross, mächtig", "ex": "Ein gewaltiger Berg.", "tip": "\"Gewalt\" = viel Kraft und Grösse."}, {"id": "w24", "g": "adjektive", "n": 24, "front": "winzig", "rep": "klein", "mean": "sehr klein", "ex": "Eine winzige Ameise.", "tip": "\"Winz\" klingt nach fast nichts."}, {"id": "w25", "g": "adjektive", "n": 25, "front": "miserabel", "rep": "schlecht", "mean": "sehr schlecht", "ex": "Das Wetter war miserabel.", "tip": "Ähnlich Englisch \"miserable\"."}, {"id": "w26", "g": "adjektive", "n": 26, "front": "grässlich", "rep": "schlecht", "mean": "sehr unangenehm", "ex": "Ein grässlicher Geruch.", "tip": "\"Grausen\" steckt im Wort."}, {"id": "w27", "g": "adjektive", "n": 27, "front": "hervorragend", "rep": "gut", "mean": "sehr gut, ausgezeichnet", "ex": "Eine hervorragende Idee.", "tip": "\"Hervor-ragen\" = herausstechen."}, {"id": "w28", "g": "adjektive", "n": 28, "front": "grossartig", "rep": "gut", "mean": "sehr gut, beeindruckend", "ex": "Ein grossartiger Tag.", "tip": "\"Gross\" + \"artig\" = auf grosse Art gut."}, {"id": "w29", "g": "adjektive", "n": 29, "front": "blitzschnell", "rep": "schnell", "mean": "extrem schnell", "ex": "Er rannte blitzschnell.", "tip": "Ein Blitz ist sofort da."}, {"id": "w30", "g": "adjektive", "n": 30, "front": "gemächlich", "rep": "langsam", "mean": "ruhig, ohne Eile", "ex": "Wir gingen gemächlich.", "tip": "\"Gemach\" = ruhiger Raum, ruhiges Tempo."}, {"id": "w31", "g": "adjektive", "n": 31, "front": "bedeutend", "rep": "wichtig", "mean": "von grosser Bedeutung", "ex": "Ein bedeutendes Ereignis.", "tip": "\"Bedeutung\" steckt direkt drin."}, {"id": "w32", "g": "adjektive", "n": 32, "front": "spannend", "rep": "interessant", "mean": "weckt Neugier", "ex": "Ein spannendes Buch.", "tip": "Wie eine gespannte Feder — Nervenkitzel."}, {"id": "w33", "g": "adjektive", "n": 33, "front": "eintönig", "rep": "langweilig", "mean": "immer gleich, ohne Abwechslung", "ex": "Ein eintöniger Tag.", "tip": "\"Ein Ton\" — immer derselbe Klang."}, {"id": "w34", "g": "adjektive", "n": 34, "front": "finster", "rep": "dunkel", "mean": "sehr dunkel, unheimlich", "ex": "Ein finsterer Wald.", "tip": "Denk an \"Finsternis\"."}, {"id": "w35", "g": "adjektive", "n": 35, "front": "freundlich", "rep": "nett", "mean": "hilfsbereit, angenehm", "ex": "Eine freundliche Nachbarin.", "tip": "\"Freund\" steckt im Wort."}, {"id": "w36", "g": "adjektive", "n": 36, "front": "mutig", "rep": "tapfer", "mean": "handelt ohne Angst", "ex": "Ein mutiger Feuerwehrmann.", "tip": "\"Mut\" steckt direkt im Wort."}, {"id": "w37", "g": "adjektive", "n": 37, "front": "neugierig", "rep": "wissbegierig", "mean": "will viel Neues wissen", "ex": "Ein neugieriges Kind.", "tip": "\"Neu\" + \"gierig\" = nach Neuem gierig."}, {"id": "w38", "g": "adjektive", "n": 38, "front": "erschöpft", "rep": "müde", "mean": "sehr müde, keine Kraft mehr", "ex": "Nach dem Lauf war ich erschöpft.", "tip": "Man hat seine Kraft \"ausgeschöpft\"."}, {"id": "w39", "g": "adjektive", "n": 39, "front": "aufgeregt", "rep": "nervös", "mean": "gespannt, unruhig", "ex": "Vor der Prüfung war ich aufgeregt.", "tip": "\"Erregt\" — innerlich in Bewegung."}, {"id": "w40", "g": "adjektive", "n": 40, "front": "grosszügig", "rep": "nett/gebend", "mean": "gibt gerne viel", "ex": "Ein grosszügiges Geschenk.", "tip": "\"Gross\" im \"Zug\" geben — im grossen Stil."}, {"id": "w41", "g": "nomen", "n": 41, "front": "die Angelegenheit", "rep": "die Sache", "mean": "ein Thema, das erledigt werden muss", "ex": "Das ist eine wichtige Angelegenheit.", "tip": "\"An-gelegen\" — etwas liegt einem an."}, {"id": "w42", "g": "nomen", "n": 42, "front": "die Herausforderung", "rep": "das Problem", "mean": "eine schwierige Aufgabe", "ex": "Die Prüfung war eine Herausforderung.", "tip": "\"Heraus-fordern\" = zum Kampf auffordern."}, {"id": "w43", "g": "nomen", "n": 43, "front": "der Einfall", "rep": "die Idee", "mean": "ein plötzlicher Gedanke", "ex": "Ein guter Einfall!", "tip": "Etwas \"fällt einem ein\"."}, {"id": "w44", "g": "nomen", "n": 44, "front": "äusserst", "rep": "sehr", "mean": "in sehr hohem Mass", "ex": "Das war äusserst schwierig.", "tip": "Am äussersten Rand der Skala."}, {"id": "w45", "g": "nomen", "n": 45, "front": "zahlreich", "rep": "viel", "mean": "in grosser Zahl", "ex": "Zahlreiche Vögel flogen vorbei.", "tip": "\"Zahl\" steckt im Wort — viele Zahlen."}, {"id": "w46", "g": "nomen", "n": 46, "front": "mehrere", "rep": "ein paar/viele", "mean": "mehr als zwei, aber nicht alle", "ex": "Mehrere Kinder kamen.", "tip": "\"Mehr\" steht direkt am Anfang."}, {"id": "w47", "g": "nomen", "n": 47, "front": "vielfältig", "rep": "unterschiedlich", "mean": "auf viele Arten verschieden", "ex": "Die Auswahl war vielfältig.", "tip": "\"Viele Falten\" = viele Formen."}, {"id": "w48", "g": "nomen", "n": 48, "front": "bemerkenswert", "rep": "interessant/besonders", "mean": "wert, bemerkt zu werden", "ex": "Eine bemerkenswerte Leistung.", "tip": "\"Bemerken\" + \"wert\"."}, {"id": "w49", "g": "nomen", "n": 49, "front": "unerwartet", "rep": "plötzlich", "mean": "nicht vorhergesehen", "ex": "Ein unerwarteter Besuch.", "tip": "\"Nicht erwartet\" steckt direkt drin."}, {"id": "w50", "g": "nomen", "n": 50, "front": "schliesslich", "rep": "am Ende/zum Schluss", "mean": "am Ende, nach allem", "ex": "Schliesslich gewannen wir.", "tip": "\"Schluss\" steckt im Wort."}, {"id": "p1", "g": "phrasen1", "n": 1, "front": "Meiner Meinung nach ...", "rep": "", "mean": "drückt die eigene Meinung aus", "ex": "Meiner Meinung nach ist das eine gute Idee.", "tip": "Immer als Satzanfang für die eigene Sicht merken."}, {"id": "p2", "g": "phrasen1", "n": 2, "front": "Ich bin der Ansicht, dass ...", "rep": "", "mean": "formelle Art, eine Meinung zu sagen", "ex": "Ich bin der Ansicht, dass wir mehr üben sollten.", "tip": "\"Ansicht\" = wie man etwas ansieht."}, {"id": "p3", "g": "phrasen1", "n": 3, "front": "Ich finde es wichtig, dass ...", "rep": "", "mean": "betont, was einem wichtig ist", "ex": "Ich finde es wichtig, dass alle mitmachen.", "tip": "\"Wichtig\" steht im Zentrum."}, {"id": "p4", "g": "phrasen1", "n": 4, "front": "Aus meiner Sicht ...", "rep": "", "mean": "zeigt die persönliche Perspektive", "ex": "Aus meiner Sicht war der Film gut.", "tip": "\"Sicht\" = wie man die Dinge sieht."}, {"id": "p5", "g": "phrasen1", "n": 5, "front": "Man könnte auch sagen, dass ...", "rep": "", "mean": "führt eine zweite Meinung ein", "ex": "Man könnte auch sagen, dass beide recht haben.", "tip": "Nützlich, um zwei Seiten zu zeigen."}, {"id": "p6", "g": "phrasen1", "n": 6, "front": "Es scheint mir, dass ...", "rep": "", "mean": "vorsichtige, nicht zu sichere Meinung", "ex": "Es scheint mir, dass er recht hat.", "tip": "\"Scheinen\" = so wirken, nicht ganz sicher."}, {"id": "p7", "g": "phrasen1", "n": 7, "front": "Ich bin überzeugt, dass ...", "rep": "", "mean": "starke, sichere Meinung", "ex": "Ich bin überzeugt, dass wir gewinnen.", "tip": "\"Überzeugt\" = ganz sicher."}, {"id": "p8", "g": "phrasen1", "n": 8, "front": "Persönlich denke ich ...", "rep": "", "mean": "informelle eigene Meinung", "ex": "Persönlich denke ich, das reicht nicht.", "tip": "\"Persönlich\" betont: nur meine Sicht."}, {"id": "p9", "g": "phrasen1", "n": 9, "front": "im Vergleich zu ...", "rep": "", "mean": "vergleicht zwei Dinge", "ex": "Im Vergleich zu gestern ist es heute wärmer.", "tip": "\"Vergleich\" steckt direkt im Wort."}, {"id": "p10", "g": "phrasen1", "n": 10, "front": "genauso ... wie ...", "rep": "", "mean": "zeigt Gleichheit", "ex": "Er ist genauso schnell wie ich.", "tip": "\"Genau so\" = exakt gleich."}, {"id": "p11", "g": "phrasen1", "n": 11, "front": "im Gegensatz zu ...", "rep": "", "mean": "zeigt einen Unterschied", "ex": "Im Gegensatz zu ihm mag ich Fussball.", "tip": "\"Gegen-Satz\" = das Gegenteil."}, {"id": "p12", "g": "phrasen1", "n": 12, "front": "ähnlich wie ...", "rep": "", "mean": "zeigt eine Ähnlichkeit", "ex": "Das Buch ist ähnlich wie der Film.", "tip": "\"Ähnlich\" = fast gleich."}, {"id": "p13", "g": "phrasen1", "n": 13, "front": "während ...", "rep": "", "mean": "zeigt einen Kontrast zwischen zwei Handlungen", "ex": "Während ich lerne, spielt er.", "tip": "Nicht nur Zeit — auch Gegensatz."}, {"id": "p14", "g": "phrasen1", "n": 14, "front": "je ... desto ...", "rep": "", "mean": "zeigt eine Steigerung", "ex": "Je mehr ich übe, desto besser werde ich.", "tip": "Zwei Teile, die zusammen wachsen."}, {"id": "p15", "g": "phrasen1", "n": 15, "front": "weil ...", "rep": "", "mean": "gibt einen Grund an", "ex": "Ich bin müde, weil ich spät ins Bett ging.", "tip": "Klassischer Grund-Satzanfang."}, {"id": "p16", "g": "phrasen1", "n": 16, "front": "deshalb ...", "rep": "", "mean": "zeigt die Folge eines Grundes", "ex": "Es regnete, deshalb blieben wir zu Hause.", "tip": "\"Deshalb\" = aus diesem Grund."}, {"id": "p17", "g": "phrasen1", "n": 17, "front": "aus diesem Grund ...", "rep": "", "mean": "formellere Art von \"deshalb\"", "ex": "Aus diesem Grund entschied ich mich anders.", "tip": "\"Grund\" steckt direkt im Wort."}, {"id": "p18", "g": "phrasen1", "n": 18, "front": "das liegt daran, dass ...", "rep": "", "mean": "erklärt eine Ursache genauer", "ex": "Das liegt daran, dass er krank war.", "tip": "\"Liegt daran\" = die Ursache dafür."}, {"id": "p19", "g": "phrasen1", "n": 19, "front": "dank ...", "rep": "", "mean": "positiver Grund", "ex": "Dank seiner Hilfe schaffte ich es.", "tip": "\"Dank\" = positive Ursache."}, {"id": "p20", "g": "phrasen1", "n": 20, "front": "wegen ...", "rep": "", "mean": "neutraler Grund", "ex": "Wegen des Regens blieben wir drinnen.", "tip": "\"Wegen\" + Ursache direkt danach."}, {"id": "p21", "g": "phrasen1", "n": 21, "front": "das zeigt, dass ...", "rep": "", "mean": "zieht eine Schlussfolgerung", "ex": "Das zeigt, dass Übung hilft.", "tip": "\"Zeigt\" = macht sichtbar."}, {"id": "p22", "g": "phrasen1", "n": 22, "front": "daraus folgt, dass ...", "rep": "", "mean": "logische Schlussfolgerung", "ex": "Daraus folgt, dass wir gewinnen können.", "tip": "\"Folgt\" = kommt danach, logisch."}, {"id": "p23", "g": "phrasen2", "n": 23, "front": "zum Beispiel ...", "rep": "", "mean": "führt ein Beispiel ein", "ex": "Manche Tiere, zum Beispiel der Fuchs, sind schlau.", "tip": "Abkürzung \"z. B.\" merken."}, {"id": "p24", "g": "phrasen2", "n": 24, "front": "beispielsweise ...", "rep": "", "mean": "formelle Variante von \"zum Beispiel\"", "ex": "Beispielsweise könnte man früher aufstehen.", "tip": "\"Beispiel\" steckt im Wort."}, {"id": "p25", "g": "phrasen2", "n": 25, "front": "wie etwa ...", "rep": "", "mean": "nennt ein konkretes Beispiel", "ex": "Sportarten wie etwa Fussball sind beliebt.", "tip": "\"Wie etwa\" = so wie zum Beispiel."}, {"id": "p26", "g": "phrasen2", "n": 26, "front": "unter anderem ...", "rep": "", "mean": "nennt eines von mehreren Beispielen", "ex": "Wir sahen unter anderem einen Bären.", "tip": "\"Unter anderem\" = eines von vielen."}, {"id": "p27", "g": "phrasen2", "n": 27, "front": "insbesondere ...", "rep": "", "mean": "hebt ein Beispiel besonders hervor", "ex": "Insbesondere die Musik gefiel mir.", "tip": "\"Besonders\" steckt im Wort."}, {"id": "p28", "g": "phrasen2", "n": 28, "front": "so etwa ...", "rep": "", "mean": "führt ein lockeres Beispiel ein", "ex": "Viele Hobbys, so etwa Zeichnen, machen Spass.", "tip": "Ähnlich wie \"wie etwa\"."}, {"id": "p29", "g": "phrasen2", "n": 29, "front": "zunächst ...", "rep": "", "mean": "zeigt den ersten Schritt", "ex": "Zunächst räumten wir das Zimmer auf.", "tip": "\"Zu-nächst\" = als Erstes."}, {"id": "p30", "g": "phrasen2", "n": 30, "front": "anschliessend ...", "rep": "", "mean": "zeigt den nächsten Schritt", "ex": "Anschliessend gingen wir essen.", "tip": "\"An-schliessen\" = direkt danach."}, {"id": "p31", "g": "phrasen2", "n": 31, "front": "daraufhin ...", "rep": "", "mean": "zeigt eine direkte Folge", "ex": "Er klingelte, daraufhin öffnete ich.", "tip": "\"Darauf-hin\" = direkt danach als Folge."}, {"id": "p32", "g": "phrasen2", "n": 32, "front": "schon bald ...", "rep": "", "mean": "zeigt: nicht mehr lange", "ex": "Schon bald war die Prüfung vorbei.", "tip": "\"Bald\" = nah in der Zeit."}, {"id": "p33", "g": "phrasen2", "n": 33, "front": "inzwischen ...", "rep": "", "mean": "zeigt Gleichzeitigkeit", "ex": "Inzwischen kochte meine Mutter.", "tip": "\"Inzwischen\" = in der Zwischenzeit."}, {"id": "p34", "g": "phrasen2", "n": 34, "front": "mittlerweile ...", "rep": "", "mean": "zeigt eine Veränderung über Zeit", "ex": "Mittlerweile bin ich viel besser.", "tip": "Ein Fortschritt \"mitten\" in der Zeit."}, {"id": "p35", "g": "phrasen2", "n": 35, "front": "von da an ...", "rep": "", "mean": "zeigt einen Wendepunkt", "ex": "Von da an übte ich jeden Tag.", "tip": "Start einer Veränderung ab diesem Punkt."}, {"id": "p36", "g": "phrasen2", "n": 36, "front": "bis dahin ...", "rep": "", "mean": "zeigt eine Zeitspanne bis zu einem Punkt", "ex": "Bis dahin hatte ich nichts gemerkt.", "tip": "\"Bis dahin\" = bis zu diesem Moment."}, {"id": "p37", "g": "phrasen2", "n": 37, "front": "trotzdem ...", "rep": "", "mean": "zeigt einen Gegensatz zur Erwartung", "ex": "Es regnete, trotzdem gingen wir raus.", "tip": "\"Trotz\" = obwohl etwas dagegen spricht."}, {"id": "p38", "g": "phrasen2", "n": 38, "front": "dennoch ...", "rep": "", "mean": "formellere Variante von \"trotzdem\"", "ex": "Er war müde, dennoch half er mit.", "tip": "Ähnlich wie \"trotzdem\"."}, {"id": "p39", "g": "phrasen2", "n": 39, "front": "allerdings ...", "rep": "", "mean": "schränkt eine Aussage leicht ein", "ex": "Das stimmt, allerdings nicht ganz.", "tip": "\"Allerdings\" = \"aber ein bisschen\"."}, {"id": "p40", "g": "phrasen2", "n": 40, "front": "jedoch ...", "rep": "", "mean": "formelle Variante von \"aber\"", "ex": "Ich wollte kommen, jedoch hatte ich keine Zeit.", "tip": "Klingt wie \"aber\", nur formeller."}, {"id": "p41", "g": "phrasen2", "n": 41, "front": "zwar ..., aber ...", "rep": "", "mean": "gibt zuerst zu, dann widerspricht", "ex": "Es war zwar kalt, aber sonnig.", "tip": "Zwei Teile: zugeben, dann Gegenteil."}, {"id": "p42", "g": "phrasen2", "n": 42, "front": "obwohl ...", "rep": "", "mean": "leitet einen Gegensatz-Nebensatz ein", "ex": "Obwohl es regnete, spielten wir draussen.", "tip": "\"Ob-wohl\" = obgleich etwas wahr ist."}, {"id": "p43", "g": "phrasen2", "n": 43, "front": "zusammenfassend lässt sich sagen, dass ...", "rep": "", "mean": "fasst den ganzen Text zusammen", "ex": "Zusammenfassend lässt sich sagen, dass Übung hilft.", "tip": "Guter Schlusssatz für Aufsätze."}, {"id": "p44", "g": "phrasen2", "n": 44, "front": "alles in allem ...", "rep": "", "mean": "fasst den Gesamteindruck zusammen", "ex": "Alles in allem war es ein toller Tag.", "tip": "\"Alles\" zusammen betrachtet."}, {"id": "p45", "g": "phrasen2", "n": 45, "front": "letztendlich ...", "rep": "", "mean": "zeigt das Endergebnis", "ex": "Letztendlich hatten wir Erfolg.", "tip": "\"Letzt-endlich\" = am allerletzten Ende."}, {"id": "p46", "g": "phrasen2", "n": 46, "front": "abschliessend ...", "rep": "", "mean": "formeller Schlusssatz-Anfang", "ex": "Abschliessend möchte ich sagen, dass es Spass machte.", "tip": "\"Ab-schliessen\" = einen Text beenden."}, {"id": "p47", "g": "phrasen2", "n": 47, "front": "kurz gesagt ...", "rep": "", "mean": "fasst kurz zusammen", "ex": "Kurz gesagt, es hat geklappt.", "tip": "\"Kurz\" = auf das Wesentliche reduziert."}, {"id": "p48", "g": "phrasen2", "n": 48, "front": "es kommt darauf an ...", "rep": "", "mean": "zeigt, dass etwas von Umständen abhängt", "ex": "Es kommt darauf an, wie das Wetter wird.", "tip": "\"Darauf ankommen\" = davon abhängen."}, {"id": "p49", "g": "phrasen2", "n": 49, "front": "das hängt davon ab, ob ...", "rep": "", "mean": "ähnlich wie oben, mit Bedingung", "ex": "Das hängt davon ab, ob wir Zeit haben.", "tip": "\"Hängt ab\" = ist abhängig."}, {"id": "p50", "g": "phrasen2", "n": 50, "front": "im Grossen und Ganzen ...", "rep": "", "mean": "gibt einen groben Gesamteindruck", "ex": "Im Grossen und Ganzen war die Prüfung fair.", "tip": "\"Gross und Ganz\" — ohne Details, insgesamt."}], "decks": [{"key": "verben", "name": "Starke Verben", "sub": "Wörter 1–20", "groups": ["verben"], "c": "#3b82d6", "ico": "🏃"}, {"key": "adjektive", "name": "Starke Adjektive", "sub": "Wörter 21–40", "groups": ["adjektive"], "c": "#8b5cf6", "ico": "🌈"}, {"key": "nomen", "name": "Nomen & Füllwörter", "sub": "Wörter 41–50", "groups": ["nomen"], "c": "#22a06b", "ico": "🧩"}, {"key": "phrasen1", "name": "Meinung & Begründung", "sub": "Redewendungen 1–22", "groups": ["phrasen1"], "c": "#f08a24", "ico": "💬"}, {"key": "phrasen2", "name": "Beispiel, Zeit & Schluss", "sub": "Redewendungen 23–50", "groups": ["phrasen2"], "c": "#e5487c", "ico": "🔗"}, {"key": "woerter", "name": "Alle 50 Wörter", "sub": "Verben, Adjektive, Nomen", "groups": ["verben", "adjektive", "nomen"], "c": "#0ea5a4", "ico": "📚"}, {"key": "alle", "name": "Alles gemischt", "sub": "100 Karten", "groups": ["verben", "adjektive", "nomen", "phrasen1", "phrasen2"], "c": "#e0a500", "ico": "⭐"}]};
+const byId = Object.fromEntries(DATA.cards.map(c => [c.id, c]));
+const deckOf = g => DATA.decks.find(d => d.key === g);
+const $ = id => document.getElementById(id);
+
+// ---------- storage (best effort) ----------
+const KEY = "gymiprep-wortkarten-v1";
+let store = { known: {}, deck: "verben", dir: "front", order: "mix" };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) store = Object.assign(store, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} };
+
+// ---------- menu ----------
+function cardsOf(deck) { return DATA.cards.filter(c => deck.groups.includes(c.g)); }
+function renderDecks() {
+  $("decks").innerHTML = DATA.decks.map(d => {
+    const cs = cardsOf(d), k = cs.filter(c => store.known[c.id]).length;
+    return `<button class="deck${d.key === store.deck ? " sel" : ""}" data-k="${d.key}" style="--dc:${d.c}">
+      <span class="di">${d.ico}</span><span class="txt"><b>${d.name}</b><small>${d.sub} · ${k}/${cs.length} gewusst</small>
+      <span class="meter"><i style="width:${Math.round(100 * k / cs.length)}%"></i></span></span></button>`;
+  }).join("");
+}
+$("decks").addEventListener("click", e => { const b = e.target.closest(".deck"); if (!b) return; store.deck = b.dataset.k; save(); renderDecks(); });
+for (const segId of ["dir", "order"]) {
+  const seg = $(segId);
+  seg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === store[segId]));
+  seg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    store[segId] = b.dataset.v; save(); seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); });
+}
+$("resetBtn").onclick = () => { if (confirm("Fortschritt auf diesem Gerät löschen?")) { store.known = {}; save(); renderDecks(); } };
+
+// ---------- session ----------
+let S = null;
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startSession(ids) {
+  const deck = DATA.decks.find(d => d.key === store.deck);
+  if (!ids) ids = cardsOf(deck).map(c => c.id);
+  if (store.order === "mix") ids = shuffle(ids.slice());
+  S = { deck, queue: ids.slice(), total: ids.length, known: 0, again: 0, hard: new Set(), history: [] };
+  show("study"); renderCards();
+}
+function show(id) { for (const s of ["menu", "study", "done"]) $(s).hidden = s !== id; window.scrollTo(0, 0); }
+
+function faceHTML(c) {
+  const d = deckOf(c.g), isP = c.id[0] === "p";
+  const label = isP ? "Redewendung" : "Wort";
+  const tag = `<div class="tagline"><span>${d.ico} ${d.name}</span><span class="no">${label} ${c.n}</span></div>`;
+  const rep = c.rep ? `<span class="rep">ersetzt: ${c.rep}</span>` : "";
+  const boxes = (withMean) => `
+      ${withMean ? `<div class="box"><div class="lab">Bedeutung</div><div class="val">${c.mean}</div></div>` : ""}
+      <div class="box ex"><div class="lab">Beispiel</div><div class="val">${c.ex}</div></div>
+      <div class="box tip"><div class="lab">💡 ${isP ? "Merktipp" : "Eselsbrücke"}</div><div class="val">${c.tip}</div></div>`;
+  let front, back;
+  if (store.dir === "front") {
+    front = `<div class="center"><div class="big${isP ? " phrase" : ""}">${c.front}</div>${rep}<div class="q">Was bedeutet das?</div></div>`;
+    back = `<div class="center"><div class="answer">${c.front}</div>${boxes(true)}</div>`;
+  } else {
+    front = `<div class="center"><div class="q">${isP ? "Welche Redewendung passt?" : "Welches Wort passt?"}</div><div class="mean">${c.mean}</div>${rep}</div>`;
+    back = `<div class="center"><div class="answer">${c.front}</div>${boxes(false)}</div>`;
+  }
+  return `<div class="flip" style="--dc:${d.c}">
+    <div class="face front" style="--dc:${d.c}">${tag}${front}<div class="tapme">👆 Tippen zum Umdrehen</div></div>
+    <div class="face back" style="--dc:${d.c}">${tag}${back}</div></div>
+    <div class="stamp ok">GEWUSST</div><div class="stamp no">NOCHMAL</div>`;
+}
+
+let cur = null;
+function renderCards() {
+  const stage = $("stage"); stage.innerHTML = "";
+  if (!S.queue.length) return finish();
+  if (S.queue.length > 1) { const nb = document.createElement("div"); nb.className = "card behind"; nb.innerHTML = faceHTML(byId[S.queue[1]]); stage.appendChild(nb); }
+  cur = document.createElement("div"); cur.className = "card enter"; cur.innerHTML = faceHTML(byId[S.queue[0]]);
+  stage.appendChild(cur); attachDrag(cur); updateBar();
+}
+function updateBar() {
+  $("deckName").textContent = S.deck.ico + " " + S.deck.name;
+  $("nK").textContent = "✓ " + S.known; $("nA").textContent = "✗ " + S.again;
+  $("nLeft").textContent = S.queue.length + " übrig";
+  $("progFill").style.width = (100 * S.known / S.total) + "%";
+}
+function flip() { if (cur) cur.classList.toggle("flipped"); }
+function answer(ok) {
+  if (!cur || cur.dataset.busy) return;
+  cur.dataset.busy = 1;
+  const id = S.queue.shift();
+  if (ok) { S.known++; store.known[id] = (store.known[id] || 0) + 1; }
+  else { S.again++; S.hard.add(id); delete store.known[id]; S.queue.splice(Math.min(S.queue.length, 4 + Math.floor(Math.random() * 3)), 0, id); }
+  save();
+  const dir = ok ? 1 : -1;
+  cur.style.transition = "transform .32s ease-in, opacity .32s ease-in";
+  cur.style.transform = `translateX(${dir * 140}vw) rotate(${dir * 24}deg)`;
+  cur.style.opacity = "0";
+  cur.querySelector(ok ? ".stamp.ok" : ".stamp.no").style.opacity = 1;
+  if (navigator.vibrate) navigator.vibrate(ok ? 15 : [10, 40, 10]);
+  setTimeout(renderCards, 260);
+}
+
+function attachDrag(el) {
+  let x0 = 0, y0 = 0, dx = 0, dy = 0, down = false, id = null;
+  const ok = el.querySelector(".stamp.ok"), no = el.querySelector(".stamp.no");
+  el.addEventListener("pointerdown", e => { down = true; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; dx = dy = 0;
+    el.setPointerCapture(id); el.style.transition = "none"; el.classList.remove("enter"); });
+  el.addEventListener("pointermove", e => { if (!down) return; dx = e.clientX - x0; dy = e.clientY - y0;
+    el.style.transform = `translate(${dx}px, ${dy * 0.25}px) rotate(${dx / 18}deg)`;
+    ok.style.opacity = Math.max(0, Math.min(1, dx / 110)); no.style.opacity = Math.max(0, Math.min(1, -dx / 110)); });
+  const end = () => { if (!down) return; down = false;
+    const w = el.getBoundingClientRect().width;
+    if (Math.abs(dx) > Math.min(110, w * 0.25)) { answer(dx > 0); return; }
+    el.style.transition = "transform .25s cubic-bezier(.2,1.4,.4,1)"; el.style.transform = ""; ok.style.opacity = no.style.opacity = 0;
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) flip(); };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+}
+
+function finish() {
+  const hard = [...S.hard];
+  const perfect = hard.length === 0;
+  $("trophy").textContent = perfect ? "🏆" : (hard.length <= 3 ? "🌟" : "💪");
+  $("doneTitle").textContent = perfect ? "Alles gewusst!" : "Stapel geschafft!";
+  $("doneText").textContent = perfect ? `Alle ${S.total} Karten beim ersten Mal gewusst. Super!`
+    : `${S.total} Karten geübt. ${hard.length} ${hard.length === 1 ? "Karte war" : "Karten waren"} schwierig:`;
+  $("hardList").innerHTML = hard.map(id => `<span>${byId[id].front}</span>`).join("");
+  $("againBtn").hidden = perfect;
+  show("done");
+  S.lastHard = hard;
+}
+
+// ---------- buttons & keys ----------
+$("startBtn").onclick = () => startSession();
+$("closeBtn").onclick = () => { renderDecks(); show("menu"); };
+$("okBtn").onclick = () => answer(true);
+$("noBtn").onclick = () => answer(false);
+$("turnBtn").onclick = flip;
+$("againBtn").onclick = () => startSession(S.lastHard);
+$("restartBtn").onclick = () => startSession();
+$("menuBtn").onclick = () => { renderDecks(); show("menu"); };
+document.addEventListener("keydown", e => {
+  if ($("study").hidden) return;
+  if (e.key === " " || e.key === "Enter" || e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); flip(); }
+  else if (e.key === "ArrowRight") answer(true);
+  else if (e.key === "ArrowLeft") answer(false);
+  else if (e.key === "Escape") { renderDecks(); show("menu"); }
+});
+document.addEventListener("gesturestart", e => e.preventDefault());
+renderDecks();
+</script>
+</body>
+</html>
