@@ -4,219 +4,137 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mathematik &middot; Gymi-Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #faf8f5; --panel: #ffffff; --ink: #2b2420; --ink-soft: #5c524a;
-    --accent: #8a4b2e; --accent-soft: #c97b4a; --line: #e7ddd1;
+    --bg: #fdf9f3; --panel: #ffffff; --ink: #2b2420; --ink-soft: #625850;
+    --accent: #8a4b2e; --accent-soft: #c97b4a; --line: #eee3d6; --shadow: 0 6px 18px rgba(80, 50, 20, .08);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #1c1814; --panel: #26211c; --ink: #f1ebe3; --ink-soft: #c9bfb3;
-      --accent: #e0a179; --accent-soft: #c97b4a; --line: #3a332c;
+      --accent: #e0a179; --accent-soft: #c97b4a; --line: #3a332c; --shadow: 0 6px 18px rgba(0,0,0,.35);
     }
   }
   :root[data-theme="dark"] {
     --bg: #1c1814; --panel: #26211c; --ink: #f1ebe3; --ink-soft: #c9bfb3;
-    --accent: #e0a179; --accent-soft: #c97b4a; --line: #3a332c;
+    --accent: #e0a179; --accent-soft: #c97b4a; --line: #3a332c; --shadow: 0 6px 18px rgba(0,0,0,.35);
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-    font-family: "Iowan Old Style", "Georgia", "Charter", serif; line-height: 1.6; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 32px 16px 80px; }
-  .crumbs { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 13px; color: var(--ink-soft); margin-bottom: 18px; }
+    font-family: "Nunito", ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", sans-serif; line-height: 1.55; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 18px 80px; }
+  .crumbs { font-size: 14px; color: var(--ink-soft); margin-bottom: 16px; font-weight: 700; }
   .crumbs a { color: var(--ink-soft); text-decoration: none; }
   .crumbs a:hover { color: var(--accent); }
-  .crumbs .sep { margin: 0 6px; opacity: .6; }
-  .eyebrow { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px;
-    color: var(--accent-soft); font-weight: 700; margin: 0 0 10px; }
-  h1 { font-size: 2em; margin: 0 0 10px; line-height: 1.2; }
-  .subtitle { color: var(--ink-soft); font-size: 1.05em; margin: 0 0 32px; }
-  h2 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft);
-    margin: 32px 0 12px; }
-  .list { display: flex; flex-direction: column; gap: 14px; }
-  a.card { display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-    padding: 20px 22px; text-decoration: none; color: var(--ink);
-    transition: border-color .15s ease, transform .15s ease; }
-  a.card:hover { border-color: var(--accent-soft); transform: translateY(-1px); }
-  .card-title { font-size: 1.15em; font-weight: 700; margin: 0 0 4px; }
-  .card-desc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 13px; color: var(--ink-soft); margin: 0; }
-  .tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 11px; text-transform: uppercase; letter-spacing: .04em; font-weight: 700;
-    padding: 2px 8px; border-radius: 100px; margin-left: 8px; vertical-align: middle;
-    background: color-mix(in srgb, var(--accent-soft) 18%, transparent); color: var(--accent); }
-  .arrow { font-size: 1.4em; color: var(--accent-soft); flex-shrink: 0; }
-  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .crumbs .sep { margin: 0 8px; opacity: .5; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; border-radius: 28px; padding: 36px 34px 30px;
+    background: linear-gradient(135deg, var(--h1), var(--h2)); color: #fff; box-shadow: var(--shadow); }
+  .hero .art { position: absolute; right: 0; top: 0; height: 100%; width: 56%; opacity: .95; pointer-events: none; }
+  .hero .txt { position: relative; max-width: 470px; }
+  .hero .kicker { text-transform: uppercase; letter-spacing: .14em; font-size: 12.5px; font-weight: 900; opacity: .9; margin: 0 0 6px; }
+  .hero h1 { font-size: 3em; line-height: 1.05; margin: 0 0 10px; font-weight: 900; letter-spacing: -.01em; }
+  .hero p.lead { font-size: 1.12em; margin: 0 0 18px; opacity: .95; font-weight: 600; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stat { background: rgba(255,255,255,.22); border: 1.5px solid rgba(255,255,255,.45); border-radius: 100px;
+    padding: 5px 14px; font-weight: 800; font-size: 14px; backdrop-filter: blur(2px); }
+
+  /* jump nav */
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 4px; }
+  .jump a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink);
+    background: var(--panel); border: 2px solid var(--line); border-radius: 100px; padding: 6px 14px 6px 8px;
+    font-weight: 800; font-size: 14.5px; transition: transform .15s, border-color .15s; }
+  .jump a:hover { transform: translateY(-2px); border-color: var(--c); }
+  .jump svg { width: 26px; height: 26px; padding: 3px; border-radius: 50%; color: #fff; background: var(--c); }
+
+  /* sections */
+  section { margin-top: 42px; scroll-margin-top: 12px; }
+  .sec-head { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; }
+  .sec-head .bubble { width: 52px; height: 52px; border-radius: 16px; background: var(--c); color: #fff;
+    display: grid; place-items: center; box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 70%, #000); transform: rotate(-4deg); }
+  .sec-head .bubble svg { width: 32px; height: 32px; }
+  .sec-head h2 { margin: 0; font-size: 1.65em; font-weight: 900; line-height: 1.15; }
+  .sec-head .count { font-size: 14px; color: var(--ink-soft); font-weight: 700; }
+
+  /* topic tiles */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+  a.tile { position: relative; display: flex; flex-direction: column; text-decoration: none; color: var(--ink);
+    background: var(--panel); border: 2px solid var(--line); border-radius: 22px; padding: 18px 20px 16px;
+    box-shadow: var(--shadow); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; overflow: hidden; }
+  a.tile::before { content: ""; position: absolute; right: -38px; top: -38px; width: 120px; height: 120px; border-radius: 50%;
+    background: color-mix(in srgb, var(--c) 13%, transparent); }
+  a.tile:hover { transform: translateY(-4px) rotate(-.4deg); border-color: var(--c); box-shadow: 0 12px 26px color-mix(in srgb, var(--c) 25%, transparent); }
+  .tile .icon { position: relative; width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center;
+    color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--panel)); margin-bottom: 12px; }
+  .tile .icon svg { width: 42px; height: 42px; }
+  .tile h3 { position: relative; font-size: 1.22em; font-weight: 900; margin: 0 0 6px; line-height: 1.2; }
+  .tile p { position: relative; font-size: 14.5px; color: var(--ink-soft); margin: 0 0 14px; flex: 1; }
+  .tile .go { position: relative; font-weight: 900; font-size: 14.5px; color: var(--c); }
+  .tile .go span { display: inline-block; transition: transform .18s; }
+  a.tile:hover .go span { transform: translateX(5px); }
+  .badge { position: absolute; top: 16px; right: 16px; z-index: 1; font-size: 12px; font-weight: 900; text-transform: uppercase;
+    letter-spacing: .05em; color: #fff; background: #e5487c; border-radius: 100px; padding: 3px 11px; transform: rotate(4deg);
+    box-shadow: 0 3px 0 #b8325e; }
+
+  /* exam cards */
+  .exams { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  a.exam { display: flex; gap: 14px; align-items: flex-start; text-decoration: none; color: var(--ink); background: var(--panel);
+    border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px; transition: transform .15s, border-color .15s; }
+  a.exam:hover { transform: translateY(-3px); border-color: var(--accent-soft); }
+  a.exam img { width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0; box-shadow: 0 0 0 2px var(--line); background: #fff; }
+  a.exam strong { display: block; font-size: 1.02em; font-weight: 900; line-height: 1.25; }
+  a.exam small { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 3px; line-height: 1.4; }
+
+  .tipbar { display: flex; gap: 14px; align-items: center; margin-top: 42px; background: var(--panel); border: 2px dashed var(--accent-soft);
+    border-radius: 20px; padding: 14px 18px; font-weight: 700; font-size: 15px; }
+  .tipbar svg { width: 44px; height: 44px; flex-shrink: 0; color: var(--accent-soft); }
+
+  footer { margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--line);
+    font-size: 13px; color: var(--ink-soft); text-align: center; font-weight: 700; }
   footer a { color: var(--ink-soft); }
-  @media (max-width: 480px) { h1 { font-size: 1.6em; } a.card { padding: 16px; } }
+  @media (max-width: 720px) {
+    .hero { padding: 26px 22px 22px; } .hero h1 { font-size: 2.3em; }
+    .hero .art { width: 100%; opacity: .25; }
+  }
+  @media (prefers-reduced-motion: reduce) { a.tile, a.exam, .jump a { transition: none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="crumbs"><a href="../">Gymi-Prep</a><span class="sep">/</span>Mathematik</div>
-  <p class="eyebrow">Mathematik &middot; Gymi-Vorbereitung</p>
-  <h1>Mathematik</h1>
-  <p class="subtitle">Leitf&auml;den zum Lernen und fr&uuml;here Pr&uuml;fungen zum &Uuml;ben.</p>
 
-  <h2>Zahlen, Algebra und Gr&ouml;ssen</h2>
-  <div class="list">
-    <a class="card" href="potenzen/">
-      <div>
-        <p class="card-title">Potenzen</p>
-        <p class="card-desc">Basis und Exponent, Quadrat- und Kubikzahlen, Reihenfolge, Rechenregeln durch Faktoren z&auml;hlen, Tricks &mdash; &Uuml;bungen in 3 Stufen mit Tipps und L&ouml;sungen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="periodische-dezimalzahlen/">
-      <div>
-        <p class="card-title">Periodische Dezimalzahlen in Br&uuml;che</p>
-        <p class="card-desc">Rein und gemischt periodisch, Sonderf&auml;lle wie 0,<span style="text-decoration: overline">9</span> = 1, R&uuml;ckweg Bruch &rarr; Dezimalzahl &mdash; rund 30 Beispiele und &Uuml;bungen mit L&ouml;sungen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="terme-gleichungen/">
-      <div>
-        <p class="card-title">Terme vereinfachen und Gleichungen l&ouml;sen</p>
-        <p class="card-desc">Potenzen und gleichartige Terme, Waage-Prinzip, L&ouml;sung als Dezimalbruch &mdash; Klammern, Text- und Geometrieaufgaben, Knobel-&Uuml;bungen mit L&ouml;sungen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="masseinheiten/">
-      <div>
-        <p class="card-title">Masseinheiten umrechnen</p>
-        <p class="card-desc">L&auml;nge, Fl&auml;che, Volumen, Liter und cc, Are und Hektare, Stellenwerttabelle, Sachaufgaben &mdash; &Uuml;bungen in 3 Stufen mit Tipps und L&ouml;sungen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="umgekehrt-proportional/">
-      <div>
-        <p class="card-title">Umgekehrte Proportionalit&auml;t<span class="tag">neu</span></p>
-        <p class="card-desc">Arbeiter, Maschinen, Pumpen und Vorr&auml;te: Dreisatz, Gesamtarbeit, Wechsel mittendrin, Eimer-Methode f&uuml;r verschieden schnelle Rohre &mdash; 20 &Uuml;bungen bis Pr&uuml;fungsniveau mit L&ouml;sungen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="zahnraeder/">
-      <div>
-        <p class="card-title">Zahnr&auml;der<span class="tag">neu</span></p>
-        <p class="card-desc">Umdrehungen, Drehrichtung, Zwischenrad und Velo-&Uuml;bersetzung, Markierungen wieder oben oder unten mit Zahnliste und kgV &mdash; 12 &Uuml;bungen mit Tipps und L&ouml;sungen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-  </div>
+  <header class="hero" style="--h1:#2f6fd0;--h2:#6a5ae0">
+    <svg class="art" viewBox="0 0 520 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<g opacity=".28"><circle cx="420" cy="70" r="90" fill="#fff"/><circle cx="260" cy="270" r="70" fill="#fff"/></g>
+<g transform="translate(410 165) rotate(12)" opacity=".95"><circle r="38" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle r="12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -44v-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(0)"/><path d="M0 -44v-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(45)"/><path d="M0 -44v-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(90)"/><path d="M0 -44v-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(135)"/><path d="M0 -44v-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180)"/><path d="M0 -44v-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(225)"/><path d="M0 -44v-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(270)"/><path d="M0 -44v-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(315)"/></g>
+<g transform="translate(250 70) rotate(-10)"><path d="M0 60L35 0l35 60z" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(300 175) rotate(8)"><rect width="62" height="62" rx="10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="18" r="5" fill="#fff"/><circle cx="31" cy="31" r="5" fill="#fff"/><circle cx="44" cy="44" r="5" fill="#fff"/></g>
+<text x="485" y="285" font-size="54" fill="#fff" font-family="Nunito, ui-rounded, sans-serif" font-weight="900" text-anchor="middle" transform="rotate(-8 485 285)">π</text>
+<text x="350" y="62" font-size="46" fill="#fff" font-family="Nunito, ui-rounded, sans-serif" font-weight="900" text-anchor="middle">+</text>
+<text x="470" y="40" font-size="38" fill="#fff" font-family="Nunito, ui-rounded, sans-serif" font-weight="900" text-anchor="middle" transform="rotate(10 470 40)">×</text>
+<text x="215" y="210" font-size="40" fill="#fff" font-family="Nunito, ui-rounded, sans-serif" font-weight="900" text-anchor="middle" transform="rotate(-12 215 210)">2³</text>
+<text x="380" y="285" font-size="36" fill="#fff" font-family="Nunito, ui-rounded, sans-serif" font-weight="900" text-anchor="middle">√</text>
+<path d="M190 140c40-30 70 20 110-10" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="3 10" stroke-linecap="round"/>
+</svg>
+    <div class="txt">
+      <p class="kicker">Gymi-Prep · Mathe-Welt</p>
+      <h1>Mathematik</h1>
+      <p class="lead">Rechnen, Knobeln und Zeichnen: Jeder Leitfaden erklärt Schritt für Schritt, mit Bildern, Tricks und Übungen mit Lösungen.</p>
+      <div class="stats"><span class="stat">13 Leitfäden</span><span class="stat">Prüfungen aus 7 Kantonen</span><span class="stat">Übungen mit Lösungen</span></div>
+    </div>
+  </header>
 
-  <h2>Geometrie</h2>
-  <div class="list">
-    <a class="card" href="geometrie/">
-      <div>
-        <p class="card-title">Geometrie-Leitfaden</p>
-        <p class="card-desc">Linien, Winkel, Dreiecke, Vierecke, Kreis und Satz des Thales, Umfang, Fl&auml;che und Volumen &mdash; mit Zeichnungen, Beispielen und &Uuml;bungen mit L&ouml;sungen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="spiegelung/">
-      <div>
-        <p class="card-title">Spiegelung</p>
-        <p class="card-desc">Achsen- und Punktspiegelung, Konstruktion mit Geodreieck und Zirkel, Symmetrie, zweimal spiegeln, k&uuml;rzester Weg &mdash; Zeichenaufgaben mit L&ouml;sungsbildern</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="drehung/">
-      <div>
-        <p class="card-title">Drehung um einen Punkt und um eine Gerade</p>
-        <p class="card-desc">K&auml;stchen-Trick, Konstruktion, Drehsymmetrie, Winkel an der Uhr, Rotationsk&ouml;rper (Zylinder, Kegel, Kugel) &mdash; Zeichenaufgaben mit L&ouml;sungsbildern</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="vergroessern/">
-      <div>
-        <p class="card-title">Vergr&ouml;ssern und Verkleinern</p>
-        <p class="card-desc">Streckfaktor und Massstab, Weg-Methode, Streckzentrum ausserhalb, in einer Ecke oder auf einer Seite, Bild einer Seite gegeben (Pr&uuml;fungsaufgabe) &mdash; Zeichenaufgaben mit L&ouml;sungsbildern</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="wuerfel/">
-      <div>
-        <p class="card-title">W&uuml;rfel kippen</p>
-        <p class="card-desc">Welche Zahl liegt am Ende oben? Gegen&uuml;ber = 7, Kipp-Regeln, Methode mit drei Zahlen, Tricks, Pr&uuml;fungsvarianten und W&uuml;rfelnetze &mdash; 16 &Uuml;bungen mit L&ouml;sungsbildern</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="wege-rahmen/">
-      <div>
-        <p class="card-title">Wege, Trottoirs und Rahmen</p>
-        <p class="card-desc">Wegfläche und Wegbreite berechnen: Rechteck, Quadrat, Kreisring, Rennbahn, Dreieck, L-Form, kreuzende Wege &mdash; Streifen-Methode, Probier-Tabelle, Schiebetrick, 16 &Uuml;bungen mit L&ouml;sungen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="ameisenweg/">
-      <div>
-        <p class="card-title">Die Ameise auf dem W&uuml;rfel<span class="tag">neu</span></p>
-        <p class="card-desc">K&uuml;rzester Weg &uuml;ber die Oberfl&auml;che: Netz aufklappen, Quadrat-Trick, Quader, Dose, Einzeichnen im Schr&auml;gbild &mdash; 11 &Uuml;bungen mit L&ouml;sungen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-  </div>
+  <nav class="jump" aria-label="Bereiche"><a href="#zahlen-algebra-und-groessen" style="--c:#3b82d6"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="31" font-size="18" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">123</text></svg>Zahlen, Algebra und Gr&ouml;ssen</a><a href="#geometrie" style="--c:#8b5cf6"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40L24 8l18 32z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Geometrie</a><a href="#fruehere-pruefungen" style="--c:#c97b4a"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="8" width="28" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 6h12v6H18z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 24l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Fr&uuml;here Pr&uuml;fungen</a></nav>
 
-  <h2>Fr&uuml;here Pr&uuml;fungen</h2>
-  <div class="list">
-    <a class="card" href="../zuerich/#mathematik">
-      <div>
-        <p class="card-title">Kanton Z&uuml;rich &middot; Mathematik (ZAP)</p>
-        <p class="card-desc">Zentrale Aufnahmepr&uuml;fungen Langgymnasium 2007&ndash;2025 &mdash; als PDF ansehen und herunterladen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="../mathe-bern/">
-      <div>
-        <p class="card-title">Kanton Bern &middot; Mathematik&nbsp;I</p>
-        <p class="card-desc">Aufnahmepr&uuml;fungen 2020&ndash;2026 &mdash; als PDF ansehen und herunterladen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="../glarus/#mathematik">
-      <div>
-        <p class="card-title">Kanton Glarus &middot; Mathematik</p>
-        <p class="card-desc">Aufnahmepr&uuml;fungen 1. Klasse 2019&ndash;2025 &mdash; als PDF ansehen und herunterladen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="../thurgau/#mathematik">
-      <div>
-        <p class="card-title">Kanton Thurgau &middot; Mathematik</p>
-        <p class="card-desc">Aufnahmepr&uuml;fungen Gymnasium 2016&ndash;2025 &mdash; nur Aufgaben, als PDF ansehen und herunterladen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="../stgallen/#mathematik">
-      <div>
-        <p class="card-title">Kanton St.&nbsp;Gallen &middot; Mathematik</p>
-        <p class="card-desc">Aufnahmepr&uuml;fungen Gymnasium 2022&ndash;2026 &mdash; nur Aufgaben, als PDF ansehen und herunterladen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="../schaffhausen/#mathematik">
-      <div>
-        <p class="card-title">Kanton Schaffhausen &middot; Mathematik</p>
-        <p class="card-desc">Aufnahmepr&uuml;fungen Gymnasium 2014&ndash;2024 &mdash; nur Aufgaben, als PDF ansehen und herunterladen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-    <a class="card" href="../graubuenden/#mathematik">
-      <div>
-        <p class="card-title">Kanton Graub&uuml;nden &middot; Mathematik</p>
-        <p class="card-desc">Aufnahmepr&uuml;fungen Gymnasium 2023&ndash;2026 &mdash; nur Aufgaben, als PDF ansehen und herunterladen</p>
-      </div>
-      <span class="arrow">&rarr;</span>
-    </a>
-  </div>
+  <section id="zahlen-algebra-und-groessen"><div class="sec-head" style="--c:#3b82d6"><div class="bubble"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="31" font-size="18" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">123</text></svg></div><div><h2>Zahlen, Algebra und Gr&ouml;ssen</h2><div class="count">6 Leitfäden</div></div></div><div class="grid"><a class="tile" href="potenzen/" style="--c:#3b82d6"><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="30" rx="8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="33" font-size="20" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">2</text><text x="32" y="24" font-size="13" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">3</text></svg></div><h3>Potenzen</h3><p>Basis und Exponent, Quadrat- und Kubikzahlen, Reihenfolge, Rechenregeln durch Faktoren z&auml;hlen, Tricks &mdash; &Uuml;bungen in 3 Stufen mit Tipps und L&ouml;sungen</p><span class="go">Los geht’s <span>→</span></span></a><a class="tile" href="periodische-dezimalzahlen/" style="--c:#f08a24"><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="32" font-size="17" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">0,3</text><path d="M28 13h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40h32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/></svg></div><h3>Periodische Dezimalzahlen in Br&uuml;che</h3><p>Rein und gemischt periodisch, Sonderf&auml;lle wie 0,<span style="text-decoration: overline">9</span> = 1, R&uuml;ckweg Bruch &rarr; Dezimalzahl &mdash; rund 30 Beispiele und &Uuml;bungen mit L&ouml;sungen</p><span class="go">Los geht’s <span>→</span></span></a><a class="tile" href="terme-gleichungen/" style="--c:#22a06b"><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v32M12 40h24M8 16h32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16l-5 11h10zM40 16l-5 11h10z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.5" fill="currentColor"/></svg></div><h3>Terme vereinfachen und Gleichungen l&ouml;sen</h3><p>Potenzen und gleichartige Terme, Waage-Prinzip, L&ouml;sung als Dezimalbruch &mdash; Klammern, Text- und Geometrieaufgaben, Knobel-&Uuml;bungen mit L&ouml;sungen</p><span class="go">Los geht’s <span>→</span></span></a><a class="tile" href="masseinheiten/" style="--c:#8b5cf6"><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="17" width="40" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 17v6M18 17v8M25 17v6M32 17v8M39 17v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Masseinheiten umrechnen</h3><p>L&auml;nge, Fl&auml;che, Volumen, Liter und cc, Are und Hektare, Stellenwerttabelle, Sachaufgaben &mdash; &Uuml;bungen in 3 Stufen mit Tipps und L&ouml;sungen</p><span class="go">Los geht’s <span>→</span></span></a><a class="tile" href="umgekehrt-proportional/" style="--c:#e5487c"><span class="badge">neu</span><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6v34h34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 10c2 18 10 25 27 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="22" r="2.5" fill="currentColor"/><circle cx="30" cy="33" r="2.5" fill="currentColor"/></svg></div><h3>Umgekehrte Proportionalit&auml;t</h3><p>Arbeiter, Maschinen, Pumpen und Vorr&auml;te: Dreisatz, Gesamtarbeit, Wechsel mittendrin, Eimer-Methode f&uuml;r verschieden schnelle Rohre &mdash; 20 &Uuml;bungen bis Pr&uuml;fungsniveau mit L&ouml;sungen</p><span class="go">Los geht’s <span>→</span></span></a><a class="tile" href="zahnraeder/" style="--c:#0ea5a4"><span class="badge">neu</span><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(0 24 24)"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(45 24 24)"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(90 24 24)"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(135 24 24)"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 24 24)"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(225 24 24)"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(270 24 24)"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(315 24 24)"/><circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6.5"/></svg></div><h3>Zahnr&auml;der</h3><p>Umdrehungen, Drehrichtung, Zwischenrad und Velo-&Uuml;bersetzung, Markierungen wieder oben oder unten mit Zahnliste und kgV &mdash; 12 &Uuml;bungen mit Tipps und L&ouml;sungen</p><span class="go">Los geht’s <span>→</span></span></a></div></section><section id="geometrie"><div class="sec-head" style="--c:#8b5cf6"><div class="bubble"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40L24 8l18 32z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h2>Geometrie</h2><div class="count">7 Leitfäden</div></div></div><div class="grid"><a class="tile" href="geometrie/" style="--c:#e0a500"><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40L24 8l18 32z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 40a10 10 0 0 0-8-9.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.5" fill="currentColor"/></svg></div><h3>Geometrie-Leitfaden</h3><p>Linien, Winkel, Dreiecke, Vierecke, Kreis und Satz des Thales, Umfang, Fl&auml;che und Volumen &mdash; mit Zeichnungen, Beispielen und &Uuml;bungen mit L&ouml;sungen</p><span class="go">Los geht’s <span>→</span></span></a><a class="tile" href="spiegelung/" style="--c:#3b82d6"><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><path d="M19 12L6 34h13z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 12l13 22H29z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Spiegelung</h3><p>Achsen- und Punktspiegelung, Konstruktion mit Geodreieck und Zirkel, Symmetrie, zweimal spiegeln, k&uuml;rzester Weg &mdash; Zeichenaufgaben mit L&ouml;sungsbildern</p><span class="go">Los geht’s <span>→</span></span></a><a class="tile" href="drehung/" style="--c:#f08a24"><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="3" fill="currentColor"/><path d="M38 20a15 15 0 1 1-6-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 4l-1 7 7 1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Drehung um einen Punkt und um eine Gerade</h3><p>K&auml;stchen-Trick, Konstruktion, Drehsymmetrie, Winkel an der Uhr, Rotationsk&ouml;rper (Zylinder, Kegel, Kugel) &mdash; Zeichenaufgaben mit L&ouml;sungsbildern</p><span class="go">Los geht’s <span>→</span></span></a><a class="tile" href="vergroessern/" style="--c:#22a06b"><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="26" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="8" width="22" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 26l5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/><path d="M8 44h32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".0"/></svg></div><h3>Vergr&ouml;ssern und Verkleinern</h3><p>Streckfaktor und Massstab, Weg-Methode, Streckzentrum ausserhalb, in einer Ecke oder auf einer Seite, Bild einer Seite gegeben (Pr&uuml;fungsaufgabe) &mdash; Zeichenaufgaben mit L&ouml;sungsbildern</p><span class="go">Los geht’s <span>→</span></span></a><a class="tile" href="wuerfel/" style="--c:#8b5cf6"><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="3" fill="currentColor"/><circle cx="24" cy="24" r="3" fill="currentColor"/><circle cx="31" cy="31" r="3" fill="currentColor"/></svg></div><h3>W&uuml;rfel kippen</h3><p>Welche Zahl liegt am Ende oben? Gegen&uuml;ber = 7, Kipp-Regeln, Methode mit drei Zahlen, Tricks, Pr&uuml;fungsvarianten und W&uuml;rfelnetze &mdash; 16 &Uuml;bungen mit L&ouml;sungsbildern</p><span class="go">Los geht’s <span>→</span></span></a><a class="tile" href="wege-rahmen/" style="--c:#e5487c"><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="15" width="22" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8l8 7M43 8l-8 7M5 40l8-7M43 40l-8-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Wege, Trottoirs und Rahmen</h3><p>Wegfläche und Wegbreite berechnen: Rechteck, Quadrat, Kreisring, Rennbahn, Dreieck, L-Form, kreuzende Wege &mdash; Streifen-Methode, Probier-Tabelle, Schiebetrick, 16 &Uuml;bungen mit L&ouml;sungen</p><span class="go">Los geht’s <span>→</span></span></a><a class="tile" href="ameisenweg/" style="--c:#0ea5a4"><span class="badge">neu</span><div class="icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16l12-8h20v24l-12 8H8z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16h20v24M28 16l12-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16L20 10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".0"/><path d="M9 17l13 11 17 3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/><circle cx="9" cy="17" r="3" fill="currentColor"/><circle cx="39" cy="31" r="3" fill="currentColor"/></svg></div><h3>Die Ameise auf dem W&uuml;rfel</h3><p>K&uuml;rzester Weg &uuml;ber die Oberfl&auml;che: Netz aufklappen, Quadrat-Trick, Quader, Dose, Einzeichnen im Schr&auml;gbild &mdash; 11 &Uuml;bungen mit L&ouml;sungen</p><span class="go">Los geht’s <span>→</span></span></a></div></section><section id="fruehere-pruefungen"><div class="sec-head" style="--c:#c97b4a"><div class="bubble"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="8" width="28" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 6h12v6H18z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 24l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h2>Fr&uuml;here Pr&uuml;fungen</h2><div class="count">7 Kantone</div></div></div><div class="exams"><a class="exam" href="../zuerich/#mathematik"><img src="../assets/flags/zh.svg" alt=""><span><strong>Kanton Z&uuml;rich &middot; Mathematik (ZAP)</strong><small>Zentrale Aufnahmepr&uuml;fungen Langgymnasium 2007&ndash;2025 &mdash; als PDF ansehen und herunterladen</small></span></a><a class="exam" href="../mathe-bern/"><img src="../assets/flags/be.svg" alt=""><span><strong>Kanton Bern &middot; Mathematik&nbsp;I</strong><small>Aufnahmepr&uuml;fungen 2020&ndash;2026 &mdash; als PDF ansehen und herunterladen</small></span></a><a class="exam" href="../glarus/#mathematik"><img src="../assets/flags/gl.svg" alt=""><span><strong>Kanton Glarus &middot; Mathematik</strong><small>Aufnahmepr&uuml;fungen 1. Klasse 2019&ndash;2025 &mdash; als PDF ansehen und herunterladen</small></span></a><a class="exam" href="../thurgau/#mathematik"><img src="../assets/flags/tg.svg" alt=""><span><strong>Kanton Thurgau &middot; Mathematik</strong><small>Aufnahmepr&uuml;fungen Gymnasium 2016&ndash;2025 &mdash; nur Aufgaben, als PDF ansehen und herunterladen</small></span></a><a class="exam" href="../stgallen/#mathematik"><img src="../assets/flags/sg.svg" alt=""><span><strong>Kanton St.&nbsp;Gallen &middot; Mathematik</strong><small>Aufnahmepr&uuml;fungen Gymnasium 2022&ndash;2026 &mdash; nur Aufgaben, als PDF ansehen und herunterladen</small></span></a><a class="exam" href="../schaffhausen/#mathematik"><img src="../assets/flags/sh.svg" alt=""><span><strong>Kanton Schaffhausen &middot; Mathematik</strong><small>Aufnahmepr&uuml;fungen Gymnasium 2014&ndash;2024 &mdash; nur Aufgaben, als PDF ansehen und herunterladen</small></span></a><a class="exam" href="../graubuenden/#mathematik"><img src="../assets/flags/gr.svg" alt=""><span><strong>Kanton Graub&uuml;nden &middot; Mathematik</strong><small>Aufnahmepr&uuml;fungen Gymnasium 2023&ndash;2026 &mdash; nur Aufgaben, als PDF ansehen und herunterladen</small></span></a></div></section>
 
-  <footer>gymi-prep &middot; <a href="../">Startseite</a> &middot; laufend erg&auml;nzt</footer>
+  <div class="tipbar"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="20" r="2.5" fill="currentColor"/><circle cx="31" cy="20" r="2.5" fill="currentColor"/><path d="M15 29c5 6 13 6 18 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tipp: Zuerst selbst probieren, dann den Tipp anschauen &ndash; und erst ganz am Schluss die Lösung.</span></div>
+
+  <footer>gymi-prep &middot; <a href="../">Startseite</a> &middot; laufend ergänzt</footer>
 </div>
 </body>
 </html>
