@@ -3,268 +3,292 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gymi-Prep &middot; Vorbereitung auf die Gymi-Aufnahmepr&uuml;fung</title>
+<title>Gymi-Prep &middot; Deutsch und Mathematik</title>
 <meta name="description" content="Leitf&auml;den, &Uuml;bungen und fr&uuml;here Aufnahmepr&uuml;fungen f&uuml;r Deutsch und Mathematik &ndash; Langgymnasium Kanton Z&uuml;rich und weitere Kantone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #faf8f5; --panel: #ffffff; --ink: #2b2420; --ink-soft: #5c524a;
-    --accent: #8a4b2e; --accent-soft: #c97b4a; --line: #e7ddd1;
-    --de: #2f6fb5; --ma: #2e9e6b;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bg: #fdf9f3; --panel: #ffffff; --ink: #2b2420; --ink-soft: #625850;
+    --accent: #8a4b2e; --accent-soft: #c97b4a; --line: #eee3d6; --shadow: 0 6px 18px rgba(80, 50, 20, .08);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #1c1814; --panel: #26211c; --ink: #f1ebe3; --ink-soft: #c9bfb3;
-      --accent: #e0a179; --accent-soft: #c97b4a; --line: #3a332c;
-      --de: #6aa6e8; --ma: #4cc58d;
+      --accent: #e0a179; --accent-soft: #c97b4a; --line: #3a332c; --shadow: 0 6px 18px rgba(0,0,0,.35);
     }
   }
   :root[data-theme="dark"] {
     --bg: #1c1814; --panel: #26211c; --ink: #f1ebe3; --ink-soft: #c9bfb3;
-    --accent: #e0a179; --accent-soft: #c97b4a; --line: #3a332c;
-    --de: #6aa6e8; --ma: #4cc58d;
+    --accent: #e0a179; --accent-soft: #c97b4a; --line: #3a332c; --shadow: 0 6px 18px rgba(0,0,0,.35);
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-    font-family: "Iowan Old Style", Georgia, Charter, serif; line-height: 1.6; }
-  a { color: inherit; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 20px 80px; }
+    font-family: "Nunito", ui-rounded, "SF Pro Rounded", -apple-system, "Segoe UI", sans-serif; line-height: 1.55; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 18px 80px; }
+  .crumbs { font-size: 14px; color: var(--ink-soft); margin-bottom: 16px; font-weight: 700; }
+  .crumbs a { color: var(--ink-soft); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { margin: 0 8px; opacity: .5; }
 
-  /* Hero */
-  .hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
-  .eyebrow { font-family: var(--sans); text-transform: uppercase; letter-spacing: .12em; font-size: 12px;
-    color: var(--accent-soft); font-weight: 700; margin: 0 0 10px; }
-  h1 { font-size: 2.6em; line-height: 1.1; margin: 0 0 12px; }
-  .subtitle { color: var(--ink-soft); font-size: 1.1em; margin: 0; max-width: 560px; }
-  .stats { display: flex; gap: 10px; font-family: var(--sans); }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; text-align: center; min-width: 88px; }
-  .stat b { display: block; font-size: 1.5em; line-height: 1.1; color: var(--accent); }
-  .stat span { font-size: 12px; color: var(--ink-soft); }
+  /* hero */
+  .hero { position: relative; overflow: hidden; border-radius: 28px; padding: 36px 34px 30px;
+    background: linear-gradient(135deg, var(--h1), var(--h2)); color: #fff; box-shadow: var(--shadow); }
+  .hero .art { position: absolute; right: 0; top: 0; height: 100%; width: 56%; opacity: .95; pointer-events: none; }
+  .hero .txt { position: relative; max-width: 470px; }
+  .hero .kicker { text-transform: uppercase; letter-spacing: .14em; font-size: 12.5px; font-weight: 900; opacity: .9; margin: 0 0 6px; }
+  .hero h1 { font-size: 3em; line-height: 1.05; margin: 0 0 10px; font-weight: 900; letter-spacing: -.01em; }
+  .hero p.lead { font-size: 1.12em; margin: 0 0 18px; opacity: .95; font-weight: 600; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stat { background: rgba(255,255,255,.22); border: 1.5px solid rgba(255,255,255,.45); border-radius: 100px;
+    padding: 5px 14px; font-weight: 800; font-size: 14px; backdrop-filter: blur(2px); }
 
-  /* Section headings */
-  .sec { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
-  h2 { font-family: var(--sans); font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); margin: 0; }
-  .sec p { font-family: var(--sans); font-size: 13px; color: var(--ink-soft); margin: 0; }
-  section + section { margin-top: 48px; }
+  /* jump nav */
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 4px; }
+  .jump a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink);
+    background: var(--panel); border: 2px solid var(--line); border-radius: 100px; padding: 6px 14px 6px 8px;
+    font-weight: 800; font-size: 14.5px; transition: transform .15s, border-color .15s; }
+  .jump a:hover { transform: translateY(-2px); border-color: var(--c); }
+  .jump svg { width: 26px; height: 26px; padding: 3px; border-radius: 50%; color: #fff; background: var(--c); }
 
-  /* Subject cards */
-  .subjects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .subject { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
-    padding: 24px 24px 20px; display: flex; flex-direction: column; border-top: 5px solid var(--c);
-    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
-  .subject:hover { box-shadow: 0 6px 22px rgba(0,0,0,.06); transform: translateY(-2px); }
-  .subject.de { --c: var(--de); } .subject.ma { --c: var(--ma); }
-  .subj-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
-  .icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0;
-    background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c);
-    font-family: var(--sans); font-weight: 800; font-size: 22px; }
-  .subject h3 { font-size: 1.6em; margin: 0; line-height: 1.15; }
-  .subject h3 a { text-decoration: none; }
-  .subject h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
-  .count { font-family: var(--sans); font-size: 12.5px; color: var(--ink-soft); }
-  .subject p.desc { color: var(--ink-soft); margin: 4px 0 14px; font-size: .98em; }
-  .group { font-family: var(--sans); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin: 6px 0 6px; font-weight: 700; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-  .chip { position: relative; z-index: 1; font-family: var(--sans); font-size: 13px; text-decoration: none;
-    padding: 4px 11px; border-radius: 100px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
-    transition: border-color .12s, color .12s, background .12s; }
-  .chip:hover { border-color: var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 8%, var(--panel)); }
-  .chip.new::after { content: "neu"; font-size: 10px; font-weight: 700; text-transform: uppercase; margin-left: 6px;
-    color: var(--accent); }
-  .cta { margin-top: auto; padding-top: 12px; font-family: var(--sans); font-size: 14px; font-weight: 700; color: var(--c); }
+  /* sections */
+  section { margin-top: 42px; scroll-margin-top: 12px; }
+  .sec-head { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; }
+  .sec-head .bubble { width: 52px; height: 52px; border-radius: 16px; background: var(--c); color: #fff;
+    display: grid; place-items: center; box-shadow: 0 4px 0 color-mix(in srgb, var(--c) 70%, #000); transform: rotate(-4deg); }
+  .sec-head .bubble svg { width: 32px; height: 32px; }
+  .sec-head h2 { margin: 0; font-size: 1.65em; font-weight: 900; line-height: 1.15; }
+  .sec-head .count { font-size: 14px; color: var(--ink-soft); font-weight: 700; }
 
-  /* Canton grid */
-  .cantons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  a.canton { display: flex; flex-direction: column; gap: 10px; background: var(--panel); border: 1px solid var(--line);
-    border-radius: 14px; padding: 16px; text-decoration: none; color: var(--ink);
-    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease; }
-  a.canton:hover { border-color: var(--accent-soft); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.06); }
-  .c-head { display: flex; align-items: center; gap: 12px; }
-  .flag { width: 40px; height: 40px; border-radius: 6px; flex-shrink: 0; box-shadow: 0 0 0 1px rgba(0,0,0,.12); background: #fff; }
-  .c-name { font-weight: 700; font-size: 1.08em; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
-  .c-kurz { font-family: var(--sans); font-size: 11.5px; color: var(--ink-soft); }
-  .c-rows { font-family: var(--sans); font-size: 12.5px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 3px; }
-  .c-rows span b { color: var(--ink); font-weight: 600; }
-  .tag { display: inline-block; font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: .04em;
-    text-transform: uppercase; padding: 2px 8px; border-radius: 100px; margin-right: 4px; }
-  .tag.ma { background: color-mix(in srgb, var(--ma) 15%, transparent); color: var(--ma); }
-  .tag.de { background: color-mix(in srgb, var(--de) 15%, transparent); color: var(--de); }
-  .tag.zap { background: var(--accent); color: #fff; }
-  a.canton.featured { border-color: color-mix(in srgb, var(--accent-soft) 60%, var(--line)); }
-  .canton.soon { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
-    border: 1.5px dashed var(--line); border-radius: 14px; padding: 16px; color: var(--ink-soft);
-    font-family: var(--sans); font-size: 13px; }
+  /* topic tiles */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+  a.tile { position: relative; display: flex; flex-direction: column; text-decoration: none; color: var(--ink);
+    background: var(--panel); border: 2px solid var(--line); border-radius: 22px; padding: 18px 20px 16px;
+    box-shadow: var(--shadow); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; overflow: hidden; }
+  a.tile::before { content: ""; position: absolute; right: -38px; top: -38px; width: 120px; height: 120px; border-radius: 50%;
+    background: color-mix(in srgb, var(--c) 13%, transparent); }
+  a.tile:hover { transform: translateY(-4px) rotate(-.4deg); border-color: var(--c); box-shadow: 0 12px 26px color-mix(in srgb, var(--c) 25%, transparent); }
+  .tile .icon { position: relative; width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center;
+    color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--panel)); margin-bottom: 12px; }
+  .tile .icon svg { width: 42px; height: 42px; }
+  .tile h3 { position: relative; font-size: 1.22em; font-weight: 900; margin: 0 0 6px; line-height: 1.2; }
+  .tile p { position: relative; font-size: 14.5px; color: var(--ink-soft); margin: 0 0 14px; flex: 1; }
+  .tile .go { position: relative; font-weight: 900; font-size: 14.5px; color: var(--c); }
+  .tile .go span { display: inline-block; transition: transform .18s; }
+  a.tile:hover .go span { transform: translateX(5px); }
+  .badge { position: absolute; top: 16px; right: 16px; z-index: 1; font-size: 12px; font-weight: 900; text-transform: uppercase;
+    letter-spacing: .05em; color: #fff; background: #e5487c; border-radius: 100px; padding: 3px 11px; transform: rotate(4deg);
+    box-shadow: 0 3px 0 #b8325e; }
 
-  .tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; font-family: var(--sans); font-size: 13.5px; }
-  .tip { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; color: var(--ink-soft); }
-  .tip b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 2px; }
+  /* exam cards */
+  .exams { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  a.exam { display: flex; gap: 14px; align-items: flex-start; text-decoration: none; color: var(--ink); background: var(--panel);
+    border: 2px solid var(--line); border-radius: 18px; padding: 14px 16px; transition: transform .15s, border-color .15s; }
+  a.exam:hover { transform: translateY(-3px); border-color: var(--accent-soft); }
+  a.exam img { width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0; box-shadow: 0 0 0 2px var(--line); background: #fff; }
+  a.exam strong { display: block; font-size: 1.02em; font-weight: 900; line-height: 1.25; }
+  a.exam small { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 3px; line-height: 1.4; }
 
-  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--sans);
-    font-size: 12px; color: var(--ink-soft); text-align: center; }
+  .tipbar { display: flex; gap: 14px; align-items: center; margin-top: 42px; background: var(--panel); border: 2px dashed var(--accent-soft);
+    border-radius: 20px; padding: 14px 18px; font-weight: 700; font-size: 15px; }
+  .tipbar svg { width: 44px; height: 44px; flex-shrink: 0; color: var(--accent-soft); }
 
-  @media (max-width: 860px) { .cantons { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 2px solid var(--line);
+    font-size: 13px; color: var(--ink-soft); text-align: center; font-weight: 700; }
+  footer a { color: var(--ink-soft); }
   @media (max-width: 720px) {
-    .subjects, .tips { grid-template-columns: 1fr; }
-    .cantons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    a.canton { padding: 12px; } .flag { width: 32px; height: 32px; } .c-head { gap: 9px; }
-    .c-name { font-size: 1em; } .sec { flex-direction: column; gap: 2px; }
-    h1 { font-size: 2em; }
-    .stats { width: 100%; } .stat { flex: 1; min-width: 0; }
+    .hero { padding: 26px 22px 22px; } .hero h1 { font-size: 2.3em; }
+    .hero .art { width: 100%; opacity: .25; }
   }
-  @media (max-width: 380px) { .cantons { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { a.tile, a.exam, .jump a { transition: none; } }
+
+  .hero { padding: 40px 36px 32px; }
+  .hero h1 { font-size: 3.4em; }
+  .hero .txt { max-width: 540px; }
+  .bigstats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+  .bigstat { background: rgba(255,255,255,.2); border: 2px solid rgba(255,255,255,.5); border-radius: 18px;
+    padding: 8px 16px; text-align: center; min-width: 96px; }
+  .bigstat b { display: block; font-size: 1.9em; font-weight: 900; line-height: 1.1; }
+  .bigstat span { font-size: 13px; font-weight: 800; opacity: .95; }
+  .sec-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 44px 0 16px; }
+  .sec-title h2 { margin: 0; font-size: 1.8em; font-weight: 900; }
+  .sec-title p { margin: 0; color: var(--ink-soft); font-weight: 700; font-size: 15px; }
+
+  .subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 22px; }
+  .subject { background: var(--panel); border: 2px solid var(--line); border-radius: 26px; overflow: hidden; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; }
+  a.subj-top { display: flex; align-items: center; gap: 14px; padding: 20px 22px; color: #fff; text-decoration: none;
+    background: linear-gradient(135deg, var(--g1), var(--g2)); }
+  .subj-icon { width: 60px; height: 60px; border-radius: 18px; background: rgba(255,255,255,.22); border: 2px solid rgba(255,255,255,.5);
+    display: grid; place-items: center; flex-shrink: 0; transform: rotate(-5deg); }
+  .subj-icon svg { width: 42px; height: 42px; color: #fff; }
+  .subj-title { display: block; font-size: 1.7em; font-weight: 900; line-height: 1.1; }
+  .subj-count { display: block; font-size: 14px; font-weight: 800; opacity: .95; }
+  .subj-go { margin-left: auto; font-size: 1.8em; font-weight: 900; transition: transform .18s; }
+  a.subj-top:hover .subj-go { transform: translateX(6px); }
+  .subj-body { padding: 16px 22px 20px; display: flex; flex-direction: column; flex: 1; }
+  .subj-body .desc { margin: 0 0 6px; color: var(--ink-soft); font-weight: 600; }
+  .group { margin: 14px 0 8px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .1em; font-weight: 900; color: var(--ink-soft); }
+  .kchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  a.kchip { position: relative; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: var(--ink);
+    background: color-mix(in srgb, var(--c) 10%, var(--panel)); border: 2px solid color-mix(in srgb, var(--c) 35%, transparent);
+    border-radius: 100px; padding: 4px 12px 4px 5px; font-weight: 800; font-size: 14px; transition: transform .15s, background .15s; }
+  a.kchip:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--c) 20%, var(--panel)); }
+  .ki { width: 28px; height: 28px; border-radius: 50%; background: var(--panel); color: var(--c); display: grid; place-items: center; }
+  .ki svg { width: 21px; height: 21px; }
+  .new-dot { position: absolute; top: -5px; right: -4px; width: 13px; height: 13px; border-radius: 50%; background: #e5487c;
+    border: 2px solid var(--panel); }
+  a.cta { margin-top: auto; padding-top: 18px; font-weight: 900; color: var(--g1); text-decoration: none; }
+  a.cta span { display: inline-block; transition: transform .18s; }
+  a.cta:hover span { transform: translateX(5px); }
+  .legend { font-size: 13px; color: var(--ink-soft); font-weight: 700; margin: 10px 2px 0; display: flex; align-items: center; gap: 7px; }
+  .legend i { width: 11px; height: 11px; border-radius: 50%; background: #e5487c; display: inline-block; }
+
+  .cantons { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  a.canton, .canton { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink); background: var(--panel);
+    border: 2px solid var(--line); border-radius: 20px; padding: 16px; transition: transform .15s, border-color .15s; box-shadow: var(--shadow); }
+  a.canton:hover { transform: translateY(-3px) rotate(-.5deg); border-color: var(--accent-soft); }
+  a.canton.featured { border-color: #2f6fd0; background: color-mix(in srgb, #2f6fd0 7%, var(--panel)); }
+  .c-head { display: flex; gap: 12px; align-items: center; }
+  .flag { width: 46px; height: 46px; border-radius: 12px; box-shadow: 0 0 0 2px var(--line); background: #fff; }
+  .c-name { font-weight: 900; font-size: 1.2em; line-height: 1.1; }
+  .c-kurz { font-size: 13px; color: var(--ink-soft); font-weight: 700; }
+  .canton .tag { display: inline-block; font-size: 11.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em;
+    border-radius: 100px; padding: 2px 10px; margin-right: 5px; color: #fff; }
+  .tag.ma { background: #3b82d6; } .tag.de { background: #e0662f; } .tag.zap { background: #8b5cf6; }
+  .c-rows { display: flex; flex-direction: column; font-size: 13.5px; color: var(--ink-soft); font-weight: 700; }
+  .c-rows b { color: var(--ink); }
+  .canton.soon { align-items: center; justify-content: center; text-align: center; border-style: dashed; box-shadow: none;
+    color: var(--ink-soft); font-weight: 800; background: transparent; }
+  .canton.soon svg { width: 34px; height: 34px; color: var(--accent-soft); }
+
+  .tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .tip { position: relative; background: var(--panel); border: 2px solid var(--line); border-radius: 22px; padding: 18px 18px 16px;
+    box-shadow: var(--shadow); border-top: 6px solid var(--c); }
+  .tip .ticon { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; color: var(--c);
+    background: color-mix(in srgb, var(--c) 15%, var(--panel)); margin-bottom: 10px; }
+  .tip .ticon svg { width: 34px; height: 34px; }
+  .tip b { display: block; font-size: 1.15em; font-weight: 900; margin-bottom: 4px; }
+  @media (max-width: 560px) { .bigstat { min-width: 0; flex: 1; padding: 8px 6px; } .bigstat b { font-size: 1.5em; } .hero h1 { font-size: 2.6em; } }
+  .tip span:last-child { color: var(--ink-soft); font-weight: 600; font-size: 14.5px; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <header class="hero">
-    <div>
-      <p class="eyebrow">Langgymnasium &middot; Aufnahmepr&uuml;fung nach der 6. Klasse</p>
+  <header class="hero" style="--h1:#0ea5a4;--h2:#3b6fd6">
+    <svg class="art" viewBox="0 0 520 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<g opacity=".25"><circle cx="430" cy="60" r="100" fill="#fff"/><circle cx="250" cy="285" r="70" fill="#fff"/></g>
+<g transform="translate(300 120) rotate(-8)"><path d="M-62 -20L0 -48 62 -20 0 8z" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-36 -8v28c20 14 52 14 72 0v-28" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 -20v34" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="62" cy="18" r="5" fill="#fff"/></g>
+<g transform="translate(440 200) rotate(14)"><circle r="32" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle r="10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -38v-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(0)"/><path d="M0 -38v-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(45)"/><path d="M0 -38v-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(90)"/><path d="M0 -38v-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(135)"/><path d="M0 -38v-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180)"/><path d="M0 -38v-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(225)"/><path d="M0 -38v-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(270)"/><path d="M0 -38v-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(315)"/></g>
+<g transform="translate(250 215) rotate(-10)"><rect x="-30" y="-30" width="60" height="60" rx="12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text y="16" font-size="42" fill="#fff" font-family="Nunito, ui-rounded, sans-serif" font-weight="900" text-anchor="middle">A</text></g>
+<text x="350" y="275" font-size="44" fill="#fff" font-family="Nunito, ui-rounded, sans-serif" font-weight="900" text-anchor="middle" transform="rotate(8 350 275)">π</text>
+<text x="215" y="70" font-size="40" fill="#fff" font-family="Nunito, ui-rounded, sans-serif" font-weight="900" text-anchor="middle">+</text>
+<text x="470" y="60" font-size="44" fill="#fff" font-family="Nunito, ui-rounded, sans-serif" font-weight="900" text-anchor="middle">„“</text>
+<g transform="translate(500 120)"><path d="M0-14l4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1z" fill="#fff"/></g>
+<g transform="translate(200 150) scale(.7)"><path d="M0-14l4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1z" fill="#fff"/></g>
+</svg>
+    <div class="txt">
+      <p class="kicker">Langgymnasium &middot; Aufnahmeprüfung nach der 6. Klasse</p>
       <h1>Gymi-Prep</h1>
-      <p class="subtitle">Leitf&auml;den mit Beispielen und &Uuml;bungen f&uuml;r Deutsch und Mathematik &ndash; und fr&uuml;here Aufnahmepr&uuml;fungen aus sieben Kantonen zum Trainieren.</p>
-    </div>
-    <div class="stats" aria-label="&Uuml;bersicht">
-      <div class="stat"><b>18</b><span>Leitf&auml;den</span></div>
-      <div class="stat"><b>79</b><span>Pr&uuml;fungen</span></div>
-      <div class="stat"><b>7</b><span>Kantone</span></div>
+      <p class="lead">Leitfäden mit Beispielen und Übungen für Deutsch und Mathematik &ndash; und frühere Aufnahmeprüfungen aus sieben Kantonen zum Trainieren.</p>
+      <div class="bigstats" aria-label="Übersicht">
+        <div class="bigstat"><b>21</b><span>Leitfäden</span></div>
+        <div class="bigstat"><b>79</b><span>Prüfungen</span></div>
+        <div class="bigstat"><b>7</b><span>Kantone</span></div>
+      </div>
     </div>
   </header>
 
   <section aria-labelledby="lernen">
-    <div class="sec"><h2 id="lernen">Lernen &amp; &Uuml;ben</h2><p>Tippe auf ein Thema, um direkt hinzuspringen</p></div>
+    <div class="sec-title"><h2 id="lernen">Lernen &amp; Üben</h2><p>Tippe auf ein Thema, um direkt hinzuspringen</p></div>
     <div class="subjects">
-
-      <article class="subject de">
-        <div class="subj-head">
-          <div class="icon" aria-hidden="true">Aa</div>
-          <div>
-            <h3><a href="deutsch/">Deutsch</a></h3>
-            <span class="count">8 Leitf&auml;den &middot; Pr&uuml;fungen ZH &amp; GL</span>
-          </div>
-        </div>
-        <p class="desc">Aufsatz schreiben, Wortschatz erweitern und Grammatik sicher anwenden.</p>
-        <p class="group">Aufsatz &amp; Wortschatz</p>
-        <div class="chips">
-          <a class="chip" href="aufsatz/">Aufsatz</a>
-          <a class="chip" href="aufsatz-phrasen/">Aufsatz-Phrasen</a>
-          <a class="chip" href="wortschatz/">Wortschatz</a>
-          <a class="chip new" href="wortfamilien/">Wortfamilien</a>
-        </div>
-        <p class="group">Grammatik</p>
-        <div class="chips">
-          <a class="chip new" href="artikel-der-die-das/">der, die, das</a>
-          <a class="chip" href="dativ-akkusativ/">Dativ &amp; Akkusativ</a>
-          <a class="chip" href="artikel-kasus/">Nomen, Artikel &amp; Adjektive</a>
-        </div>
-        <p class="group">Textverst&auml;ndnis</p>
-        <div class="chips">
-          <a class="chip new" href="ein-guter-rat/">Ein guter Rat</a>
-        </div>
-        <span class="cta">Alle Deutsch-Inhalte &rarr;</span>
-      </article>
-
-      <article class="subject ma">
-        <div class="subj-head">
-          <div class="icon" aria-hidden="true">&#8721;</div>
-          <div>
-            <h3><a href="mathematik/">Mathematik</a></h3>
-            <span class="count">13 Leitf&auml;den &middot; Pr&uuml;fungen aus 7 Kantonen</span>
-          </div>
-        </div>
-        <p class="desc">Jeder Leitfaden mit Zeichnungen, Tricks und &Uuml;bungen in drei Stufen &ndash; mit L&ouml;sungen.</p>
-        <p class="group">Zahlen, Algebra &amp; Sachrechnen</p>
-        <div class="chips">
-          <a class="chip" href="mathematik/potenzen/">Potenzen</a>
-          <a class="chip" href="mathematik/terme-gleichungen/">Terme &amp; Gleichungen</a>
-          <a class="chip" href="mathematik/periodische-dezimalzahlen/">Periodische Dezimalzahlen</a>
-          <a class="chip" href="mathematik/masseinheiten/">Masseinheiten</a>
-          <a class="chip new" href="mathematik/umgekehrt-proportional/">Umgekehrt proportional</a>
-          <a class="chip new" href="mathematik/zahnraeder/">Zahnr&auml;der</a>
-        </div>
-        <p class="group">Geometrie</p>
-        <div class="chips">
-          <a class="chip" href="mathematik/geometrie/">Geometrie</a>
-          <a class="chip" href="mathematik/spiegelung/">Spiegelung</a>
-          <a class="chip" href="mathematik/drehung/">Drehung</a>
-          <a class="chip" href="mathematik/vergroessern/">Vergr&ouml;ssern</a>
-          <a class="chip" href="mathematik/wuerfel/">W&uuml;rfel kippen</a>
-          <a class="chip new" href="mathematik/wege-rahmen/">Wege &amp; Rahmen</a>
-          <a class="chip new" href="mathematik/ameisenweg/">Ameisenweg</a>
-        </div>
-        <span class="cta">Alle Mathematik-Inhalte &rarr;</span>
-      </article>
-
+<article class="subject" style="--g1:#e0662f;--g2:#e5487c">
+  <a class="subj-top" href="deutsch/">
+    <span class="subj-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="34" font-size="26" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">Aa</text></svg></span>
+    <span><span class="subj-title">Deutsch</span><span class="subj-count">8 Leitfäden · Prüfungen ZH &amp; GL</span></span>
+    <span class="subj-go">→</span>
+  </a>
+  <div class="subj-body">
+    <p class="desc">Aufsatz schreiben, Wortschatz erweitern und Grammatik sicher anwenden.</p>
+    <p class="group">Aufsatz &amp; Wortschatz</p><div class="kchips"><a class="kchip" href="aufsatz/" style="--c:#f08a24"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h20l8 8v28H10z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 20h14M16 27h14M16 34h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 6v8h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Aufsatz</a><a class="kchip" href="aufsatz-phrasen/" style="--c:#22a06b"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h36v22H22l-9 8v-8H6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="30" font-size="20" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">„ “</text></svg></span>Aufsatz-Phrasen</a><a class="kchip" href="wortschatz/" style="--c:#8b5cf6"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-5-4-12-4-18-2v28c6-2 13-2 18 2 5-4 12-4 18-2V10c-6-2-13-2-18 2z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 12v28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Wortschatz</a><a class="kchip" href="wortfamilien/" style="--c:#e5487c"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V24M24 30l-10-8M24 26l10-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Wortfamilien<i class="new-dot" title="neu"></i></a></div><p class="group">Grammatik</p><div class="kchips"><a class="kchip" href="artikel-der-die-das/" style="--c:#0ea5a4"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="8" width="42" height="9" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="20" width="42" height="9" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="32" width="42" height="9" rx="4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="15.5" font-size="8" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">der</text><text x="24" y="27.5" font-size="8" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">die</text><text x="24" y="39.5" font-size="8" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">das</text></svg></span>der, die, das<i class="new-dot" title="neu"></i></a><a class="kchip" href="dativ-akkusativ/" style="--c:#e0a500"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="17" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="27" y="12" width="17" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="12.5" y="30" font-size="14" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">3</text><text x="35.5" y="30" font-size="14" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">4</text></svg></span>Dativ &amp; Akkusativ</a><a class="kchip" href="artikel-kasus/" style="--c:#3b82d6"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="38" height="34" rx="5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 18h38M5 29h38M18 7v34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Nomen, Artikel &amp; Adjektive</a></div><p class="group">Textverst&auml;ndnis</p><div class="kchips"><a class="kchip" href="ein-guter-rat/" style="--c:#f08a24"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6a12 12 0 0 0-7 21.7V33h14v-5.3A12 12 0 0 0 24 6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 38h12M20 43h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Ein guter Rat<i class="new-dot" title="neu"></i></a></div>
+    <a class="cta" href="deutsch/">Alle Deutsch-Inhalte <span>→</span></a>
+  </div>
+</article>
+<article class="subject" style="--g1:#2f6fd0;--g2:#6a5ae0">
+  <a class="subj-top" href="mathematik/">
+    <span class="subj-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="35" font-size="30" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">∑</text></svg></span>
+    <span><span class="subj-title">Mathematik</span><span class="subj-count">13 Leitfäden · Prüfungen aus 7 Kantonen</span></span>
+    <span class="subj-go">→</span>
+  </a>
+  <div class="subj-body">
+    <p class="desc">Jeder Leitfaden mit Zeichnungen, Tricks und Übungen in drei Stufen – mit Lösungen.</p>
+    <p class="group">Zahlen, Algebra &amp; Sachrechnen</p><div class="kchips"><a class="kchip" href="mathematik/potenzen/" style="--c:#3b82d6"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="30" rx="8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="20" y="33" font-size="20" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">2</text><text x="32" y="24" font-size="13" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">3</text></svg></span>Potenzen</a><a class="kchip" href="mathematik/terme-gleichungen/" style="--c:#f08a24"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v32M12 40h24M8 16h32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16l-5 11h10zM40 16l-5 11h10z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.5" fill="currentColor"/></svg></span>Terme &amp; Gleichungen</a><a class="kchip" href="mathematik/periodische-dezimalzahlen/" style="--c:#22a06b"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><text x="24" y="32" font-size="17" fill="currentColor" font-family="Nunito, ui-rounded, system-ui, sans-serif" font-weight="900" text-anchor="middle">0,3</text><path d="M28 13h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40h32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/></svg></span>Periodische Dezimalzahlen</a><a class="kchip" href="mathematik/masseinheiten/" style="--c:#8b5cf6"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="17" width="40" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 17v6M18 17v8M25 17v6M32 17v8M39 17v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Masseinheiten</a><a class="kchip" href="mathematik/umgekehrt-proportional/" style="--c:#e5487c"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6v34h34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 10c2 18 10 25 27 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="22" r="2.5" fill="currentColor"/><circle cx="30" cy="33" r="2.5" fill="currentColor"/></svg></span>Umgekehrt proportional<i class="new-dot" title="neu"></i></a><a class="kchip" href="mathematik/zahnraeder/" style="--c:#0ea5a4"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(0 24 24)"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(45 24 24)"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(90 24 24)"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(135 24 24)"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 24 24)"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(225 24 24)"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(270 24 24)"/><path d="M24 4v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(315 24 24)"/><circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6.5"/></svg></span>Zahnr&auml;der<i class="new-dot" title="neu"></i></a></div><p class="group">Geometrie</p><div class="kchips"><a class="kchip" href="mathematik/geometrie/" style="--c:#e0a500"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40L24 8l18 32z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 40a10 10 0 0 0-8-9.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.5" fill="currentColor"/></svg></span>Geometrie</a><a class="kchip" href="mathematik/spiegelung/" style="--c:#3b82d6"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/><path d="M19 12L6 34h13z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 12l13 22H29z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Spiegelung</a><a class="kchip" href="mathematik/drehung/" style="--c:#f08a24"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="3" fill="currentColor"/><path d="M38 20a15 15 0 1 1-6-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 4l-1 7 7 1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Drehung</a><a class="kchip" href="mathematik/vergroessern/" style="--c:#22a06b"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="26" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="8" width="22" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 26l5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/><path d="M8 44h32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".0"/></svg></span>Vergr&ouml;ssern</a><a class="kchip" href="mathematik/wuerfel/" style="--c:#8b5cf6"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="3" fill="currentColor"/><circle cx="24" cy="24" r="3" fill="currentColor"/><circle cx="31" cy="31" r="3" fill="currentColor"/></svg></span>W&uuml;rfel kippen</a><a class="kchip" href="mathematik/wege-rahmen/" style="--c:#e5487c"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="13" y="15" width="22" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8l8 7M43 8l-8 7M5 40l8-7M43 40l-8-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Wege &amp; Rahmen<i class="new-dot" title="neu"></i></a><a class="kchip" href="mathematik/ameisenweg/" style="--c:#0ea5a4"><span class="ki"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16l12-8h20v24l-12 8H8z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16h20v24M28 16l12-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16L20 10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity=".0"/><path d="M9 17l13 11 17 3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/><circle cx="9" cy="17" r="3" fill="currentColor"/><circle cx="39" cy="31" r="3" fill="currentColor"/></svg></span>Ameisenweg<i class="new-dot" title="neu"></i></a></div>
+    <a class="cta" href="mathematik/">Alle Mathematik-Inhalte <span>→</span></a>
+  </div>
+</article>
     </div>
+    <p class="legend"><i></i> neu dazugekommen</p>
   </section>
 
   <section aria-labelledby="pruefungen">
-    <div class="sec"><h2 id="pruefungen">Fr&uuml;here Pr&uuml;fungen</h2><p>Als PDF ansehen, ausdrucken und auf Zeit l&ouml;sen</p></div>
+    <div class="sec-title"><h2 id="pruefungen">Frühere Prüfungen</h2><p>Als PDF ansehen, ausdrucken und auf Zeit lösen</p></div>
     <div class="cantons">
-
-      <a class="canton featured" href="zuerich/">
+<a class="canton featured" href="zuerich/">
         <div class="c-head"><img class="flag" src="assets/flags/zh.svg" alt="" width="40" height="40">
           <div><div class="c-name">Z&uuml;rich</div><div class="c-kurz">ZAP &middot; Langgymnasium</div></div></div>
         <div><span class="tag zap">ZAP</span><span class="tag ma">Mathe</span><span class="tag de">Deutsch</span></div>
         <div class="c-rows"><span>Mathe <b>2007&ndash;2025</b></span><span>Deutsch <b>2015&ndash;2025</b></span></div>
       </a>
-
-      <a class="canton" href="mathe-bern/">
+<a class="canton" href="mathe-bern/">
         <div class="c-head"><img class="flag" src="assets/flags/be.svg" alt="" width="40" height="40">
           <div><div class="c-name">Bern</div><div class="c-kurz">GYM1</div></div></div>
         <div><span class="tag ma">Mathe</span></div>
         <div class="c-rows"><span>Mathematik&nbsp;I <b>2020&ndash;2026</b></span></div>
       </a>
-
-      <a class="canton" href="glarus/">
+<a class="canton" href="glarus/">
         <div class="c-head"><img class="flag" src="assets/flags/gl.svg" alt="" width="40" height="40">
           <div><div class="c-name">Glarus</div><div class="c-kurz">1. Klasse Gymnasium</div></div></div>
         <div><span class="tag ma">Mathe</span><span class="tag de">Deutsch</span></div>
         <div class="c-rows"><span>Mathe <b>2019&ndash;2025</b></span><span>Deutsch <b>2019&ndash;2025</b></span></div>
       </a>
-
-      <a class="canton" href="graubuenden/">
+<a class="canton" href="graubuenden/">
         <div class="c-head"><img class="flag" src="assets/flags/gr.svg" alt="" width="40" height="40">
           <div><div class="c-name">Graub&uuml;nden</div><div class="c-kurz">1G &middot; Untergymnasium</div></div></div>
         <div><span class="tag ma">Mathe</span></div>
         <div class="c-rows"><span>Mathe <b>2023&ndash;2026</b></span><span>deutsch / italienisch</span></div>
       </a>
-
-      <a class="canton" href="schaffhausen/">
+<a class="canton" href="schaffhausen/">
         <div class="c-head"><img class="flag" src="assets/flags/sh.svg" alt="" width="40" height="40">
           <div><div class="c-name">Schaffhausen</div><div class="c-kurz">Kantonsschule</div></div></div>
         <div><span class="tag ma">Mathe</span></div>
         <div class="c-rows"><span>Mathe <b>2014&ndash;2024</b></span><span>mit Taschenrechner</span></div>
       </a>
-
-      <a class="canton" href="stgallen/">
+<a class="canton" href="stgallen/">
         <div class="c-head"><img class="flag" src="assets/flags/sg.svg" alt="" width="40" height="40">
           <div><div class="c-name">St.&nbsp;Gallen</div><div class="c-kurz">Gymnasium</div></div></div>
         <div><span class="tag ma">Mathe</span></div>
         <div class="c-rows"><span>Mathematik&nbsp;1 <b>2022&ndash;2026</b></span></div>
       </a>
-
-      <a class="canton" href="thurgau/">
+<a class="canton" href="thurgau/">
         <div class="c-head"><img class="flag" src="assets/flags/tg.svg" alt="" width="40" height="40">
           <div><div class="c-name">Thurgau</div><div class="c-kurz">Kantonsschulen</div></div></div>
         <div><span class="tag ma">Mathe</span></div>
         <div class="c-rows"><span>Mathe <b>2016&ndash;2025</b></span><span>ohne Taschenrechner</span></div>
       </a>
-
-      <div class="canton soon" aria-hidden="true">Weitere Kantone<br>folgen</div>
-
+<div class="canton soon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6v36M6 24h36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Weitere Kantone<br>folgen</div>
     </div>
   </section>
 
   <section aria-labelledby="tipps">
-    <div class="sec"><h2 id="tipps">So &uuml;bst du am besten</h2></div>
-    <div class="tips">
-      <div class="tip"><b>1. Thema lernen</b>Leitfaden lesen, Beispiele nachrechnen, dann die &Uuml;bungen der Stufe&nbsp;1 l&ouml;sen.</div>
-      <div class="tip"><b>2. Vertiefen</b>Stufe&nbsp;2 und 3 ohne L&ouml;sung versuchen. Tipps erst aufklappen, wenn du feststeckst.</div>
-      <div class="tip"><b>3. Pr&uuml;fung simulieren</b>Eine alte Pr&uuml;fung ausdrucken, Zeit stoppen und danach Fehler-Themen wiederholen.</div>
-    </div>
+    <div class="sec-title"><h2 id="tipps">So übst du am besten</h2></div>
+    <div class="tips"><div class="tip" style="--c:#22a06b"><span class="ticon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-5-4-12-4-18-2v28c6-2 13-2 18 2 5-4 12-4 18-2V10c-6-2-13-2-18 2z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 12v28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>1. Thema lernen</b><span>Leitfaden lesen, Beispiele nachrechnen, dann die &Uuml;bungen der Stufe&nbsp;1 l&ouml;sen.</span></div><div class="tip" style="--c:#8b5cf6"><span class="ticon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6a12 12 0 0 0-7 21.7V33h14v-5.3A12 12 0 0 0 24 6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 38h12M20 43h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>2. Vertiefen</b><span>Stufe&nbsp;2 und 3 ohne L&ouml;sung versuchen. Tipps erst aufklappen, wenn du feststeckst.</span></div><div class="tip" style="--c:#e5487c"><span class="ticon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 27v-8M24 27l6 4M20 6h8M24 6v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>3. Pr&uuml;fung simulieren</b><span>Eine alte Pr&uuml;fung ausdrucken, Zeit stoppen und danach Fehler-Themen wiederholen.</span></div></div>
   </section>
 
-  <footer>gymi-prep &middot; laufend erg&auml;nzt &middot; Kantonswappen: Wikimedia Commons (gemeinfrei)</footer>
+  <div class="tipbar"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="20" r="2.5" fill="currentColor"/><circle cx="31" cy="20" r="2.5" fill="currentColor"/><path d="M15 29c5 6 13 6 18 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Jeden Tag ein bisschen ist besser als einmal ganz viel. Viel Erfolg!</span></div>
+
+  <footer>gymi-prep &middot; laufend ergänzt &middot; Kantonswappen: Wikimedia Commons (gemeinfrei)</footer>
 </div>
 </body>
 </html>
