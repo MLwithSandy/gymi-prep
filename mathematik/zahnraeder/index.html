@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zahnräder &middot; Mathematik &middot; Gymi-Prep</title>
+<style>
+  :root {
+    --bg: #faf8f5; --panel: #ffffff; --ink: #2b2420; --ink-soft: #5c524a;
+    --accent: #8a4b2e; --accent-soft: #c97b4a; --line: #e7ddd1;
+    --cds-text-primary: var(--ink); --cds-text-secondary: var(--ink-soft);
+    --cds-chart-axis: #b3a99d; --cds-chart-categorical-1: #2f6fb5;
+    --cds-chart-categorical-2: #d9692b; --cds-chart-categorical-3: #2e9e6b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1814; --panel: #26211c; --ink: #f1ebe3; --ink-soft: #c9bfb3;
+      --accent: #e0a179; --accent-soft: #c97b4a; --line: #3a332c;
+      --cds-chart-axis: #7a7065; --cds-chart-categorical-1: #6aa6e8;
+      --cds-chart-categorical-2: #f08a4b; --cds-chart-categorical-3: #4cc58d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1814; --panel: #26211c; --ink: #f1ebe3; --ink-soft: #c9bfb3;
+    --accent: #e0a179; --accent-soft: #c97b4a; --line: #3a332c;
+    --cds-chart-axis: #7a7065; --cds-chart-categorical-1: #6aa6e8;
+    --cds-chart-categorical-2: #f08a4b; --cds-chart-categorical-3: #4cc58d;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Iowan Old Style", "Georgia", "Charter", serif; line-height: 1.6; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+  .sans, .crumbs, .eyebrow, table, figcaption, .toc, .note, .pager, footer, .solution summary {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .crumbs { font-size: 13px; color: var(--ink-soft); margin-bottom: 18px; }
+  .crumbs a { color: var(--ink-soft); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { margin: 0 6px; opacity: .6; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px;
+    color: var(--accent-soft); font-weight: 700; margin: 0 0 10px; }
+  h1 { font-size: 2em; margin: 0 0 10px; line-height: 1.2; }
+  .subtitle { color: var(--ink-soft); font-size: 1.05em; margin: 0 0 24px; }
+  h2 { font-size: 1.55em; line-height: 1.25; margin: 56px 0 12px; padding-top: 16px;
+    border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+  h3 { font-size: 1.15em; margin: 32px 0 8px; scroll-margin-top: 16px; }
+  p, li { font-size: 1.02em; }
+  a { color: var(--accent); }
+  strong { font-weight: 700; }
+  .toc { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 20px; margin: 0 0 8px; font-size: 14px; }
+  .toc p { margin: 0 0 8px; font-weight: 700; font-size: 13px; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--accent-soft); }
+  .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 28px; }
+  .toc li { font-size: 14px; margin: 2px 0; break-inside: avoid; }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc a:hover { color: var(--accent); }
+  .table-wrap { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--line);
+    border-radius: 10px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 700; color: var(--ink); background: color-mix(in srgb, var(--accent-soft) 10%, transparent); }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { font-weight: 600; }
+  .fig { margin: 18px 0 8px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px; }
+  .fig svg { display: block; width: 100%; height: auto; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .fig figcaption { font-size: 12px; color: var(--ink-soft); margin-top: 6px; text-align: center; }
+  .note { font-size: 14px; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-left: 3px solid var(--accent-soft);
+    border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+  .tasks { list-style: none; padding-left: 0; }
+  .tasks li { padding-left: 28px; position: relative; margin: 6px 0; }
+  .tasks li::before { content: ""; position: absolute; left: 0; top: 6px; width: 15px; height: 15px;
+    border: 1.5px solid var(--accent-soft); border-radius: 4px; }
+  details.solution { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 16px; margin: 14px 0; }
+  details.solution summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--accent); }
+  details.solution[open] summary { margin-bottom: 8px; }
+  .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 48px; }
+  .pager a { flex: 1; font-size: 14px; text-decoration: none; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .pager a:hover { border-color: var(--accent-soft); }
+  .pager .next { text-align: right; }
+  .pager small { display: block; color: var(--ink-soft); font-size: 12px; }
+  .totop { font-size: 13px; text-align: right; margin: 6px 0 0; }
+  .totop a { color: var(--ink-soft); text-decoration: none; }
+  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--ink-soft); text-align: center; }
+  footer a { color: var(--ink-soft); }
+  @media (max-width: 560px) { h1 { font-size: 1.6em; } .toc ol { columns: 1; } .fig { padding: 6px; } }
+  @media print {
+    .toc, .pager, .totop, footer, .crumbs { display: none; }
+    details.solution { display: block; } details.solution > * { display: block; }
+    .fig, table { break-inside: avoid; }
+    h2 { break-before: page; }
+  }
+
+  .per { text-decoration: overline; text-decoration-thickness: 1.5px; }
+  .pager > span { flex: 1; }
+  sup { font-size: 0.72em; line-height: 0; }
+  details.hint p, details.answer p { margin: 4px 0 8px; }
+  ol li { margin: 2px 0; }
+  h3.lvl { display: flex; align-items: center; gap: 10px; }
+  h3.lvl::before { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 100px; }
+  h3.lvl-1::before { content: "Stufe 1"; color: #2e7d4f; background: color-mix(in srgb, #2e9e6b 16%, transparent); }
+  h3.lvl-2::before { content: "Stufe 2"; color: #8a5a00; background: color-mix(in srgb, #d99a1e 20%, transparent); }
+  h3.lvl-3::before { content: "Stufe 3"; color: #a33a2a; background: color-mix(in srgb, #d9542b 18%, transparent); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) h3.lvl-1::before { color: #6fd39e; }
+    :root:not([data-theme="light"]) h3.lvl-2::before { color: #f0c060; } :root:not([data-theme="light"]) h3.lvl-3::before { color: #f39a80; } }
+  .task { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 6px; margin: 14px 0; }
+  .task > p:first-child { margin-top: 0; }
+  details.hint, details.answer { margin: 8px 0 10px; }
+  details.hint summary, details.answer summary { cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px; font-weight: 700; display: inline-block; padding: 3px 12px; border-radius: 100px; }
+  details.hint summary { color: #8a5a00; background: color-mix(in srgb, #d99a1e 16%, transparent); }
+  details.answer summary { color: var(--accent); background: color-mix(in srgb, var(--accent-soft) 16%, transparent); }
+  details.hint[open] summary, details.answer[open] summary { margin-bottom: 6px; }
+  details.hint > *:not(summary), details.answer > *:not(summary) { font-size: 0.97em; }
+  .keybox { background: color-mix(in srgb, var(--cds-chart-categorical-1) 9%, var(--panel)); border: 1px solid color-mix(in srgb, var(--cds-chart-categorical-1) 35%, transparent);
+    border-radius: 12px; padding: 12px 18px; margin: 16px 0; }
+  .keybox p { margin: 6px 0; }
+  @media print { details.hint, details.answer { display: block; } }
+</style>
+  <style>
+  .formula { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700;
+    font-size: 1.05em; background: var(--panel); border: 1px dashed var(--accent-soft); border-radius: 8px;
+    padding: 8px 12px; margin: 8px 0; display: inline-block; }
+  .steps li { margin: 4px 0; }
+  .calc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: .95em;
+    background: color-mix(in srgb, var(--cds-chart-categorical-3) 7%, var(--panel)); border-radius: 8px; padding: 8px 14px; margin: 8px 0 14px; }
+  .calc p { margin: 3px 0; }
+  .type { display:inline-block; font-family: -apple-system, sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--accent-soft);
+    border-radius: 100px; padding: 2px 10px; margin-right: 6px; vertical-align: middle; }
+  </style>
+</head>
+
+<body>
+<div class="wrap" id="top">
+  <div class="crumbs"><a href="../../">Gymi-Prep</a><span class="sep">/</span><a href="../">Mathematik</a><span class="sep">/</span>Zahnräder</div>
+  <p class="eyebrow">Mathematik &middot; Sachrechnen &middot; Gymi-Vorbereitung</p>
+  <h1>Zahnräder: Umdrehungen, Drehrichtung und Markierungen</h1>
+  <p class="subtitle">Zwei Zahnräder greifen ineinander: Wie oft dreht sich jedes Rad? In welche Richtung? Wann stehen beide Markierungen wieder oben oder unten? Mit dem Zähne-Zähler, der Zahnliste und dem kgV &ndash; und 12 Übungen in drei Stufen.</p>
+
+  <nav class="toc" aria-label="Inhalt">
+    <p>Inhalt</p>
+    <ol>
+      <li><a href="#grundidee">Die Grundidee: Zähne zählen</a></li><li><a href="#uebersetzung">Wie oft dreht sich jedes Rad?</a></li><li><a href="#richtung">Die Drehrichtung</a></li><li><a href="#oben">Beide Markierungen wieder oben</a></li><li><a href="#unten">Beide Markierungen unten</a></li><li><a href="#start">Andere Startpositionen</a></li><li><a href="#tipps">Lösungsweg und typische Fehler</a></li><li><a href="#uebungen">Übungen</a></li>
+    </ol>
+  </nav>
+
+<h2 id="grundidee">Die Grundidee: Zähne zählen, nicht Umdrehungen</h2>
+<p>Zwei Zahnräder greifen ineinander. Dort, wo sie sich berühren, schiebt jeder Zahn von Rad A genau einen Zahn von Rad B weiter. Darum gilt:</p>
+<div class="keybox">
+<p><strong>An der Berührungsstelle wandern bei beiden Rädern immer gleich viele Zähne vorbei.</strong></p>
+<p>Eine ganze Umdrehung = so viele Zähne, wie das Rad hat. Eine halbe Umdrehung = die Hälfte davon.</p>
+</div>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-label="Zwei Zahnräder mit 40 und 24 Zähnen, beide Markierungen oben" font-size="13"><text x="24.0" y="28.0" fill="var(--cds-text-primary)" font-size="15" font-weight="600" text-anchor="start">Zwei Zahnräder greifen ineinander</text><path d="M246.1,102.6 L247.5,92.6 L252.5,92.6 L253.9,102.6 L259.1,103.0 L262.0,93.4 L266.9,94.2 L266.7,104.2 L271.8,105.4 L276.2,96.4 L280.9,97.9 L279.2,107.8 L283.9,109.8 L289.7,101.6 L294.1,103.8 L290.9,113.3 L295.3,116.0 L302.3,108.8 L306.3,111.7 L301.6,120.6 L305.5,124.0 L313.6,117.9 L317.1,121.4 L311.0,129.5 L314.4,133.4 L323.3,128.7 L326.2,132.7 L319.0,139.7 L321.7,144.1 L331.2,140.9 L333.4,145.3 L325.2,151.1 L327.2,155.8 L337.1,154.1 L338.6,158.8 L329.6,163.2 L330.8,168.3 L340.8,168.1 L341.6,173.0 L332.0,175.9 L332.4,181.1 L342.4,182.5 L342.4,187.5 L332.4,188.9 L332.0,194.1 L341.6,197.0 L340.8,201.9 L330.8,201.7 L329.6,206.8 L338.6,211.2 L337.1,215.9 L327.2,214.2 L325.2,218.9 L333.4,224.7 L331.2,229.1 L321.7,225.9 L319.0,230.3 L326.2,237.3 L323.3,241.3 L314.4,236.6 L311.0,240.5 L317.1,248.6 L313.6,252.1 L305.5,246.0 L301.6,249.4 L306.3,258.3 L302.3,261.2 L295.3,254.0 L290.9,256.7 L294.1,266.2 L289.7,268.4 L283.9,260.2 L279.2,262.2 L280.9,272.1 L276.2,273.6 L271.8,264.6 L266.7,265.8 L266.9,275.8 L262.0,276.6 L259.1,267.0 L253.9,267.4 L252.5,277.4 L247.5,277.4 L246.1,267.4 L240.9,267.0 L238.0,276.6 L233.1,275.8 L233.3,265.8 L228.2,264.6 L223.8,273.6 L219.1,272.1 L220.8,262.2 L216.1,260.2 L210.3,268.4 L205.9,266.2 L209.1,256.7 L204.7,254.0 L197.7,261.2 L193.7,258.3 L198.4,249.4 L194.5,246.0 L186.4,252.1 L182.9,248.6 L189.0,240.5 L185.6,236.6 L176.7,241.3 L173.8,237.3 L181.0,230.3 L178.3,225.9 L168.8,229.1 L166.6,224.7 L174.8,218.9 L172.8,214.2 L162.9,215.9 L161.4,211.2 L170.4,206.8 L169.2,201.7 L159.2,201.9 L158.4,197.0 L168.0,194.1 L167.6,188.9 L157.6,187.5 L157.6,182.5 L167.6,181.1 L168.0,175.9 L158.4,173.0 L159.2,168.1 L169.2,168.3 L170.4,163.2 L161.4,158.8 L162.9,154.1 L172.8,155.8 L174.8,151.1 L166.6,145.3 L168.8,140.9 L178.3,144.1 L181.0,139.7 L173.8,132.7 L176.7,128.7 L185.6,133.4 L189.0,129.5 L182.9,121.4 L186.4,117.9 L194.5,124.0 L198.4,120.6 L193.7,111.7 L197.7,108.8 L204.7,116.0 L209.1,113.3 L205.9,103.8 L210.3,101.6 L216.1,109.8 L220.8,107.8 L219.1,97.9 L223.8,96.4 L228.2,105.4 L233.3,104.2 L233.1,94.2 L238.0,93.4 L240.9,103.0 Z" fill="var(--cds-chart-categorical-1)" fill-opacity="0.22" stroke="var(--cds-chart-categorical-1)" stroke-width="1.6"/><circle cx="250" cy="185" r="15.8" fill="none" stroke="var(--cds-chart-categorical-1)" stroke-width="1.6"/><polygon points="250.0,97.0 242.0,111.0 258.0,111.0" fill="var(--cds-text-primary)" fill-opacity="0.9" stroke="var(--cds-text-primary)" stroke-width="1" stroke-linejoin="round"/><path d="M393.3,137.8 L395.7,128.0 L400.8,128.7 L400.6,138.7 L405.4,140.0 L410.3,131.2 L415.0,133.2 L412.3,142.9 L416.6,145.3 L423.6,138.1 L427.6,141.2 L422.4,149.8 L426.0,153.4 L434.6,148.2 L437.7,152.2 L430.5,159.2 L432.9,163.5 L442.6,160.8 L444.6,165.5 L435.8,170.4 L437.1,175.2 L447.1,175.0 L447.8,180.1 L438.0,182.5 L438.0,187.5 L447.8,189.9 L447.1,195.0 L437.1,194.8 L435.8,199.6 L444.6,204.5 L442.6,209.2 L432.9,206.5 L430.5,210.8 L437.7,217.8 L434.6,221.8 L426.0,216.6 L422.4,220.2 L427.6,228.8 L423.6,231.9 L416.6,224.7 L412.3,227.1 L415.0,236.8 L410.3,238.8 L405.4,230.0 L400.6,231.3 L400.8,241.3 L395.7,242.0 L393.3,232.2 L388.3,232.2 L385.9,242.0 L380.8,241.3 L381.0,231.3 L376.2,230.0 L371.3,238.8 L366.6,236.8 L369.3,227.1 L365.0,224.7 L358.0,231.9 L354.0,228.8 L359.2,220.2 L355.6,216.6 L347.0,221.8 L343.9,217.8 L351.1,210.8 L348.7,206.5 L339.0,209.2 L337.0,204.5 L345.8,199.6 L344.5,194.8 L334.5,195.0 L333.8,189.9 L343.6,187.5 L343.6,182.5 L333.8,180.1 L334.5,175.0 L344.5,175.2 L345.8,170.4 L337.0,165.5 L339.0,160.8 L348.7,163.5 L351.1,159.2 L343.9,152.2 L347.0,148.2 L355.6,153.4 L359.2,149.8 L354.0,141.2 L358.0,138.1 L365.0,145.3 L369.3,142.9 L366.6,133.2 L371.3,131.2 L376.2,140.0 L381.0,138.7 L380.8,128.7 L385.9,128.0 L388.3,137.8 Z" fill="var(--cds-chart-categorical-2)" fill-opacity="0.22" stroke="var(--cds-chart-categorical-2)" stroke-width="1.6"/><circle cx="390.8" cy="185" r="9.5" fill="none" stroke="var(--cds-chart-categorical-2)" stroke-width="1.6"/><polygon points="390.8,132.2 382.8,146.2 398.8,146.2" fill="var(--cds-text-primary)" fill-opacity="0.9" stroke="var(--cds-text-primary)" stroke-width="1" stroke-linejoin="round"/><path d="M154.7,130.0 A110.0,110.0 0 0 1 305.0,89.7" fill="none" stroke="var(--cds-chart-categorical-1)" stroke-width="2.2"/><polygon points="313.7,94.7 306.3,83.5 300.3,93.9" fill="var(--cds-chart-categorical-1)" fill-opacity="1" stroke="var(--cds-chart-categorical-1)" stroke-width="1" stroke-linejoin="round"/><path d="M455.6,147.6 A74.80000000000001,74.80000000000001 0 0 0 353.4,120.2" fill="none" stroke="var(--cds-chart-categorical-2)" stroke-width="2.2"/><polygon points="344.7,125.2 352.1,114.0 358.1,124.4" fill="var(--cds-chart-categorical-2)" fill-opacity="1" stroke="var(--cds-chart-categorical-2)" stroke-width="1" stroke-linejoin="round"/><text x="250.0" y="315.0" fill="var(--cds-chart-categorical-1)" font-size="13" font-weight="700" text-anchor="middle">Rad A: 40 Zähne</text><text x="390.8" y="279.8" fill="var(--cds-chart-categorical-2)" font-size="13" font-weight="700" text-anchor="middle">Rad B: 24 Zähne</text><circle cx="338.0" cy="185.0" r="6" fill="#f2b300" stroke="var(--cds-text-primary)" stroke-width="2"/><line x1="342.0" y1="193.0" x2="560.0" y2="300.0" stroke="var(--cds-text-secondary)" stroke-width="1" stroke-linecap="round"/><text x="566.0" y="296.0" fill="var(--cds-text-primary)" font-size="12.5" font-weight="600" text-anchor="start">Berührungsstelle: hier wandern</text><text x="566.0" y="313.0" fill="var(--cds-text-primary)" font-size="12.5" font-weight="600" text-anchor="start">bei beiden Rädern gleich viele</text><text x="566.0" y="330.0" fill="var(--cds-text-primary)" font-size="12.5" font-weight="600" text-anchor="start">Zähne vorbei</text><text x="132.0" y="107.0" fill="var(--cds-chart-categorical-1)" font-size="12" font-weight="400" text-anchor="end">im Uhrzeigersinn</text><text x="473.6" y="126.2" fill="var(--cds-chart-categorical-2)" font-size="12" font-weight="400" text-anchor="start">gegen den</text><text x="473.6" y="142.2" fill="var(--cds-chart-categorical-2)" font-size="12" font-weight="400" text-anchor="start">Uhrzeigersinn</text></svg><figcaption>Rad A hat 40 Zähne, Rad B hat 24 Zähne. Beide Markierungen (▲) stehen am Anfang oben.</figcaption></figure>
+<p>Stell dir einen Zähler an der Berührungsstelle vor, der jeden vorbeiwandernden Zahn zählt. Fast jede Zahnrad-Aufgabe wird einfach, wenn du mit diesem Zähler rechnest und erst am Schluss in Umdrehungen umrechnest.</p>
+<p class="totop"><a href="#top">&uarr; nach oben</a></p>
+
+<h2 id="uebersetzung">Wie oft dreht sich jedes Rad?</h2>
+<p>Dreht sich Rad A (40 Zähne) einmal, wandern 40 Zähne vorbei. Rad B hat nur 24 Zähne, also dreht es sich 40 : 24 = 1⅔-mal. <strong>Das kleinere Rad dreht sich öfter.</strong></p>
+<div class="keybox">
+<p><strong>Zähne A · Umdrehungen A = Zähne B · Umdrehungen B</strong></p>
+<p>Doppelt so viele Zähne &rarr; halb so viele Umdrehungen. Das ist <a href="../umgekehrt-proportional/">umgekehrt proportional</a>.</p>
+</div>
+<div class="table-wrap"><table>
+<tr><th>Rad A (40 Zähne) dreht sich …</th><th>vorbeigewanderte Zähne</th><th>Rad B (24 Zähne) dreht sich …</th></tr>
+<tr><td>1-mal</td><td>40</td><td>40 : 24 = 1⅔-mal</td></tr>
+<tr><td>1½-mal</td><td>60</td><td>60 : 24 = 2½-mal</td></tr>
+<tr><td>3-mal</td><td>120</td><td>120 : 24 = 5-mal</td></tr>
+</table></div>
+<div class="note"><strong>Velo:</strong> Bei Kette und Zahnrädern am Velo gilt dasselbe. Die Kette schiebt vorne und hinten gleich viele Zähne weiter. Vorne 48 Zähne, hinten 16 Zähne: Eine Pedalumdrehung dreht das Hinterrad 48 : 16 = 3-mal.</div>
+<p class="totop"><a href="#top">&uarr; nach oben</a></p>
+
+<h2 id="richtung">Die Drehrichtung</h2>
+<p>Zwei Räder, die direkt ineinandergreifen, drehen sich immer <strong>gegeneinander</strong>: das eine im Uhrzeigersinn (↻), das andere gegen den Uhrzeigersinn (↺).</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 285" role="img" aria-label="Drei Zahnräder in einer Reihe mit abwechselnder Drehrichtung" font-size="13"><text x="24.0" y="28.0" fill="var(--cds-text-primary)" font-size="15" font-weight="600" text-anchor="start">Nachbarräder drehen immer gegeneinander</text><path d="M105.0,101.3 L106.1,93.6 L109.9,93.6 L111.0,101.3 L115.0,101.6 L117.3,94.2 L121.0,94.8 L120.9,102.6 L124.8,103.5 L128.2,96.5 L131.9,97.7 L130.5,105.4 L134.2,106.9 L138.7,100.5 L142.1,102.3 L139.6,109.6 L143.0,111.7 L148.4,106.1 L151.5,108.4 L147.9,115.2 L150.9,117.8 L157.1,113.2 L159.8,115.9 L155.2,122.1 L157.8,125.1 L164.6,121.5 L166.9,124.6 L161.3,130.0 L163.4,133.4 L170.7,130.9 L172.5,134.3 L166.1,138.8 L167.6,142.5 L175.3,141.1 L176.5,144.8 L169.5,148.2 L170.4,152.1 L178.2,152.0 L178.8,155.7 L171.4,158.0 L171.7,162.0 L179.4,163.1 L179.4,166.9 L171.7,168.0 L171.4,172.0 L178.8,174.3 L178.2,178.0 L170.4,177.9 L169.5,181.8 L176.5,185.2 L175.3,188.9 L167.6,187.5 L166.1,191.2 L172.5,195.7 L170.7,199.1 L163.4,196.6 L161.3,200.0 L166.9,205.4 L164.6,208.5 L157.8,204.9 L155.2,207.9 L159.8,214.1 L157.1,216.8 L150.9,212.2 L147.9,214.8 L151.5,221.6 L148.4,223.9 L143.0,218.3 L139.6,220.4 L142.1,227.7 L138.7,229.5 L134.2,223.1 L130.5,224.6 L131.9,232.3 L128.2,233.5 L124.8,226.5 L120.9,227.4 L121.0,235.2 L117.3,235.8 L115.0,228.4 L111.0,228.7 L109.9,236.4 L106.1,236.4 L105.0,228.7 L101.0,228.4 L98.7,235.8 L95.0,235.2 L95.1,227.4 L91.2,226.5 L87.8,233.5 L84.1,232.3 L85.5,224.6 L81.8,223.1 L77.3,229.5 L73.9,227.7 L76.4,220.4 L73.0,218.3 L67.6,223.9 L64.5,221.6 L68.1,214.8 L65.1,212.2 L58.9,216.8 L56.2,214.1 L60.8,207.9 L58.2,204.9 L51.4,208.5 L49.1,205.4 L54.7,200.0 L52.6,196.6 L45.3,199.1 L43.5,195.7 L49.9,191.2 L48.4,187.5 L40.7,188.9 L39.5,185.2 L46.5,181.8 L45.6,177.9 L37.8,178.0 L37.2,174.3 L44.6,172.0 L44.3,168.0 L36.6,166.9 L36.6,163.1 L44.3,162.0 L44.6,158.0 L37.2,155.7 L37.8,152.0 L45.6,152.1 L46.5,148.2 L39.5,144.8 L40.7,141.1 L48.4,142.5 L49.9,138.8 L43.5,134.3 L45.3,130.9 L52.6,133.4 L54.7,130.0 L49.1,124.6 L51.4,121.5 L58.2,125.1 L60.8,122.1 L56.2,115.9 L58.9,113.2 L65.1,117.8 L68.1,115.2 L64.5,108.4 L67.6,106.1 L73.0,111.7 L76.4,109.6 L73.9,102.3 L77.3,100.5 L81.8,106.9 L85.5,105.4 L84.1,97.7 L87.8,96.5 L91.2,103.5 L95.1,102.6 L95.0,94.8 L98.7,94.2 L101.0,101.6 Z" fill="var(--cds-chart-categorical-1)" fill-opacity="0.22" stroke="var(--cds-chart-categorical-1)" stroke-width="1.6"/><path d="M43.7,111.0 A84.0,84.0 0 0 1 150.0,92.3" fill="none" stroke="var(--cds-chart-categorical-1)" stroke-width="2.2"/><polygon points="158.7,97.3 151.3,86.1 145.3,96.5" fill="var(--cds-chart-categorical-1)" fill-opacity="1" stroke="var(--cds-chart-categorical-1)" stroke-width="1" stroke-linejoin="round"/><text x="108.0" y="170.0" fill="var(--cds-chart-categorical-1)" font-size="16" font-weight="700" text-anchor="middle">A</text><text x="108.0" y="268.0" fill="var(--cds-chart-categorical-1)" font-size="12.5" font-weight="600" text-anchor="middle">40 Zähne</text><path d="M205.0,142.1 L207.2,134.7 L211.2,135.5 L210.3,143.2 L213.6,144.6 L218.5,138.5 L221.9,140.7 L218.1,147.5 L220.7,150.1 L227.5,146.3 L229.7,149.7 L223.6,154.6 L225.0,157.9 L232.7,157.0 L233.5,161.0 L226.1,163.2 L226.1,166.8 L233.5,169.0 L232.7,173.0 L225.0,172.1 L223.6,175.4 L229.7,180.3 L227.5,183.7 L220.7,179.9 L218.1,182.5 L221.9,189.3 L218.5,191.5 L213.6,185.4 L210.3,186.8 L211.2,194.5 L207.2,195.3 L205.0,187.9 L201.4,187.9 L199.2,195.3 L195.2,194.5 L196.1,186.8 L192.8,185.4 L187.9,191.5 L184.5,189.3 L188.3,182.5 L185.7,179.9 L178.9,183.7 L176.7,180.3 L182.8,175.4 L181.4,172.1 L173.7,173.0 L172.9,169.0 L180.3,166.8 L180.3,163.2 L172.9,161.0 L173.7,157.0 L181.4,157.9 L182.8,154.6 L176.7,149.7 L178.9,146.3 L185.7,150.1 L188.3,147.5 L184.5,140.7 L187.9,138.5 L192.8,144.6 L196.1,143.2 L195.2,135.5 L199.2,134.7 L201.4,142.1 Z" fill="var(--cds-chart-categorical-3)" fill-opacity="0.22" stroke="var(--cds-chart-categorical-3)" stroke-width="1.6"/><path d="M236.3,137.2 A43.2,43.2 0 0 0 181.6,127.6" fill="none" stroke="var(--cds-chart-categorical-3)" stroke-width="2.2"/><polygon points="172.9,132.6 180.3,121.4 186.3,131.8" fill="var(--cds-chart-categorical-3)" fill-opacity="1" stroke="var(--cds-chart-categorical-3)" stroke-width="1" stroke-linejoin="round"/><text x="203.2" y="170.0" fill="var(--cds-chart-categorical-3)" font-size="16" font-weight="700" text-anchor="middle">Z</text><text x="203.2" y="250.0" fill="var(--cds-chart-categorical-3)" font-size="12.5" font-weight="600" text-anchor="middle">16 Zähne</text><path d="M268.3,128.6 L269.2,120.8 L273.2,120.8 L274.1,128.6 L277.9,129.1 L280.7,121.8 L284.5,122.9 L283.4,130.5 L286.9,132.0 L291.6,125.8 L295.0,127.7 L291.9,134.9 L294.9,137.2 L301.0,132.4 L303.8,135.2 L299.0,141.3 L301.3,144.3 L308.5,141.2 L310.4,144.6 L304.2,149.3 L305.7,152.8 L313.3,151.7 L314.4,155.5 L307.1,158.3 L307.6,162.1 L315.4,163.0 L315.4,167.0 L307.6,167.9 L307.1,171.7 L314.4,174.5 L313.3,178.3 L305.7,177.2 L304.2,180.7 L310.4,185.4 L308.5,188.8 L301.3,185.7 L299.0,188.7 L303.8,194.8 L301.0,197.6 L294.9,192.8 L291.9,195.1 L295.0,202.3 L291.6,204.2 L286.9,198.0 L283.4,199.5 L284.5,207.1 L280.7,208.2 L277.9,200.9 L274.1,201.4 L273.2,209.2 L269.2,209.2 L268.3,201.4 L264.5,200.9 L261.7,208.2 L257.9,207.1 L259.0,199.5 L255.5,198.0 L250.8,204.2 L247.4,202.3 L250.5,195.1 L247.5,192.8 L241.4,197.6 L238.6,194.8 L243.4,188.7 L241.1,185.7 L233.9,188.8 L232.0,185.4 L238.2,180.7 L236.7,177.2 L229.1,178.3 L228.0,174.5 L235.3,171.7 L234.8,167.9 L227.0,167.0 L227.0,163.0 L234.8,162.1 L235.3,158.3 L228.0,155.5 L229.1,151.7 L236.7,152.8 L238.2,149.3 L232.0,144.6 L233.9,141.2 L241.1,144.3 L243.4,141.3 L238.6,135.2 L241.4,132.4 L247.5,137.2 L250.5,134.9 L247.4,127.7 L250.8,125.8 L255.5,132.0 L259.0,130.5 L257.9,122.9 L261.7,121.8 L264.5,129.1 Z" fill="var(--cds-chart-categorical-2)" fill-opacity="0.22" stroke="var(--cds-chart-categorical-2)" stroke-width="1.6"/><path d="M227.7,128.5 A56.8,56.8 0 0 1 299.6,115.8" fill="none" stroke="var(--cds-chart-categorical-2)" stroke-width="2.2"/><polygon points="308.3,120.8 300.9,109.6 294.9,120.0" fill="var(--cds-chart-categorical-2)" fill-opacity="1" stroke="var(--cds-chart-categorical-2)" stroke-width="1" stroke-linejoin="round"/><text x="271.2" y="170.0" fill="var(--cds-chart-categorical-2)" font-size="16" font-weight="700" text-anchor="middle">B</text><text x="271.2" y="268.0" fill="var(--cds-chart-categorical-2)" font-size="12.5" font-weight="600" text-anchor="middle">24 Zähne</text><text x="560.0" y="120.0" fill="var(--cds-text-primary)" font-size="14" font-weight="700" text-anchor="start">A: ↻  ·  Z: ↺  ·  B: ↻</text><text x="560.0" y="146.0" fill="var(--cds-text-primary)" font-size="12.5" font-weight="400" text-anchor="start">Das Zwischenrad Z ändert nur</text><text x="560.0" y="163.0" fill="var(--cds-text-primary)" font-size="12.5" font-weight="400" text-anchor="start">die Drehrichtung, nicht wie oft</text><text x="560.0" y="180.0" fill="var(--cds-text-primary)" font-size="12.5" font-weight="400" text-anchor="start">sich A und B drehen.</text></svg><figcaption>In einer Reihe wechselt die Drehrichtung von Rad zu Rad.</figcaption></figure>
+<ul>
+<li>In einer Reihe drehen das 1., 3., 5. … Rad gleich, das 2., 4., 6. … Rad umgekehrt.</li>
+<li>Ein <strong>Zwischenrad</strong> ändert nur die Richtung. Wie oft sich A und B drehen, hängt nur von ihren eigenen Zähnen ab, denn am Zwischenrad wandern auf beiden Seiten gleich viele Zähne vorbei.</li>
+<li>Räder im <strong>geschlossenen Kreis</strong>: Bei einer ungeraden Anzahl Räder (3, 5, 7 …) blockieren sie sich und können sich gar nicht drehen. Bei einer geraden Anzahl geht es.</li>
+</ul>
+<p class="totop"><a href="#top">&uarr; nach oben</a></p>
+
+<h2 id="oben">Wann sind beide Markierungen wieder oben?</h2>
+<p>Jetzt die Prüfungsaufgabe: <em>Ein Zahnrad mit 40 Zähnen greift in ein anderes mit 24 Zähnen. Wie viele Umdrehungen macht jedes Rad, bis beide Markierungen gleichzeitig a) wieder oben, b) unten sind?</em></p>
+<p>Eine Markierung ist nur nach <strong>ganzen Umdrehungen</strong> wieder oben. Also schreiben wir für jedes Rad auf, nach wie vielen Zähnen das der Fall ist: die <strong>Zahnliste</strong>.</p>
+<figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-label="Zahnlisten der beiden Räder auf einem Zahlenstrahl" font-size="13"><text x="24.0" y="28.0" fill="var(--cds-text-primary)" font-size="15" font-weight="600" text-anchor="start">Zähne zählen: Wann ist welche Markierung oben (●) oder unten (○)?</text><text x="86.0" y="85.0" fill="var(--cds-chart-categorical-1)" font-size="13" font-weight="700" text-anchor="end">Rad A (40)</text><line x1="100.0" y1="80.0" x2="680.0" y2="80.0" stroke="var(--cds-text-secondary)" stroke-width="1.2" stroke-linecap="round"/><circle cx="196.7" cy="80" r="6.5" fill="var(--panel)" stroke="var(--cds-chart-categorical-1)" stroke-width="2.2"/><text x="196.7" y="66.0" fill="var(--cds-chart-categorical-1)" font-size="11.5" font-weight="600" text-anchor="middle">20</text><circle cx="293.3" cy="80.0" r="7" fill="var(--cds-chart-categorical-1)"/><text x="293.3" y="66.0" fill="var(--cds-chart-categorical-1)" font-size="11.5" font-weight="600" text-anchor="middle">40</text><circle cx="390.0" cy="80" r="6.5" fill="var(--panel)" stroke="var(--cds-chart-categorical-1)" stroke-width="2.2"/><text x="390.0" y="66.0" fill="var(--cds-chart-categorical-1)" font-size="11.5" font-weight="600" text-anchor="middle">60</text><circle cx="486.7" cy="80.0" r="7" fill="var(--cds-chart-categorical-1)"/><text x="486.7" y="66.0" fill="var(--cds-chart-categorical-1)" font-size="11.5" font-weight="600" text-anchor="middle">80</text><circle cx="583.3" cy="80" r="6.5" fill="var(--panel)" stroke="var(--cds-chart-categorical-1)" stroke-width="2.2"/><text x="583.3" y="66.0" fill="var(--cds-chart-categorical-1)" font-size="11.5" font-weight="600" text-anchor="middle">100</text><circle cx="680.0" cy="80.0" r="7" fill="var(--cds-chart-categorical-1)"/><text x="680.0" y="66.0" fill="var(--cds-chart-categorical-1)" font-size="11.5" font-weight="600" text-anchor="middle">120</text><text x="86.0" y="155.0" fill="var(--cds-chart-categorical-2)" font-size="13" font-weight="700" text-anchor="end">Rad B (24)</text><line x1="100.0" y1="150.0" x2="680.0" y2="150.0" stroke="var(--cds-text-secondary)" stroke-width="1.2" stroke-linecap="round"/><circle cx="158.0" cy="150" r="6.5" fill="var(--panel)" stroke="var(--cds-chart-categorical-2)" stroke-width="2.2"/><text x="158.0" y="136.0" fill="var(--cds-chart-categorical-2)" font-size="11.5" font-weight="600" text-anchor="middle">12</text><circle cx="216.0" cy="150.0" r="7" fill="var(--cds-chart-categorical-2)"/><text x="216.0" y="136.0" fill="var(--cds-chart-categorical-2)" font-size="11.5" font-weight="600" text-anchor="middle">24</text><circle cx="274.0" cy="150" r="6.5" fill="var(--panel)" stroke="var(--cds-chart-categorical-2)" stroke-width="2.2"/><text x="274.0" y="136.0" fill="var(--cds-chart-categorical-2)" font-size="11.5" font-weight="600" text-anchor="middle">36</text><circle cx="332.0" cy="150.0" r="7" fill="var(--cds-chart-categorical-2)"/><text x="332.0" y="136.0" fill="var(--cds-chart-categorical-2)" font-size="11.5" font-weight="600" text-anchor="middle">48</text><circle cx="390.0" cy="150" r="6.5" fill="var(--panel)" stroke="var(--cds-chart-categorical-2)" stroke-width="2.2"/><text x="390.0" y="136.0" fill="var(--cds-chart-categorical-2)" font-size="11.5" font-weight="600" text-anchor="middle">60</text><circle cx="448.0" cy="150.0" r="7" fill="var(--cds-chart-categorical-2)"/><text x="448.0" y="136.0" fill="var(--cds-chart-categorical-2)" font-size="11.5" font-weight="600" text-anchor="middle">72</text><circle cx="506.0" cy="150" r="6.5" fill="var(--panel)" stroke="var(--cds-chart-categorical-2)" stroke-width="2.2"/><text x="506.0" y="136.0" fill="var(--cds-chart-categorical-2)" font-size="11.5" font-weight="600" text-anchor="middle">84</text><circle cx="564.0" cy="150.0" r="7" fill="var(--cds-chart-categorical-2)"/><text x="564.0" y="136.0" fill="var(--cds-chart-categorical-2)" font-size="11.5" font-weight="600" text-anchor="middle">96</text><circle cx="622.0" cy="150" r="6.5" fill="var(--panel)" stroke="var(--cds-chart-categorical-2)" stroke-width="2.2"/><text x="622.0" y="136.0" fill="var(--cds-chart-categorical-2)" font-size="11.5" font-weight="600" text-anchor="middle">108</text><circle cx="680.0" cy="150.0" r="7" fill="var(--cds-chart-categorical-2)"/><text x="680.0" y="136.0" fill="var(--cds-chart-categorical-2)" font-size="11.5" font-weight="600" text-anchor="middle">120</text><line x1="100.0" y1="205.0" x2="680.0" y2="205.0" stroke="var(--cds-text-primary)" stroke-width="1.2" stroke-linecap="round"/><line x1="100.0" y1="201.0" x2="100.0" y2="209.0" stroke="var(--cds-text-primary)" stroke-width="1.2" stroke-linecap="round"/><text x="100.0" y="225.0" fill="var(--cds-text-secondary)" font-size="11.5" font-weight="400" text-anchor="middle">0</text><line x1="158.0" y1="201.0" x2="158.0" y2="209.0" stroke="var(--cds-text-primary)" stroke-width="1.2" stroke-linecap="round"/><text x="158.0" y="225.0" fill="var(--cds-text-secondary)" font-size="11.5" font-weight="400" text-anchor="middle">12</text><line x1="216.0" y1="201.0" x2="216.0" y2="209.0" stroke="var(--cds-text-primary)" stroke-width="1.2" stroke-linecap="round"/><text x="216.0" y="225.0" fill="var(--cds-text-secondary)" font-size="11.5" font-weight="400" text-anchor="middle">24</text><line x1="274.0" y1="201.0" x2="274.0" y2="209.0" stroke="var(--cds-text-primary)" stroke-width="1.2" stroke-linecap="round"/><text x="274.0" y="225.0" fill="var(--cds-text-secondary)" font-size="11.5" font-weight="400" text-anchor="middle">36</text><line x1="332.0" y1="201.0" x2="332.0" y2="209.0" stroke="var(--cds-text-primary)" stroke-width="1.2" stroke-linecap="round"/><text x="332.0" y="225.0" fill="var(--cds-text-secondary)" font-size="11.5" font-weight="400" text-anchor="middle">48</text><line x1="390.0" y1="201.0" x2="390.0" y2="209.0" stroke="var(--cds-text-primary)" stroke-width="1.2" stroke-linecap="round"/><text x="390.0" y="225.0" fill="var(--cds-text-secondary)" font-size="11.5" font-weight="400" text-anchor="middle">60</text><line x1="448.0" y1="201.0" x2="448.0" y2="209.0" stroke="var(--cds-text-primary)" stroke-width="1.2" stroke-linecap="round"/><text x="448.0" y="225.0" fill="var(--cds-text-secondary)" font-size="11.5" font-weight="400" text-anchor="middle">72</text><line x1="506.0" y1="201.0" x2="506.0" y2="209.0" stroke="var(--cds-text-primary)" stroke-width="1.2" stroke-linecap="round"/><text x="506.0" y="225.0" fill="var(--cds-text-secondary)" font-size="11.5" font-weight="400" text-anchor="middle">84</text><line x1="564.0" y1="201.0" x2="564.0" y2="209.0" stroke="var(--cds-text-primary)" stroke-width="1.2" stroke-linecap="round"/><text x="564.0" y="225.0" fill="var(--cds-text-secondary)" font-size="11.5" font-weight="400" text-anchor="middle">96</text><line x1="622.0" y1="201.0" x2="622.0" y2="209.0" stroke="var(--cds-text-primary)" stroke-width="1.2" stroke-linecap="round"/><text x="622.0" y="225.0" fill="var(--cds-text-secondary)" font-size="11.5" font-weight="400" text-anchor="middle">108</text><line x1="680.0" y1="201.0" x2="680.0" y2="209.0" stroke="var(--cds-text-primary)" stroke-width="1.2" stroke-linecap="round"/><text x="680.0" y="225.0" fill="var(--cds-text-secondary)" font-size="11.5" font-weight="400" text-anchor="middle">120</text><text x="680.0" y="245.0" fill="var(--cds-text-secondary)" font-size="12" font-weight="400" text-anchor="end">vorbeigewanderte Zähne →</text><rect x="377.0" y="52" width="26" height="160" rx="8" fill="#f2b300" fill-opacity="0.18" stroke="#c99400" stroke-width="1.5"/><text x="390.0" y="262.0" fill="var(--cds-text-primary)" font-size="13" font-weight="700" text-anchor="middle">60: beide unten</text><rect x="667.0" y="52" width="26" height="160" rx="8" fill="#f2b300" fill-opacity="0.18" stroke="#c99400" stroke-width="1.5"/><text x="680.0" y="262.0" fill="var(--cds-text-primary)" font-size="13" font-weight="700" text-anchor="middle">120: beide oben</text></svg><figcaption>● = Markierung oben, ○ = Markierung unten. Gesucht ist die erste Stelle, an der beide Räder dasselbe Zeichen haben.</figcaption></figure>
+<div class="calc">
+<p>Rad A oben nach: 40, 80, <strong>120</strong>, 160 … Zähnen (Vielfache von 40)</p>
+<p>Rad B oben nach: 24, 48, 72, 96, <strong>120</strong> … Zähnen (Vielfache von 24)</p>
+<p>Erste gemeinsame Zahl: <strong>120</strong> = kgV(40, 24), das kleinste gemeinsame Vielfache.</p>
+<p>Rad A: 120 : 40 = <strong>3 Umdrehungen</strong> &nbsp;·&nbsp; Rad B: 120 : 24 = <strong>5 Umdrehungen</strong></p>
+</div>
+<h3>Abkürzung: kürzen und vertauschen</h3>
+<p>Kürze das Verhältnis der Zähne so weit wie möglich: 40 : 24 = 5 : 3. Dann <strong>vertausche</strong> die beiden Zahlen: Das Rad mit 40 Zähnen dreht sich <strong>3</strong>-mal, das Rad mit 24 Zähnen <strong>5</strong>-mal.</p>
+<p>Warum? 3 · 40 = 120 und 5 · 24 = 120: Beide Räder lassen gleich viele Zähne vorbeiwandern. Und weil 5 und 3 keinen gemeinsamen Teiler mehr haben, geht es nicht früher.</p>
+<div class="note">Nicht einfach 40 · 24 = 960 rechnen! Nach 960 Zähnen sind zwar auch beide Markierungen oben, aber nicht zum <em>ersten</em> Mal. Gesucht ist das <strong>kleinste</strong> gemeinsame Vielfache.</div>
+<p class="totop"><a href="#top">&uarr; nach oben</a></p>
+
+<h2 id="unten">Wann sind beide Markierungen unten?</h2>
+<p>Eine Markierung ist unten nach einer halben Umdrehung, nach 1½, 2½ … Umdrehungen: also nach einer <strong>ungeraden Anzahl halber Umdrehungen</strong>.</p>
+<div class="calc">
+<p>Rad A (halbe Umdrehung = 20 Zähne) unten nach: 20, <strong>60</strong>, 100, 140 … Zähnen</p>
+<p>Rad B (halbe Umdrehung = 12 Zähne) unten nach: 12, 36, <strong>60</strong>, 84 … Zähnen</p>
+<p>Rad A: 60 : 40 = <strong>1½ Umdrehungen</strong> &nbsp;·&nbsp; Rad B: 60 : 24 = <strong>2½ Umdrehungen</strong></p>
+<p>Kontrolle: 1,5 · 40 = 60 und 2,5 · 24 = 60 ✓ — genau die Hälfte von a).</p>
+</div>
+<div class="keybox">
+<p><strong>Beide gleichzeitig unten geht nur, wenn im gekürzten Verhältnis beide Zahlen ungerade sind.</strong></p>
+<p>40 : 24 = 5 : 3 &rarr; beide ungerade &rarr; Lösung = Hälfte von a): 1½ und 2½ Umdrehungen.</p>
+<p>36 : 24 = 3 : 2 &rarr; 2 ist gerade &rarr; die Markierungen sind <strong>nie</strong> gleichzeitig unten. Eine beliebte Fangfrage!</p>
+</div>
+<p>Warum? Wenn eine Zahl gerade ist, zum Beispiel bei 3 : 2, dann ist Rad B immer nach einer ganzen Anzahl Umdrehungen dort, wo Rad A eine halbe Umdrehung macht, oder umgekehrt. Prüfe es mit der Zahnliste: Rad A (36) ist unten nach 18, 54, 90 …, Rad B (24) nach 12, 36, 60, 84 … Die Listen treffen sich nie.</p>
+<p class="totop"><a href="#top">&uarr; nach oben</a></p>
+
+<h2 id="start">Andere Startpositionen</h2>
+<p>Manchmal steht eine Markierung am Anfang oben und die andere unten. Die Zahnliste funktioniert trotzdem: Schreib für jedes Rad auf, nach wie vielen Zähnen seine Markierung oben ist.</p>
+<div class="calc">
+<p>Rad A: 20 Zähne, Markierung oben. Rad B: 8 Zähne, Markierung unten. Wann sind beide zum ersten Mal oben?</p>
+<p>Rad A oben nach: 20, 40, 60 … Zähnen</p>
+<p>Rad B braucht zuerst eine halbe Umdrehung (4 Zähne), dann jeweils 8: oben nach 4, 12, <strong>20</strong>, 28 … Zähnen</p>
+<p>Nach 20 Zähnen: Rad A <strong>1 Umdrehung</strong>, Rad B 20 : 8 = <strong>2½ Umdrehungen</strong>.</p>
+</div>
+<p class="totop"><a href="#top">&uarr; nach oben</a></p>
+
+<h2 id="tipps">Lösungsweg und typische Fehler</h2>
+<ol class="steps">
+<li><strong>Zähne zählen:</strong> Beide Räder lassen immer gleich viele Zähne vorbeiwandern.</li>
+<li><strong>Position übersetzen:</strong> oben = ganze Umdrehungen, unten = ½, 1½, 2½ … Umdrehungen.</li>
+<li><strong>Zahnliste</strong> für jedes Rad schreiben und die erste gemeinsame Zahl suchen (oben: das kgV).</li>
+<li><strong>Teilen:</strong> gemeinsame Zahl : Zähne des Rades = Umdrehungen.</li>
+<li><strong>Kontrolle:</strong> Zähne · Umdrehungen muss bei beiden Rädern gleich sein.</li>
+</ol>
+<div class="table-wrap"><table>
+<tr><th>Fehler</th><th>Richtig</th></tr>
+<tr><td>Antwort «120»</td><td>120 sind <strong>Zähne</strong>. Am Schluss durch die Zähne jedes Rades teilen.</td></tr>
+<tr><td>Das grosse Rad dreht sich öfter</td><td>Das <strong>kleine</strong> Rad dreht sich öfter (umgekehrt proportional).</td></tr>
+<tr><td>40 · 24 = 960</td><td>Das <strong>kleinste</strong> gemeinsame Vielfache nehmen: 120.</td></tr>
+<tr><td>Unten = gleich wie oben</td><td>Unten heisst <strong>halbe</strong> Umdrehungen: 1½ und 2½.</td></tr>
+<tr><td>Es gibt immer eine Lösung</td><td>«Beide unten» kann unmöglich sein (z. B. bei 3 : 2).</td></tr>
+<tr><td>Das Zwischenrad zählt mit</td><td>Es ändert nur die <strong>Richtung</strong>, nicht die Umdrehungen von A und B.</td></tr>
+</table></div>
+<p class="totop"><a href="#top">&uarr; nach oben</a></p>
+
+<h2 id="uebungen">Übungen</h2>
+<h3 class="lvl lvl-1">Grundaufgaben</h3>
+<div class="task"><p><strong>1.</strong> Ein Rad mit 30 Zähnen greift in ein Rad mit 12 Zähnen. Das grosse Rad dreht sich 2-mal. Wie oft dreht sich das kleine Rad?</p><details class="hint"><summary>Tipp</summary><p>Wie viele Zähne wandern bei 2 Umdrehungen des grossen Rades vorbei?</p></details><details class="answer"><summary>Lösung</summary><p>2 · 30 = 60 Zähne. 60 : 12 = <strong>5 Umdrehungen</strong>.</p></details></div><div class="task"><p><strong>2.</strong> Zwei Räder mit 36 und 24 Zähnen, beide Markierungen oben. Nach wie vielen Umdrehungen sind beide zum ersten Mal wieder oben?</p><details class="hint"><summary>Tipp</summary><p>Zahnlisten: 36, 72 … und 24, 48, 72 …</p></details><details class="answer"><summary>Lösung</summary><p>kgV(36, 24) = 72. Rad mit 36 Zähnen: <strong>2 Umdrehungen</strong>, Rad mit 24 Zähnen: <strong>3 Umdrehungen</strong>. (Abkürzung: 36 : 24 = 3 : 2 &rarr; vertauscht 2 und 3.)</p></details></div><div class="task"><p><strong>3.</strong> Vier Zahnräder greifen in einer Reihe ineinander. Das erste dreht sich im Uhrzeigersinn. Wie dreht sich das vierte?</p><details class="hint"><summary>Tipp</summary><p>Die Richtung wechselt von Rad zu Rad.</p></details><details class="answer"><summary>Lösung</summary><p>↻, ↺, ↻, ↺ &rarr; das vierte dreht sich <strong>gegen den Uhrzeigersinn</strong>.</p></details></div><div class="task"><p><strong>4.</strong> Zwei Räder mit 48 und 16 Zähnen, beide Markierungen oben. Wann sind beide wieder oben?</p><details class="hint"><summary>Tipp</summary><p>48 ist schon ein Vielfaches von 16.</p></details><details class="answer"><summary>Lösung</summary><p>kgV = 48. Grosses Rad <strong>1 Umdrehung</strong>, kleines Rad <strong>3 Umdrehungen</strong>.</p></details></div><h3 class="lvl lvl-2">Unten, Velo und Zwischenrad</h3><div class="task"><p><strong>5.</strong> Zwei Räder mit 30 und 18 Zähnen, beide Markierungen oben. Wann sind beide a) wieder oben, b) unten?</p><details class="hint"><summary>Tipp</summary><p>Kürze 30 : 18. Sind beide Zahlen ungerade?</p></details><details class="answer"><summary>Lösung</summary><p>30 : 18 = 5 : 3. a) kgV = 90 &rarr; <strong>3</strong> und <strong>5 Umdrehungen</strong>. b) Beide ungerade &rarr; die Hälfte: <strong>1½</strong> und <strong>2½ Umdrehungen</strong> (nach 45 Zähnen).</p></details></div><div class="task"><p><strong>6.</strong> Zwei Räder mit 36 und 24 Zähnen, beide Markierungen oben. Wann sind beide gleichzeitig unten?</p><details class="hint"><summary>Tipp</summary><p>Kürze 36 : 24 und schau, ob eine Zahl gerade ist.</p></details><details class="answer"><summary>Lösung</summary><p>36 : 24 = 3 : 2 &rarr; 2 ist gerade &rarr; <strong>nie</strong>. Zahnlisten: 18, 54, 90 … und 12, 36, 60, 84 … treffen sich nie.</p></details></div><div class="task"><p><strong>7.</strong> Ein Velo hat vorne 48 Zähne und hinten 16 Zähne. Das Hinterrad hat 2 m Umfang. Wie weit fährt man mit einer Pedalumdrehung? Wie viele Pedalumdrehungen braucht es für 600 m?</p><details class="hint"><summary>Tipp</summary><p>Die Kette schiebt vorne und hinten gleich viele Zähne weiter.</p></details><details class="answer"><summary>Lösung</summary><p>48 : 16 = 3 Umdrehungen des Hinterrades &rarr; 3 · 2 m = <strong>6 m</strong>. 600 : 6 = <strong>100 Pedalumdrehungen</strong>.</p></details></div><div class="task"><p><strong>8.</strong> Drei Räder in einer Reihe: A (40 Zähne), Zwischenrad Z (15 Zähne), B (24 Zähne). a) Die Markierungen von A und B sind oben. Wann sind beide wieder oben? b) Auch Z hat eine Markierung oben. Wann sind alle drei wieder oben?</p><details class="hint"><summary>Tipp</summary><p>An allen Berührungsstellen wandern gleich viele Zähne vorbei.</p></details><details class="answer"><summary>Lösung</summary><p>a) Z spielt keine Rolle: kgV(40, 24) = 120 &rarr; A <strong>3</strong>, B <strong>5 Umdrehungen</strong>. b) kgV(40, 15, 24) = 120 &rarr; A 3, Z 120 : 15 = <strong>8</strong>, B 5 Umdrehungen.</p></details></div><h3 class="lvl lvl-3">Prüfungsniveau</h3><div class="task"><p><strong>9.</strong> Rad A hat 20 Zähne, Rad B hat 8 Zähne. Am Anfang ist die Markierung von A oben, die von B unten. Nach wie vielen Umdrehungen sind beide zum ersten Mal gleichzeitig oben?</p><details class="hint"><summary>Tipp</summary><p>Rad B braucht zuerst eine halbe Umdrehung (4 Zähne).</p></details><details class="answer"><summary>Lösung</summary><p>A oben nach 20, 40 … Zähnen. B oben nach 4, 12, 20 … Zähnen. Nach 20 Zähnen: A <strong>1 Umdrehung</strong>, B <strong>2½ Umdrehungen</strong>.</p></details></div><div class="task"><p><strong>10.</strong> Während Rad A sich 3-mal dreht, dreht sich Rad B 5-mal. Rad A hat 16 Zähne mehr als Rad B. Wie viele Zähne hat jedes Rad?</p><details class="hint"><summary>Tipp</summary><p>3 · Zähne A = 5 · Zähne B. Probiere: Zähne B = 3 · k, Zähne A = 5 · k.</p></details><details class="answer"><summary>Lösung</summary><p>A : B = 5 : 3, Unterschied 2 Teile = 16 Zähne &rarr; 1 Teil = 8. A = <strong>40 Zähne</strong>, B = <strong>24 Zähne</strong>. (Kontrolle: 3 · 40 = 5 · 24 = 120 ✓)</p></details></div><div class="task"><p><strong>11.</strong> In einem Uhrwerk greifen drei Räder mit 12, 18 und 30 Zähnen ineinander. Alle Markierungen sind oben. Wie oft dreht sich jedes Rad, bis alle drei wieder oben sind?</p><details class="hint"><summary>Tipp</summary><p>kgV von drei Zahlen: 12 = 2·2·3, 18 = 2·3·3, 30 = 2·3·5.</p></details><details class="answer"><summary>Lösung</summary><p>kgV = 2·2·3·3·5 = 180. <strong>15</strong>, <strong>10</strong> und <strong>6 Umdrehungen</strong>.</p></details></div><div class="task"><p><strong>12.</strong> Fünf gleiche Zahnräder sind im Kreis angeordnet. Jedes greift in seine zwei Nachbarn. Kann man die Räder drehen? Und bei sechs Rädern?</p><details class="hint"><summary>Tipp</summary><p>Zeichne die Drehrichtungen ein: ↻, ↺, ↻ … Was passiert beim letzten Rad?</p></details><details class="answer"><summary>Lösung</summary><p>Bei 5 Rädern müsste das 5. Rad gegen das 1. drehen, aber beide hätten dieselbe Richtung ↻ &rarr; sie <strong>blockieren</strong>. Bei 6 Rädern geht es: ↻ und ↺ wechseln sich genau ab.</p></details></div>
+  <nav class="pager" aria-label="Weiter">
+    <a class="prev" href="../umgekehrt-proportional/"><small>&larr; Leitfaden</small>Umgekehrte Proportionalität</a>
+    <a class="next" href="../ameisenweg/"><small>Nächster Leitfaden &rarr;</small>Die Ameise auf dem Würfel</a>
+  </nav>
+
+  <footer>gymi-prep &middot; <a href="../../">Startseite</a> &middot; <a href="../">Mathematik</a> &middot; laufend ergänzt</footer>
+</div>
+</body>
+</html>
