@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geschichte planen und Logik prüfen</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --ink: #2b2420;
+    --ink-soft: #5c524a;
+    --accent: #8a4b2e;
+    --accent-soft: #c97b4a;
+    --line: #e7ddd1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1814;
+      --panel: #26211c;
+      --ink: #f1ebe3;
+      --ink-soft: #c9bfb3;
+      --accent: #e0a179;
+      --accent-soft: #c97b4a;
+      --line: #3a332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1814;
+    --panel: #26211c;
+    --ink: #f1ebe3;
+    --ink-soft: #c9bfb3;
+    --accent: #e0a179;
+    --accent-soft: #c97b4a;
+    --line: #3a332c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Georgia", "Charter", serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    margin-bottom: 18px;
+  }
+  .back-link:hover { color: var(--accent); }
+  header.page {
+    padding: 8px 0 20px;
+    border-bottom: 2px solid var(--line);
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    color: var(--accent-soft);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  h1 { font-size: 1.9em; margin: 0 0 8px; color: var(--ink); }
+  .subtitle { color: var(--ink-soft); font-size: 1.02em; margin: 0; }
+  h2 {
+    font-size: 1.25em;
+    margin: 42px 0 14px;
+    color: var(--accent);
+    border-left: 4px solid var(--accent-soft);
+    padding-left: 12px;
+  }
+  h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.92em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    margin: 26px 0 10px;
+  }
+  p { margin: 0 0 14px; }
+  ol, ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92em;
+    margin: 10px 0 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    background: color-mix(in srgb, var(--panel) 92%, var(--accent-soft));
+  }
+  tr:last-child td { border-bottom: none; }
+  strong { color: var(--accent); }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.45em; }
+    th, td { padding: 7px; font-size: 0.85em; }
+  }
+  footer a { color: var(--ink-soft); }
+  a { color: var(--accent); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 0 0 18px; }
+  .tip { background: color-mix(in srgb, var(--panel) 85%, #22a06b); border: 1px solid color-mix(in srgb, var(--line) 60%, #22a06b); border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; }
+  .warn { background: color-mix(in srgb, var(--panel) 85%, #e5487c); border: 1px solid color-mix(in srgb, var(--line) 60%, #e5487c); border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; }
+  .tip > :last-child, .warn > :last-child, .card > :last-child { margin-bottom: 0; }
+  .orig { color: #b4441f; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .better { color: #2f7a46; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .orig { color: #f0a07d; } :root:not([data-theme="light"]) .better { color: #8fd3a0; } }
+  .tpl { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--panel); border: 1px dashed var(--accent-soft); border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; margin: 0 0 18px; line-height: 1.55; }
+  .story { background: var(--panel); border-left: 4px solid var(--accent-soft); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 0 0 18px; }
+  .story p { margin: 0 0 10px; }
+  .tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--panel) 70%, var(--accent-soft)); color: var(--ink); vertical-align: 2px; white-space: nowrap; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 18px; }
+  summary { cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700; font-size: 14px; color: var(--accent); }
+  details[open] summary { margin-bottom: 10px; }
+  nav.toc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin-bottom: 10px; }
+  nav.toc ol { margin: 6px 0 0; }
+  nav.toc li { margin-bottom: 2px; }
+  .see { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0 0 18px; }
+  .see a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--ink); }
+  .see a b { display: block; color: var(--accent); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .see a span { font-size: 0.9em; color: var(--ink-soft); }
+  .cols { columns: 2 220px; column-gap: 28px; }
+  .cols li { break-inside: avoid; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="../deutsch/">&larr; Deutsch</a>
+  <header class="page">
+    <p class="eyebrow">Langgymi &middot; Aufsatz &middot; Planung</p>
+    <h1>Geschichte planen und Logik prüfen</h1>
+    <p class="subtitle">Ein 5-Minuten-Plan vor dem Schreiben, damit die Handlung keine Widersprüche hat, die Wendung verständlich ist und die Absätze gut verteilt sind. Mit dem Beispiel «Unerwarteter Besuch» vorher und nachher.</p>
+  </header>
+
+  <nav class="toc"><b>Inhalt</b>
+    <ol>
+      <li><a href="#warum">Warum Logikfehler so teuer sind</a></li>
+      <li><a href="#plan">Der 5-Minuten-Plan (Vorlage)</a></li>
+      <li><a href="#tests">Vier Logik-Tests</a></li>
+      <li><a href="#wendung">Die Wendung erklären</a></li>
+      <li><a href="#absaetze">Absätze: wann ein neuer beginnt</a></li>
+      <li><a href="#uebergaenge">Übergänge zwischen Absätzen</a></li>
+      <li><a href="#beispiel">Beispiel: «Unerwarteter Besuch» vorher und nachher</a></li>
+      <li><a href="#uebungen">Übungen</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="warum">1. Warum Logikfehler so teuer sind</h2>
+  <p>Im Aufsatz <a href="../aufsatz/unerwarteter-besuch/">«Unerwarteter Besuch»</a> verschwindet der Fernseher, kurz darauf hat der Dieb ihn «gefunden», und beide schauen zusammen fern. Die Polizeisirenen sind zu hören, bevor jemand die Polizei angerufen hat. Diese wenigen Sätze kosteten Punkte in <strong>fünf</strong> Bereichen gleichzeitig:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Bereich</th><th>«Zu lange gezögert»</th><th>«Unerwarteter Besuch»</th></tr></thead>
+    <tbody>
+      <tr><td>Plausibilität</td><td>4/5</td><td><strong>1/5</strong></td></tr>
+      <tr><td>Thema</td><td>10/10</td><td>8/10</td></tr>
+      <tr><td>Ideen &amp; Eigenständigkeit</td><td>10/10</td><td>8/10</td></tr>
+      <tr><td>Kohärenz</td><td>8/10</td><td><strong>4/10</strong></td></tr>
+      <tr><td>Textmuster</td><td>4/5</td><td>3/5</td></tr>
+    </tbody>
+  </table></div>
+  <p>Das sind etwa <strong>14 Punkte</strong>, fast so viel wie der ganze Abzug für Sprachfehler. Die Idee (ein falscher Nachbar, der stiehlt) war gut. Sie war nur nicht zu Ende geplant. Darum: <strong>Erst planen, dann schreiben.</strong></p>
+
+  <h2 id="plan">2. Der 5-Minuten-Plan</h2>
+  <p>Bevor du den ersten Satz schreibst, füllst du diesen Plan in Stichworten aus. Er dauert 5 Minuten und spart dir später Zeit, weil du beim Schreiben nicht mehr überlegen musst, wie es weitergeht.</p>
+  <div class="tpl">TITEL-FRAGE   Was verlangt der Titel genau?  (z. B. «unerwartet» + «ungünstigster Moment»)
+FIGUREN       Ich + ______  (Was will jede Figur? Warum?)
+ORT / ZEIT    ______
+AUSGANGSLAGE  Was ist normal, bevor es losgeht?  ______
+PROBLEM       Was stört die Ruhe?  ______
+STEIGERUNG    1. ______  →  2. ______  (jeder Schritt macht es schlimmer)
+WENDUNG       Was passiert Überraschendes?  ______
+              Wie merkt es die Hauptfigur? (sehen/hören/finden)  ______
+LÖSUNG        Wie endet das Problem?  ______
+SCHLUSS       Was fühlt/denkt die Hauptfigur jetzt?  ______
+ABSÄTZE       1 Einleitung · 2 Problem · 3 Wendung · 4 Höhepunkt/Lösung · 5 Schluss</div>
+  <div class="tip"><p><strong>Tipp:</strong> Schreibe den Plan auf den Rand oder auf ein Notizblatt, nicht ins Reine. Zehn bis zwanzig Wörter reichen.</p></div>
+
+  <h2 id="tests">3. Vier Logik-Tests</h2>
+  <p>Mache diese Tests zweimal: einmal am Plan (bevor du schreibst) und einmal am fertigen Text (als ersten Durchgang im <a href="../fehler-check/#routine">5-Minuten-Fehlercheck</a>).</p>
+
+  <h3>Test 1: Die Gegenstands-Kontrolle</h3>
+  <p>Für jeden wichtigen Gegenstand: <strong>Wo ist er in jedem Absatz?</strong></p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Absatz</th><th>Fernseher im Original</th><th>Problem</th></tr></thead>
+    <tbody>
+      <tr><td>2 (Wohnzimmer)</td><td>verschwunden</td><td></td></tr>
+      <tr><td>2 (nach dem Anruf)</td><td>«er hatte ihn gefunden», beide schauen fern</td><td><strong>Widerspruch:</strong> Wie kommt er zurück? Warum gibt der Dieb ihn zurück?</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Test 2: Die Zeitleiste</h3>
+  <p>Schreibe die Ereignisse in der richtigen Reihenfolge auf und prüfe: Kann B wirklich erst nach A passieren?</p>
+  <div class="story"><p>Original: Sirenen → Fernseher weg → Anruf bei der Polizei → Polizei kommt.<br><span class="orig">Die Sirenen kommen vor dem Anruf.</span> Entweder kommen die Sirenen erst <em>nach</em> dem Anruf, oder es gibt einen Grund dafür (z. B. die Polizei sucht schon einen Einbrecher im Quartier, und das wird gesagt).</p></div>
+
+  <h3>Test 3: Der Warum-Test</h3>
+  <p>Frage bei jeder Handlung einer Figur: <strong>Warum macht sie das?</strong> Wenn du die Antwort nicht im Text findest, fehlt ein Satz.</p>
+  <ul>
+    <li>«Nachher sprach er nicht mit mir.» → Warum? <span class="better">«Er starrte nur nervös zur Wohnzimmertür.»</span></li>
+    <li>«Ich lief zu meiner Terrasse.» → Warum? <span class="better">«Ich wollte frische Luft schnappen, denn die Stille war mir unheimlich.»</span></li>
+    <li>Warum kommt der Dieb überhaupt zu mir? <span class="better">Er wusste, dass ich allein war, und brauchte einen Vorwand, um ins Haus zu kommen.</span></li>
+  </ul>
+
+  <h3>Test 4: Der Deshalb-Test</h3>
+  <p>Verbinde jeden Absatz mit dem nächsten durch «<strong>deshalb</strong>» oder «<strong>aber dann</strong>». Wenn das nicht geht, fehlt eine Verbindung.</p>
+  <div class="story"><p>Ich stand unter der Dusche, <em>aber dann</em> klopfte es. → Es war der Nachbar, <em>deshalb</em> liess ich ihn herein. → Er benahm sich seltsam, <em>deshalb</em> wurde ich misstrauisch. → Der Fernseher war ausgesteckt, <em>deshalb</em> rief ich heimlich die Polizei. → Die Polizei kam, <em>deshalb</em> war ich erleichtert.</p></div>
+
+  <h2 id="wendung">4. Die Wendung erklären</h2>
+  <p>Die Wendung ist der wichtigste Moment. Der Leser muss genau sehen, <strong>was passiert</strong> und <strong>wie die Hauptfigur es merkt</strong>. Drei Fragen helfen:</p>
+  <ol>
+    <li><strong>Was sieht oder hört die Hauptfigur genau?</strong> «Wo sonst der Fernseher hing, war nur noch ein heller Fleck an der Wand. Das Kabel lag aufgerollt neben seiner Tasche.»</li>
+    <li><strong>Was denkt sie in diesem Moment?</strong> «‹Er stiehlt meinen Fernseher!›, schoss es mir durch den Kopf.»</li>
+    <li><strong>Wie verrät sich der Täter?</strong> Ein kleiner Hinweis vorher macht die Wendung glaubwürdig: «Er erzählte, sein Hund sei gestorben. Seltsam, dachte ich, ich hatte bei ihm nie einen Hund gesehen.»</li>
+  </ol>
+  <div class="tip"><p><strong>Hinweise säen:</strong> Baue vor der Wendung ein oder zwei kleine Hinweise ein (ein nervöser Blick, eine grosse leere Tasche, eine komische Ausrede). Am Ende denkt der Leser: «Ach, darum!» Das bringt Punkte bei Ideen und Plausibilität.</p></div>
+
+  <h2 id="absaetze">5. Absätze: wann ein neuer beginnt</h2>
+  <p>Im zweiten Aufsatz stand fast die ganze Handlung in <strong>einem</strong> langen Absatz (Gliederung 3/5). Beginne einen neuen Absatz, wenn …</p>
+  <ul>
+    <li>… der <strong>Ort</strong> wechselt (vom Bad ins Wohnzimmer),</li>
+    <li>… <strong>Zeit</strong> vergeht («Eine Stunde später …»),</li>
+    <li>… eine neue <strong>Person</strong> auftritt,</li>
+    <li>… die <strong>Wendung</strong> beginnt («Jetzt wurde mir klar, dass …»).</li>
+  </ul>
+  <p><strong>Faustregel:</strong> 4 bis 5 Absätze. Kein Absatz ist mehr als doppelt so lang wie ein anderer (ausser dem Höhepunkt).</p>
+
+  <h2 id="uebergaenge">6. Übergänge zwischen Absätzen</h2>
+  <p>Der Bericht sagt: «Danach» und «Plötzlich» sind nur Satzverknüpfer, keine guten Übergänge. Ein guter Übergang am Anfang eines Absatzes verbindet ihn mit dem vorherigen.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Art</th><th>Beispiele</th></tr></thead>
+    <tbody>
+      <tr><td>Zeit + Situation</td><td>Kaum hatte ich mir das Handtuch umgewickelt, als … · Während er im Wohnzimmer wartete, … · Als ich zehn Minuten später zurückkam, …</td></tr>
+      <tr><td>Ort</td><td>Im Wohnzimmer war es merkwürdig still. · Draussen auf der Terrasse …</td></tr>
+      <tr><td>Gefühl</td><td>Noch immer klopfte mein Herz wie wild, als … · Langsam wurde ich misstrauisch.</td></tr>
+      <tr><td>Anknüpfen</td><td>Genau dieser Hund ging mir nicht mehr aus dem Kopf. · Diese Ausrede kam mir seltsam vor.</td></tr>
+      <tr><td>Gegensatz</td><td>Doch die Ruhe hielt nicht lange an. · Was ich nicht wusste: …</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="beispiel">7. Beispiel: «Unerwarteter Besuch»</h2>
+  <p><strong>Der Plan</strong> (so hätte er aussehen können):</p>
+  <div class="tpl">TITEL-FRAGE   unerwarteter Besuch im ungünstigsten Moment (unter der Dusche, nachts)
+FIGUREN       ich (allein zu Hause) · «Nachbar» Herr Keller (will den Fernseher stehlen)
+PROBLEM       Klopfen, während ich dusche; er erzählt eine traurige Geschichte
+HINWEIS       er hat nie einen Hund gehabt · grosse leere Sporttasche · schaut ständig zur Wand
+STEIGERUNG    er schickt mich weg («Mach doch einen Tee») → Fernseher ausgesteckt
+WENDUNG       ich sehe das Kabel in seiner Tasche → er ist ein Dieb
+LÖSUNG        Ausrede Toilette → Polizei anrufen → normal tun, bis es klingelt
+SCHLUSS       Polizei führt ihn ab; Erleichterung (neues Bild, NICHT derselbe Satz wie am Anfang)</div>
+
+  <p><strong>Vorher</strong> (Hauptteil, Sprache korrigiert, Logik nicht):</p>
+  <div class="story"><p>Dort wollte ich ein bisschen mit ihm fernsehen, doch ich bemerkte, dass mein Fernsehapparat verschwunden war. Jetzt wurde mir klar, dass der Mann in meinem Haus ein Dieb war. Ich sagte ihm hastig: «Ich gehe auf die Toilette.» Im Badezimmer bildeten sich schon Schweissperlen auf meinen Händen. Dann nahm ich vorsichtig mein Handy heraus und rief die Polizei an. <span class="orig">Danach kam ich raus und er hatte den Fernsehapparat gefunden. Wir schauten etwas an</span>, und ich hatte immer noch Angst.</p></div>
+
+  <p><strong>Nachher</strong> (logisch, mit Hinweis, Wendung und eigenem Absatz):</p>
+  <div class="story">
+    <p>Als ich mit zwei Tassen Tee ins Wohnzimmer zurückkam, blieb ich wie angewurzelt stehen. Wo sonst der Fernseher hing, sah ich nur noch einen hellen Fleck an der Wand. Das Gerät lag ausgesteckt auf dem Sofa, und aus Herrn Kellers Sporttasche ragte das Kabel. <span class="tag">Wendung sichtbar</span></p>
+    <p>«Er stiehlt meinen Fernseher!», schoss es mir durch den Kopf. Und plötzlich ergab alles einen Sinn: der Hund, den es nie gegeben hatte, die leere Tasche, sein ständiger Blick zur Wand. <span class="tag">Hinweise aufgelöst</span></p>
+    <p>«Ich muss kurz auf die Toilette», murmelte ich und versuchte, ruhig zu klingen. Im Badezimmer schloss ich ab. Mit zitternden Fingern wählte ich den Notruf und flüsterte unsere Adresse. <span class="tag">Reihenfolge stimmt</span></p>
+    <p>Als ich zurückkam, sass Herr Keller wieder im Sessel, als wäre nichts geschehen. Der Fernseher stand neben ihm. «Der ist einfach heruntergefallen», behauptete er und lächelte schief. Ich nickte nur und setzte mich ihm gegenüber. Die Minuten krochen dahin. Endlich hörte ich in der Ferne Sirenen, die immer näher kamen. <span class="tag">Sirenen nach dem Anruf</span></p>
+  </div>
+  <p>Jetzt ist klar, warum der Fernseher «wieder da» ist (der Dieb hat ihn zurückgestellt, um keinen Verdacht zu erwecken), und die Sirenen kommen erst nach dem Anruf.</p>
+
+  <h2 id="uebungen">8. Übungen</h2>
+  <ol>
+    <li><strong>Plan-Training (5 Minuten pro Thema):</strong> Fülle den Plan aus Abschnitt 2 für drei Themen aus, ohne die Geschichte zu schreiben: «Der vergessene Schlüssel», «Ein Fehler mit Folgen», «Die Nachricht, die alles änderte».</li>
+    <li><strong>Widerspruchs-Detektiv:</strong> Finde in jedem Mini-Text den Logikfehler.
+      <ol type="a">
+        <li>Ich hatte mein Velo zu Hause gelassen. Nach der Schule radelte ich schnell nach Hause.</li>
+        <li>Es war stockdunkel im Keller. Ich sah sofort, dass die rote Kiste fehlte.</li>
+        <li>Ich rief meine Mutter an, aber sie nahm nicht ab. «Komm sofort nach Hause!», sagte sie.</li>
+        <li>Meine Freundin wohnte in Bern. Am Nachmittag besuchte ich sie spontan nach der Schule in Zürich zu Fuss.</li>
+      </ol>
+    </li>
+    <li><strong>Hinweise säen:</strong> Schreibe für die Wendung «Der neue Mitschüler ist der Sohn der Lehrerin» zwei kleine Hinweise, die früher im Text stehen könnten.</li>
+  </ol>
+  <details><summary>Lösungen zu Übung 2</summary>
+    <ol type="a">
+      <li>Das Velo ist zu Hause, aber er radelt nach Hause. → «rannte» oder Velo mitnehmen.</li>
+      <li>Im Dunkeln sieht man nichts. → «Ich knipste die Taschenlampe an und sah …»</li>
+      <li>Sie nimmt nicht ab, spricht aber. → «Endlich nahm sie ab.» oder eine Sprachnachricht.</li>
+      <li>Zu Fuss von Zürich nach Bern an einem Nachmittag ist unmöglich. → mit dem Zug, oder die Freundin wohnt in der Nähe.</li>
+    </ol>
+  </details>
+
+  <div class="see">
+    <a href="../hoehepunkt-schluss/"><b>Höhepunkt und Schluss</b><span>Die Wendung langsam erzählen und rund beenden</span></a>
+    <a href="../fehler-check/"><b>5-Minuten-Fehlercheck</b><span>Mit Logik-Durchgang, Fällen, Kommas und Satzbau</span></a>
+    <a href="../aufsatz/unerwarteter-besuch/"><b>Review «Unerwarteter Besuch»</b><span>Auswertung und Vergleich mit dem ersten Aufsatz</span></a>
+  </div>
+
+  <footer>Erstellt als Teil der Langgymi-ZAP-Vorbereitung &middot; <a href="../deutsch/">Deutsch</a> &middot; gymi-prep/geschichte-planen</footer>
+</div>
+</body>
+</html>

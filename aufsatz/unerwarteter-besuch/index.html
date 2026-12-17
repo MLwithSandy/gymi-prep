@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aufsatz-Review: Unerwarteter Besuch</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --ink: #2b2420;
+    --ink-soft: #5c524a;
+    --accent: #8a4b2e;
+    --accent-soft: #c97b4a;
+    --line: #e7ddd1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1814;
+      --panel: #26211c;
+      --ink: #f1ebe3;
+      --ink-soft: #c9bfb3;
+      --accent: #e0a179;
+      --accent-soft: #c97b4a;
+      --line: #3a332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1814;
+    --panel: #26211c;
+    --ink: #f1ebe3;
+    --ink-soft: #c9bfb3;
+    --accent: #e0a179;
+    --accent-soft: #c97b4a;
+    --line: #3a332c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Georgia", "Charter", serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    margin-bottom: 18px;
+  }
+  .back-link:hover { color: var(--accent); }
+  header.page {
+    padding: 8px 0 20px;
+    border-bottom: 2px solid var(--line);
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    color: var(--accent-soft);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  h1 { font-size: 1.9em; margin: 0 0 8px; color: var(--ink); }
+  .subtitle { color: var(--ink-soft); font-size: 1.02em; margin: 0; }
+  h2 {
+    font-size: 1.25em;
+    margin: 42px 0 14px;
+    color: var(--accent);
+    border-left: 4px solid var(--accent-soft);
+    padding-left: 12px;
+  }
+  h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.92em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    margin: 26px 0 10px;
+  }
+  p { margin: 0 0 14px; }
+  ol, ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92em;
+    margin: 10px 0 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    background: color-mix(in srgb, var(--panel) 92%, var(--accent-soft));
+  }
+  tr:last-child td { border-bottom: none; }
+  strong { color: var(--accent); }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.45em; }
+    th, td { padding: 7px; font-size: 0.85em; }
+  }
+  footer a { color: var(--ink-soft); }
+  a { color: var(--accent); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 0 0 18px; }
+  .tip { background: color-mix(in srgb, var(--panel) 85%, #22a06b); border: 1px solid color-mix(in srgb, var(--line) 60%, #22a06b); border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; }
+  .warn { background: color-mix(in srgb, var(--panel) 85%, #e5487c); border: 1px solid color-mix(in srgb, var(--line) 60%, #e5487c); border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; }
+  .tip > :last-child, .warn > :last-child, .card > :last-child { margin-bottom: 0; }
+  .orig { color: #b4441f; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .better { color: #2f7a46; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .orig { color: #f0a07d; } :root:not([data-theme="light"]) .better { color: #8fd3a0; } }
+  .tpl { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--panel); border: 1px dashed var(--accent-soft); border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; margin: 0 0 18px; line-height: 1.55; }
+  .story { background: var(--panel); border-left: 4px solid var(--accent-soft); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 0 0 18px; }
+  .story p { margin: 0 0 10px; }
+  .tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--panel) 70%, var(--accent-soft)); color: var(--ink); vertical-align: 2px; white-space: nowrap; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 18px; }
+  summary { cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700; font-size: 14px; color: var(--accent); }
+  details[open] summary { margin-bottom: 10px; }
+  nav.toc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin-bottom: 10px; }
+  nav.toc ol { margin: 6px 0 0; }
+  nav.toc li { margin-bottom: 2px; }
+  .see { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0 0 18px; }
+  .see a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--ink); }
+  .see a b { display: block; color: var(--accent); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .see a span { font-size: 0.9em; color: var(--ink-soft); }
+  .cols { columns: 2 220px; column-gap: 28px; }
+  .cols li { break-inside: avoid; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="../../aufsatz/">&larr; Aufsatz</a>
+  <header class="page">
+    <p class="eyebrow">Langgymi &middot; Aufsatz-Review</p>
+    <h1>Aufsatz-Review: «Unerwarteter Besuch»</h1>
+    <p class="subtitle">Auswertung des Bewertungsberichts vom 17.12.2026 (Erzählung, ZAP-Raster): was neu schiefging, was gleich blieb, was besser wurde, und worauf der Übungsplan jetzt den Schwerpunkt legt.</p>
+  </header>
+
+  <h2>1. Das Ergebnis und der Vergleich</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Bereich</th><th>«Zu lange gezögert»<br>(16.12.)</th><th>«Unerwarteter Besuch»<br>(17.12.)</th><th>Veränderung</th></tr></thead>
+    <tbody>
+      <tr><td>Inhalt</td><td>28 / 30</td><td>20 / 30</td><td><b style="color:#b4441f">−8</b></td></tr>
+      <tr><td>Aufbau</td><td>18 / 25</td><td>12 / 25</td><td><b style="color:#b4441f">−6</b></td></tr>
+      <tr><td>Sprache</td><td>21 / 30</td><td>21 / 30</td><td>gleich</td></tr>
+      <tr><td>Abzug Fehlerdichte</td><td>−8 (24 Fehler)</td><td>−10 (23 Fehler)</td><td><b style="color:#b4441f">−2</b></td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>59 / 85</strong> (ca. 4.5)</td><td><strong>43 / 85</strong> (ca. 3.5)</td><td><b style="color:#b4441f">−16</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip"><p><strong>Kurz gesagt:</strong> Die Sprache ist gleich geblieben (gleich viele Fehler, gleiche Punkte). Der grosse Absturz kommt fast ganz aus der <strong>Handlung</strong>: Der Fernseher ist zuerst weg und dann wieder da, und die Polizeisirenen sind zu hören, bevor die Polizei gerufen wird. Das kostete rund 14 Punkte bei Plausibilität, Thema, Ideen, Kohärenz und Textmuster.</p></div>
+
+  <h2>2. Was besser wurde</h2>
+  <ul>
+    <li><strong>Präteritum</strong> durchgehend richtig, kein Zeitformfehler mehr (im ersten Aufsatz waren es drei).</li>
+    <li><strong>Wörtliche Rede</strong> mit Anführungszeichen (im ersten Aufsatz fehlten sie).</li>
+    <li>Gute Bilder für Gefühle: «ein kalter Schauer lief mir über den Rücken», Schweissperlen, das Prasseln des Wassers (Anschaulichkeit 4/5).</li>
+    <li>Abwechslungsreiche Satzanfänge und passende Adjektive.</li>
+    <li>Die Idee mit dem falschen Nachbarn ist originell und passt zum Thema.</li>
+  </ul>
+
+  <h2>3. Neue Schwächen</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>#</th><th>Schwäche</th><th>Wichtigkeit</th><th>Beispiel</th><th>Guide</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Logikfehler in der Handlung</strong></td><td>sehr hoch, sofort</td><td>Fernseher verschwunden → «er hatte ihn gefunden», beide schauen fern; Sirenen vor dem Anruf; unklar, warum der Nachbar schweigt</td><td><a href="../../geschichte-planen/">Geschichte planen</a></td></tr>
+      <tr><td>2</td><td><strong>Gleicher Satz am Anfang und am Schluss</strong></td><td>hoch</td><td>«Ein grosses Lächeln stahl sich auf mein Gesicht.» steht zweimal gleich (und stand schon im ersten Aufsatz)</td><td><a href="../../hoehepunkt-schluss/#schluss">Höhepunkt und Schluss, Kreis-Schluss</a>, <a href="../../wortfelder/#lieblingsphrasen">Wortfelder</a></td></tr>
+      <tr><td>3</td><td><strong>Ein überladener Mittelabsatz</strong></td><td>mittel</td><td>Fast die ganze Handlung in einem Absatz; neuer Absatz ab «Jetzt wurde mir klar …» fehlt</td><td><a href="../../geschichte-planen/#absaetze">Absätze</a></td></tr>
+      <tr><td>4</td><td><strong>Wortstellung: Verb an zweiter Stelle</strong></td><td>mittel</td><td><span class="orig">Dann sorgfältig nahm ich</span> → <span class="better">Dann nahm ich vorsichtig</span></td><td><a href="../../fehler-check/#satzbau">Fehlercheck, Satzbau</a></td></tr>
+      <tr><td>5</td><td><strong>Falsche Kommas</strong> (zu viele, nicht nur fehlende)</td><td>mittel</td><td><span class="orig">Doch dann, bemerkte ich</span>; <span class="orig">der Mann in meinem Haus, ein Dieb war</span></td><td><a href="../../fehler-check/#kein-komma">Fehlercheck, kein Komma</a></td></tr>
+      <tr><td>6</td><td><strong>Erfundene oder unpassende Wörter</strong></td><td>mittel</td><td><span class="orig">raschte mich</span> → <span class="better">eilte</span>; <span class="orig">sagte ihn kurzfristig</span> → <span class="better">sagte ihm hastig</span>; <span class="orig">Fernseherapparat</span> → <span class="better">Fernsehapparat</span></td><td><a href="../../fehler-check/#woerter">Fehlercheck, unsichere Wörter</a></td></tr>
+      <tr><td>7</td><td><strong>Fehlende Wörter</strong></td><td>niedriger</td><td>sprach nicht <span class="better">mit</span> mir; tat <span class="better">er</span> mir leid; Sirenen <span class="better">verbreiteten sich</span></td><td><a href="../../fehler-check/#routine">Fehlercheck, Durchgang 4</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>4. Was gleich geblieben ist</h2>
+  <div class="warn">
+    <p><strong>Fälle nach Präpositionen sind immer noch die grösste Fehlergruppe.</strong> Ein Fehler kam sogar wortgleich wieder: «auf <span class="orig">meine</span> Händen» (beide Aufsätze). Dazu:</p>
+    <ul>
+      <li>Klopfen <span class="orig">auf der</span> → <span class="better">an der</span> Haustür</li>
+      <li>Ich gehe <span class="orig">auf der</span> → <span class="better">auf die</span> Toilette (wohin? → Akkusativ)</li>
+      <li>Ich sagte <span class="orig">ihn</span> → <span class="better">ihm</span> (sagen + Dativ)</li>
+      <li><span class="orig">ein</span> ganz <span class="orig">ruhiger</span> Nacht → <span class="better">eine</span> ganz <span class="better">ruhige</span> Nacht (die Nacht)</li>
+      <li>es war nur <span class="orig">einen</span> Unfall → <span class="better">ein</span> Unfall (nach «sein» steht Nominativ)</li>
+      <li><span class="orig">meine</span> Handy → <span class="better">mein</span> Handy (das Handy)</li>
+    </ul>
+    <p>Auch das Komma vor «wie» fehlte wieder, und die Fehlerdichte blieb mit 23 Fehlern fast gleich (Abzug sogar −10).</p>
+  </div>
+
+  <h2>5. Alle Fehler mit Korrektur</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Falsch</th><th>Richtig</th><th>Art</th></tr></thead>
+    <tbody>
+      <tr><td>ein ganz ruhiger Nacht</td><td>eine ganz ruhige Nacht</td><td>Artikel, Adjektivendung</td></tr>
+      <tr><td>hörte nur wie</td><td>hörte nur, wie</td><td>Komma vor wie</td></tr>
+      <tr><td>Doch dann, bemerkte ich</td><td>Doch dann bemerkte ich</td><td>kein Komma nach Umstandswort</td></tr>
+      <tr><td>Klopfen auf der Haustür</td><td>Klopfen an der Haustür</td><td>Präposition</td></tr>
+      <tr><td>Ich raschte mich aus der Dusche</td><td>Ich eilte aus der Dusche</td><td>erfundenes Wort</td></tr>
+      <tr><td>unzufrieden aus und als ich ihn fragte warum</td><td>unzufrieden aus, und als ich ihn fragte, warum</td><td>Kommas</td></tr>
+      <tr><td>tat mir auch Leid</td><td>tat er mir auch leid</td><td>Kleinschreibung, fehlendes Wort</td></tr>
+      <tr><td>Ich wusste noch mehr, also befragte ich ihn</td><td>Ich wollte mehr wissen, also fragte ich ihn</td><td>Wortwahl (Bericht nicht markiert)</td></tr>
+      <tr><td>sprach er nicht mir</td><td>sprach er nicht mit mir</td><td>fehlendes Wort</td></tr>
+      <tr><td>Polizeisirenen durch das Gelände verbreiteten und</td><td>Polizeisirenen sich verbreiteten, und (besser: heulten)</td><td>fehlendes sich, Komma</td></tr>
+      <tr><td>es war nur einen Unfall</td><td>es war nur ein Unfall,</td><td>Nominativ nach sein</td></tr>
+      <tr><td>einbisschen … Fernsehen</td><td>ein bisschen … fernsehen,</td><td>getrennt; Verb klein; Komma vor doch</td></tr>
+      <tr><td>der Mann in meinem Haus, ein Dieb war</td><td>der Mann in meinem Haus ein Dieb war</td><td>kein Komma zwischen Subjekt und Verb</td></tr>
+      <tr><td>Ich sagte ihn kurzfristig</td><td>Ich sagte ihm hastig</td><td>Dativ; Wortwahl</td></tr>
+      <tr><td>Ich gehe auf der Toilette</td><td>Ich gehe auf die Toilette</td><td>wohin? → Akkusativ</td></tr>
+      <tr><td>auf meine Händen</td><td>auf meinen Händen</td><td>wo? → Dativ (wie im 1. Aufsatz)</td></tr>
+      <tr><td>Dann sorgfältig nahm ich meine Handy raus</td><td>Dann nahm ich vorsichtig mein Handy heraus</td><td>Verb an 2. Stelle; das Handy</td></tr>
+      <tr><td>das Ferhseherapparat</td><td>den Fernsehapparat</td><td>Schreibung, Akkusativ</td></tr>
+      <tr><td>Dann wurde er weg begleitet</td><td>Dann wurde er abgeführt</td><td>zusammen (wegbegleitet); besseres Wort</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>6. Was jetzt zuerst kommt</h2>
+  <p>Der <a href="../zu-lange-gezoegert/#plan">3-Wochen-Plan</a> bleibt gültig, mit zwei Änderungen:</p>
+  <ol>
+    <li><strong>Vor jedem Übungsaufsatz 5 Minuten planen</strong> mit der Vorlage aus <a href="../../geschichte-planen/#plan">Geschichte planen</a>. Nach dem Schreiben als <em>erster</em> Durchgang die vier Logik-Tests.</li>
+    <li><strong>Wechselpräpositionen täglich 5 Minuten</strong>, bis «auf meinen Händen» sitzt: 5 Sätze mit «Wo?» und 5 mit «Wohin?» schreiben und laut lesen.</li>
+  </ol>
+  <p>Ausserdem: Keine fertigen Lieblingssätze mehr von Aufsatz zu Aufsatz mitnehmen. «Ein Lächeln stahl sich auf mein Gesicht» und «Schweissperlen auf den Händen» standen in beiden Aufsätzen. Der Bericht nennt das «klischeehaft wiederholt». Neue Bilder findest du in den <a href="../../wortfelder/#gefuehle">Wortfeldern</a>.</p>
+
+  <h2>7. Die Guides</h2>
+  <div class="see">
+    <a href="../../geschichte-planen/"><b>Geschichte planen und Logik prüfen</b><span>Neu: 5-Minuten-Plan, vier Logik-Tests, Absätze und Übergänge, dieser Aufsatz vorher und nachher</span></a>
+    <a href="../../fehler-check/"><b>5-Minuten-Fehlercheck</b><span>Ergänzt: Satzbau, wo kein Komma steht, unsichere Wörter, 10 neue Übungssätze</span></a>
+    <a href="../../hoehepunkt-schluss/"><b>Höhepunkt und Schluss</b><span>Ergänzt: Kreis-Schluss ohne Kopie des Anfangssatzes</span></a>
+    <a href="../../wortfelder/"><b>Wortfelder</b><span>Ergänzt: Erleichterung, Lächeln und Lieblingsphrasen</span></a>
+    <a href="../zu-lange-gezoegert/"><b>Review «Zu lange gezögert»</b><span>Der erste Aufsatz und der 3-Wochen-Plan</span></a>
+  </div>
+
+  <footer>Erstellt als Teil der Langgymi-ZAP-Vorbereitung &middot; <a href="../../deutsch/">Deutsch</a> &middot; gymi-prep/aufsatz/unerwarteter-besuch</footer>
+</div>
+</body>
+</html>
