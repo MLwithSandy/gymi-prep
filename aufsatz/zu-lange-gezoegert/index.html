@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aufsatz-Review: Zu lange gezögert</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --ink: #2b2420;
+    --ink-soft: #5c524a;
+    --accent: #8a4b2e;
+    --accent-soft: #c97b4a;
+    --line: #e7ddd1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1814;
+      --panel: #26211c;
+      --ink: #f1ebe3;
+      --ink-soft: #c9bfb3;
+      --accent: #e0a179;
+      --accent-soft: #c97b4a;
+      --line: #3a332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1814;
+    --panel: #26211c;
+    --ink: #f1ebe3;
+    --ink-soft: #c9bfb3;
+    --accent: #e0a179;
+    --accent-soft: #c97b4a;
+    --line: #3a332c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Georgia", "Charter", serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    margin-bottom: 18px;
+  }
+  .back-link:hover { color: var(--accent); }
+  header.page {
+    padding: 8px 0 20px;
+    border-bottom: 2px solid var(--line);
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    color: var(--accent-soft);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  h1 { font-size: 1.9em; margin: 0 0 8px; color: var(--ink); }
+  .subtitle { color: var(--ink-soft); font-size: 1.02em; margin: 0; }
+  h2 {
+    font-size: 1.25em;
+    margin: 42px 0 14px;
+    color: var(--accent);
+    border-left: 4px solid var(--accent-soft);
+    padding-left: 12px;
+  }
+  h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.92em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    margin: 26px 0 10px;
+  }
+  p { margin: 0 0 14px; }
+  ol, ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92em;
+    margin: 10px 0 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    background: color-mix(in srgb, var(--panel) 92%, var(--accent-soft));
+  }
+  tr:last-child td { border-bottom: none; }
+  strong { color: var(--accent); }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.45em; }
+    th, td { padding: 7px; font-size: 0.85em; }
+  }
+  footer a { color: var(--ink-soft); }
+  a { color: var(--accent); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 0 0 18px; }
+  .tip { background: color-mix(in srgb, var(--panel) 85%, #22a06b); border: 1px solid color-mix(in srgb, var(--line) 60%, #22a06b); border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; }
+  .warn { background: color-mix(in srgb, var(--panel) 85%, #e5487c); border: 1px solid color-mix(in srgb, var(--line) 60%, #e5487c); border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; }
+  .tip > :last-child, .warn > :last-child, .card > :last-child { margin-bottom: 0; }
+  .orig { color: #b4441f; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .better { color: #2f7a46; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .orig { color: #f0a07d; } :root:not([data-theme="light"]) .better { color: #8fd3a0; } }
+  .tpl { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--panel); border: 1px dashed var(--accent-soft); border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; margin: 0 0 18px; line-height: 1.55; }
+  .story { background: var(--panel); border-left: 4px solid var(--accent-soft); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 0 0 18px; }
+  .story p { margin: 0 0 10px; }
+  .tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--panel) 70%, var(--accent-soft)); color: var(--ink); vertical-align: 2px; white-space: nowrap; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 18px; }
+  summary { cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700; font-size: 14px; color: var(--accent); }
+  details[open] summary { margin-bottom: 10px; }
+  nav.toc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin-bottom: 10px; }
+  nav.toc ol { margin: 6px 0 0; }
+  nav.toc li { margin-bottom: 2px; }
+  .see { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0 0 18px; }
+  .see a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--ink); }
+  .see a b { display: block; color: var(--accent); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .see a span { font-size: 0.9em; color: var(--ink-soft); }
+  .cols { columns: 2 220px; column-gap: 28px; }
+  .cols li { break-inside: avoid; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="../../aufsatz/">&larr; Aufsatz</a>
+  <header class="page">
+    <p class="eyebrow">Langgymi &middot; Aufsatz-Review</p>
+    <h1>Aufsatz-Review: «Zu lange gezögert»</h1>
+    <p class="subtitle">Auswertung des Bewertungsberichts vom 16.12.2026 (Erzählung, ZAP-Raster): Stärken, Schwächen nach Wichtigkeit, passende Guides und ein Übungsplan für drei Wochen.</p>
+  </header>
+
+  <h2>1. Das Ergebnis auf einen Blick</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Bereich</th><th>Punkte</th><th>Verloren</th></tr></thead>
+    <tbody>
+      <tr><td>Inhalt</td><td>28 / 30</td><td>2</td></tr>
+      <tr><td>Aufbau</td><td>18 / 25</td><td>7 (davon 3 bei Wiederholungen)</td></tr>
+      <tr><td>Sprache</td><td>21 / 30</td><td>9</td></tr>
+      <tr><td>Abzug wegen Fehlerdichte</td><td>−8</td><td>8</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>59 / 85</strong> (69 %, ca. Note 4.5)</td><td><strong>26</strong></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip"><p><strong>Kurz gesagt:</strong> Die Geschichte ist stark (Thema 10/10, Ideen 10/10, gute Absätze, überraschende Pointe mit dem Bademeister). Die meisten Punkte gehen durch <strong>Sprachfehler</strong> verloren: 24 Fehler auf 254 Wörter, und allein der Abzug für die Fehlerdichte kostet 8 Punkte.</p></div>
+
+  <h2>2. Stärken: beibehalten!</h2>
+  <ul>
+    <li>Die Idee passt genau zum Thema: Zögern auf dem Zehnmeterturm, und am Ende ist es zu spät.</li>
+    <li>Die Pointe mit dem Badeschluss ist überraschend und logisch.</li>
+    <li>Vier klare Absätze, die zu den Teilen der Handlung passen.</li>
+    <li>Gedanken als Fragen («Was, wenn …?») und schöne Bilder («ein Lächeln stahl sich auf mein Gesicht», «die Röte stieg mir ins Gesicht»).</li>
+    <li>Abwechslungsreiche Satzanfänge und passende Bindewörter.</li>
+  </ul>
+
+  <h2>3. Schwächen nach Wichtigkeit</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>#</th><th>Schwäche</th><th>Wichtigkeit</th><th>Beispiele</th><th>Guide</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Fälle nach Präpositionen und Verben</strong> (11 von 24 Fehlern)</td><td>hoch, sofort üben</td><td>glaubten <span class="orig">mich</span> → <span class="better">mir</span>; auf <span class="orig">meine Hände</span> → <span class="better">meinen Händen</span>; <span class="orig">mein</span> Mut → <span class="better">meinen</span></td><td><a href="../../fehler-check/#faelle">Fehlercheck, Abschnitt 4</a>, <a href="../../dativ-akkusativ/">Dativ &amp; Akkusativ</a></td></tr>
+      <tr><td>2</td><td><strong>Keine Schlusskontrolle</strong> (Flüchtigkeitsfehler, Kommas)</td><td>hoch, sofort üben</td><td><span class="orig">en</span> → <span class="better">ein</span>; <span class="orig">schliess</span> → <span class="better">schliesslich</span>; <span class="orig">klatsche</span> → <span class="better">klatschte</span>; fehlende Kommas</td><td><a href="../../fehler-check/#routine">5-Minuten-Fehlercheck</a></td></tr>
+      <tr><td>3</td><td><strong>Wortwiederholungen</strong> (2/5 Punkte)</td><td>mittel</td><td>«sprang» 5-mal, «Angst» 3-mal, oft «jetzt»</td><td><a href="../../wortfelder/">Wortfelder</a></td></tr>
+      <tr><td>4</td><td><strong>Höhepunkt und Schluss zu kurz, keine wörtliche Rede</strong></td><td>mittel</td><td>Der Übergang vom Bademeister zur Uhrzeit ist zu hastig; «doch jemand rief stop» ohne Redezeichen</td><td><a href="../../hoehepunkt-schluss/">Höhepunkt und Schluss</a></td></tr>
+      <tr><td>5</td><td><strong>Zeitformen</strong></td><td>niedriger</td><td><span class="orig">Nachdem ich duschte</span> → <span class="better">geduscht hatte</span></td><td><a href="../../fehler-check/#zeit">Fehlercheck, Abschnitt 5</a></td></tr>
+      <tr><td>6</td><td><strong>Ungenaue feste Wendungen</strong></td><td>niedriger</td><td><span class="orig">Mir wurde schliess und endlich egal</span> → <span class="better">Schliesslich war mir alles egal</span>; <span class="orig">sammelten sich bei mir auf</span> → <span class="better">sammelten sich in meinem Kopf an</span></td><td><a href="../../aufsatz-phrasen/">Aufsatz-Phrasen</a></td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Wo die Punkte liegen:</strong> Wenn die Fehler unter 12 sinken, fällt der grösste Teil des Abzugs von 8 Punkten voraussichtlich weg, und bei Grammatik, Satzzeichen, Wortwahl und Kohärenz kommen einzelne Punkte dazu. Mit weniger Wiederholungen und einem ausgebauten Höhepunkt sind weitere 3 bis 4 Punkte drin. Das ist eine Schätzung, denn der Bericht nennt die genaue Schwelle für die Fehlerdichte nicht.</p>
+
+  <div class="warn"><p><strong>Hinweis zum Bericht:</strong> Er widerspricht sich an zwei Stellen. Er lobt, dass das Präteritum «immer richtig» verwendet wurde, zählt aber drei Fehler bei Zeitformen. Und er nennt die Länge «ideal», zieht aber trotzdem einen Punkt ab, weil der Inhalt ausführlicher sein könnte. Verlass dich auf die markierten Fehler im Text, nicht auf diese Lobsätze.</p></div>
+
+  <h2>4. Die drei Guides zu diesem Aufsatz</h2>
+  <div class="see">
+    <a href="../../fehler-check/"><b>Der 5-Minuten-Fehlercheck</b><span>Korrektur-Routine, alle 24 Fehler mit Regel, Fälle, Zeitformen, Kommas, Rechtschreibung, 20 Übungssätze</span></a>
+    <a href="../../wortfelder/"><b>Wortfelder gegen Wiederholungen</b><span>springen, gehen, sagen, Angst, Freude und mehr, mit Übungen am eigenen Text</span></a>
+    <a href="../../hoehepunkt-schluss/"><b>Höhepunkt und Schluss</b><span>Zeitlupen-Technik, Vorlagen, fünf Schluss-Arten und dieser Aufsatz vorher und nachher</span></a>
+  </div>
+
+  <h2>5. Übungsplan für drei Wochen</h2>
+  <p>Täglich etwa <strong>20 Minuten</strong>, am Wochenende ein Aufsatz. Nach jedem Aufsatz: Fehler zählen und in die <a href="../../fehler-check/#liste">persönliche Fehlerliste</a> eintragen.</p>
+
+  <h3>Woche 1: Fehler stoppen</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Tag</th><th>Aufgabe</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Fehlercheck lesen (Abschnitte 1 bis 3). Die 24 Fehler aus dem Aufsatz abdecken und selbst verbessern.</td></tr>
+      <tr><td>2</td><td>Artikel-Tabelle und Wechselpräpositionen (Fehlercheck, Abschnitt 4) auswendig lernen. 10 Übungen aus <a href="../../artikel-kasus/">Nomen, Artikel &amp; Adjektive</a>.</td></tr>
+      <tr><td>3</td><td>Dativ-Verben und Akkusativ-Verben lernen. Abschnitt 5 und 7 in <a href="../../dativ-akkusativ/">Dativ &amp; Akkusativ</a>.</td></tr>
+      <tr><td>4</td><td>Zeitformen: die Tabelle der starken Verben lernen, 5 Sätze mit «nachdem» schreiben.</td></tr>
+      <tr><td>5</td><td>Kommas und Rechtschreibung (Abschnitte 6 und 7). Danach die 20 Übungssätze.</td></tr>
+      <tr><td>Wochenende</td><td>Den Aufsatz «Zu lange gezögert» noch einmal abschreiben, dabei alle Fehler verbessern. Dann den 5-Minuten-Check mit Stoppuhr üben.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Woche 2: Wörter und Spannung</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Tag</th><th>Aufgabe</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Wortfelder «springen», «gehen», «sagen». Je 5 Lieblingswörter auf eine Karte, mit jedem einen Satz.</td></tr>
+      <tr><td>2</td><td>Wortfelder «Angst», «Freude», «Scham». Die Körper-Spalte lernen. Übung 1 (eigener Text) machen.</td></tr>
+      <tr><td>3</td><td>Höhepunkt und Schluss lesen (Abschnitte 1 bis 4). Übung 1: einen Höhepunkt mit der Vorlage schreiben.</td></tr>
+      <tr><td>4</td><td>Abschnitte 5 bis 8. Übung 2: fünf verschiedene Schlüsse zur selben Geschichte. Redezeichen-Drill.</td></tr>
+      <tr><td>5</td><td>Satzanfänge (Wortfelder, Abschnitt 6) und Übung 2 der Wortfelder. Fehlerliste wiederholen.</td></tr>
+      <tr><td>Wochenende</td><td>Einen ganzen Aufsatz zu einem alten ZAP-Thema schreiben (<a href="../../zuerich/#deutsch">Prüfungen Zürich</a>), danach Fehlercheck und Checkliste «Höhepunkt und Schluss». Fehler zählen.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Woche 3: Prüfung simulieren</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Tag</th><th>Aufgabe</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Fehler vom letzten Aufsatz in die Fehlerliste. Die Regeln dazu noch einmal lesen.</td></tr>
+      <tr><td>2</td><td>Aufsatz unter Prüfungsbedingungen (Zeit wie an der ZAP, die letzten 5 Minuten nur für den Fehlercheck).</td></tr>
+      <tr><td>3</td><td>Den Aufsatz von gestern verbessern: Höhepunkt ausbauen, Wiederholungen ersetzen.</td></tr>
+      <tr><td>4</td><td>Wortfelder-Karten und Fehlerliste wiederholen. Einen Höhepunkt (100 Wörter) zu einem neuen Thema.</td></tr>
+      <tr><td>5</td><td>Zweiter Aufsatz unter Prüfungsbedingungen.</td></tr>
+      <tr><td>Wochenende</td><td>Vergleich: Wie viele Fehler in Woche 1, 2 und 3? <strong>Ziel: unter 12 Fehler</strong>, mindestens zwei Sätze wörtliche Rede, kein auffälliges Wort doppelt im selben Absatz.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="see">
+    <a href="../"><b>Weitere Aufsatz-Reviews</b><span>«Das ungleiche Paar»: Wort- und Phrasen-Upgrades</span></a>
+  </div>
+
+  <footer>Erstellt als Teil der Langgymi-ZAP-Vorbereitung &middot; <a href="../../deutsch/">Deutsch</a> &middot; gymi-prep/aufsatz/zu-lange-gezoegert</footer>
+</div>
+</body>
+</html>

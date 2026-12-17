@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Der 5-Minuten-Fehlercheck</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --ink: #2b2420;
+    --ink-soft: #5c524a;
+    --accent: #8a4b2e;
+    --accent-soft: #c97b4a;
+    --line: #e7ddd1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1814;
+      --panel: #26211c;
+      --ink: #f1ebe3;
+      --ink-soft: #c9bfb3;
+      --accent: #e0a179;
+      --accent-soft: #c97b4a;
+      --line: #3a332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1814;
+    --panel: #26211c;
+    --ink: #f1ebe3;
+    --ink-soft: #c9bfb3;
+    --accent: #e0a179;
+    --accent-soft: #c97b4a;
+    --line: #3a332c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Georgia", "Charter", serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    margin-bottom: 18px;
+  }
+  .back-link:hover { color: var(--accent); }
+  header.page {
+    padding: 8px 0 20px;
+    border-bottom: 2px solid var(--line);
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    color: var(--accent-soft);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  h1 { font-size: 1.9em; margin: 0 0 8px; color: var(--ink); }
+  .subtitle { color: var(--ink-soft); font-size: 1.02em; margin: 0; }
+  h2 {
+    font-size: 1.25em;
+    margin: 42px 0 14px;
+    color: var(--accent);
+    border-left: 4px solid var(--accent-soft);
+    padding-left: 12px;
+  }
+  h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.92em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    margin: 26px 0 10px;
+  }
+  p { margin: 0 0 14px; }
+  ol, ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92em;
+    margin: 10px 0 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    background: color-mix(in srgb, var(--panel) 92%, var(--accent-soft));
+  }
+  tr:last-child td { border-bottom: none; }
+  strong { color: var(--accent); }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.45em; }
+    th, td { padding: 7px; font-size: 0.85em; }
+  }
+  footer a { color: var(--ink-soft); }
+  a { color: var(--accent); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 0 0 18px; }
+  .tip { background: color-mix(in srgb, var(--panel) 85%, #22a06b); border: 1px solid color-mix(in srgb, var(--line) 60%, #22a06b); border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; }
+  .warn { background: color-mix(in srgb, var(--panel) 85%, #e5487c); border: 1px solid color-mix(in srgb, var(--line) 60%, #e5487c); border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; }
+  .tip > :last-child, .warn > :last-child, .card > :last-child { margin-bottom: 0; }
+  .orig { color: #b4441f; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .better { color: #2f7a46; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .orig { color: #f0a07d; } :root:not([data-theme="light"]) .better { color: #8fd3a0; } }
+  .tpl { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--panel); border: 1px dashed var(--accent-soft); border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; margin: 0 0 18px; line-height: 1.55; }
+  .story { background: var(--panel); border-left: 4px solid var(--accent-soft); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 0 0 18px; }
+  .story p { margin: 0 0 10px; }
+  .tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--panel) 70%, var(--accent-soft)); color: var(--ink); vertical-align: 2px; white-space: nowrap; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 18px; }
+  summary { cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700; font-size: 14px; color: var(--accent); }
+  details[open] summary { margin-bottom: 10px; }
+  nav.toc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin-bottom: 10px; }
+  nav.toc ol { margin: 6px 0 0; }
+  nav.toc li { margin-bottom: 2px; }
+  .see { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0 0 18px; }
+  .see a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--ink); }
+  .see a b { display: block; color: var(--accent); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .see a span { font-size: 0.9em; color: var(--ink-soft); }
+  .cols { columns: 2 220px; column-gap: 28px; }
+  .cols li { break-inside: avoid; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="../deutsch/">&larr; Deutsch</a>
+  <header class="page">
+    <p class="eyebrow">Langgymi &middot; Aufsatz &middot; Grammatik &amp; Rechtschreibung</p>
+    <h1>Der 5-Minuten-Fehlercheck</h1>
+    <p class="subtitle">Eine Korrektur-Routine für die letzten Minuten der Prüfung, dazu kurze Regeln zu Fällen, Zeitformen, Kommas und Rechtschreibung. Mit allen Fehlern aus dem Aufsatz «Zu lange gezögert» und 20 Übungssätzen.</p>
+  </header>
+
+  <nav class="toc"><b>Inhalt</b>
+    <ol>
+      <li><a href="#warum">Warum sich fünf Minuten lohnen</a></li>
+      <li><a href="#routine">Die Routine: vier Durchgänge</a></li>
+      <li><a href="#fehlerkarte">Die Fehlerkarte: 24 Fehler, 4 Gruppen</a></li>
+      <li><a href="#faelle">Fälle nach Präpositionen und Verben</a></li>
+      <li><a href="#zeit">Zeitformen: Präteritum und Plusquamperfekt</a></li>
+      <li><a href="#komma">Kommas: die sechs wichtigsten Regeln</a></li>
+      <li><a href="#rs">Rechtschreibung: die Stolperfallen</a></li>
+      <li><a href="#uebung">20 Übungssätze mit Lösungen</a></li>
+      <li><a href="#liste">Meine persönliche Fehlerliste</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="warum">1. Warum sich fünf Minuten lohnen</h2>
+  <p>Im Aufsatz «Zu lange gezögert» gab es <strong>24 Sprachfehler auf 254 Wörter</strong>. Das ist ungefähr ein Fehler in jeder zweiten Zeile. Die Fehler kosteten <strong>zweimal</strong> Punkte:</p>
+  <ul>
+    <li>direkt in den Bereichen Grammatik, Satzzeichen, Wortwahl und Kohärenz,</li>
+    <li>und zusätzlich <strong>8 Punkte Abzug wegen Fehlerdichte</strong>.</li>
+  </ul>
+  <p>Viele dieser Fehler waren keine Wissenslücken, sondern Flüchtigkeitsfehler: «en» statt «ein», «schliess» statt «schliesslich», «klatsche» statt «klatschte». Die findet man, wenn man gezielt sucht. <strong>Ziel für die nächsten Aufsätze: weniger als 12 Fehler.</strong> Dann gibt es im Bewertungsraster bei «Grammatik &amp; Orthografie» einen Punkt mehr, und der Abzug wegen Fehlerdichte wird kleiner oder fällt ganz weg. (Ab wie vielen Fehlern genau der Abzug beginnt, steht im Bericht nicht.)</p>
+
+  <h2 id="routine">2. Die Routine: vier Durchgänge</h2>
+  <p>Plane am Ende der Prüfung <strong>5 bis 7 Minuten</strong> ein. Lies den Text nicht einmal «so durch», sondern viermal schnell, und jedes Mal suchst du nur <strong>eine</strong> Sache. So sieht das Auge mehr.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Durchgang</th><th>Ich suche …</th><th>So prüfe ich</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Verben</strong><br>(1–2 Min.)</td><td>Zeitform und Endung</td><td>Tippe mit dem Bleistift auf jedes Verb. Ist es im Präteritum (ging, sprang, klatschte)? Passt es zum Subjekt (meine Freunde <em>waren</em>)? Nach «nachdem» Plusquamperfekt (geduscht <em>hatte</em>)?</td></tr>
+      <tr><td><strong>2. Begleiter</strong><br>(2 Min.)</td><td>Fälle nach Präposition und Verb</td><td>Bei jeder Präposition stoppen: <em>Wo?</em> → Dativ, <em>Wohin?</em> → Akkusativ. Bei jedem Verb mit Person: Wem? oder wen? (glauben <em>mir</em>, macht <em>mich</em> nervös).</td></tr>
+      <tr><td><strong>3. Zeichen</strong><br>(1 Min.)</td><td>Kommas und Redezeichen</td><td>Vor jedem dass, weil, wie, als, wenn, ob, damit ein Komma? Um jede wörtliche Rede « »?</td></tr>
+      <tr><td><strong>4. Wörter</strong><br>(1 Min.)</td><td>Rechtschreibung</td><td>Den Text <strong>von hinten nach vorne</strong> lesen, Wort für Wort. So liest man nicht den Inhalt, sondern die Buchstaben. Besonders: Wörter aus der <a href="#liste">eigenen Fehlerliste</a>, das/dass, Gross/Klein.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip"><p><strong>Wiederholungen?</strong> Wenn noch eine Minute bleibt: Verben und Gefühlswörter überfliegen. Steht dasselbe Wort zweimal im selben Absatz, eines austauschen (siehe <a href="../wortfelder/">Wortfelder</a>).</p></div>
+  <div class="tip"><p><strong>Üben, bis es automatisch geht:</strong> Mache die vier Durchgänge bei <em>jedem</em> Übungsaufsatz zu Hause, mit Stoppuhr. Zähle die Fehler, die du selbst gefunden hast, und schreibe sie auf. Nach etwa fünf Aufsätzen geht es ohne Nachdenken.</p></div>
+
+  <h2 id="fehlerkarte">3. Die Fehlerkarte: 24 Fehler, 4 Gruppen</h2>
+  <p>Alle Fehler aus «Zu lange gezögert», nach Gruppen geordnet. Die grösste Gruppe sind die Fälle. Dort lohnt sich das Üben am meisten.</p>
+
+  <h3>Gruppe 1: Fälle, Präpositionen, Endungen (11 Fehler)</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Falsch</th><th>Richtig</th><th>Warum</th></tr></thead>
+    <tbody>
+      <tr><td><span class="orig">ein Lächeln stahl sich auf meinen Gesicht</span></td><td><span class="better">auf mein Gesicht</span></td><td>Wohin? → Akkusativ. «das Gesicht» ist sächlich: mein Gesicht.</td></tr>
+      <tr><td><span class="orig">gingen wir am Becken</span></td><td><span class="better">zum Becken</span></td><td>Ein Ziel (wohin?) braucht «zu» oder «an + Akkusativ»: zum Becken, ans Becken.</td></tr>
+      <tr><td><span class="orig">vom zehn Meter hochen Sprungbrette</span></td><td><span class="better">vom zehn Meter hohen Sprungbrett</span></td><td>hoch → <em>hoh</em>e, hoh<em>en</em> (das c fällt weg). Das Nomen bekommt kein -e.</td></tr>
+      <tr><td><span class="orig">sie glaubten mich nicht</span></td><td><span class="better">sie glaubten mir nicht</span></td><td>«jemandem glauben» = Dativ (wem?).</td></tr>
+      <tr><td><span class="orig">eine grosser Schlange</span></td><td><span class="better">eine grosse Schlange</span></td><td>die Schlange, Nominativ: eine grosse.</td></tr>
+      <tr><td><span class="orig">blieb mir den Atem weg</span></td><td><span class="better">blieb mir der Atem weg</span></td><td>Wer oder was blieb weg? Der Atem → Nominativ.</td></tr>
+      <tr><td><span class="orig">sammelten sich Gedanken bei mir auf</span></td><td><span class="better">sammelten sich … in meinem Kopf an</span></td><td>Das Verb heisst «sich ansammeln», nicht «aufsammeln».</td></tr>
+      <tr><td><span class="orig">machten mir noch nervöser</span></td><td><span class="better">machten mich noch nervöser</span></td><td>«jemanden nervös machen» = Akkusativ (wen?).</td></tr>
+      <tr><td><span class="orig">ich fasste mein Mut zusammen</span></td><td><span class="better">meinen Mut</span></td><td>der Mut, Akkusativ (wen oder was?): meinen.</td></tr>
+      <tr><td><span class="orig">Es war meine Freunden</span></td><td><span class="better">Es waren meine Freunde</span></td><td>Nominativ Plural: die Freunde. (Freunden ist Dativ: mit meinen Freunden.)</td></tr>
+      <tr><td><span class="orig">Schweissperlen auf meine Hände</span></td><td><span class="better">auf meinen Händen</span></td><td>Wo? → Dativ. Dativ Plural endet fast immer auf <strong>-n</strong>.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Gruppe 2: Rechtschreibung (7 Fehler)</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Falsch</th><th>Richtig</th><th>Trick</th></tr></thead>
+    <tbody>
+      <tr><td><span class="orig">en paar Minuten</span></td><td><span class="better">ein paar</span></td><td>Mundart-Falle! Auf Mundart «en», auf Hochdeutsch immer «ein».</td></tr>
+      <tr><td><span class="orig">Ich erzählte denen, das ich …</span></td><td><span class="better">ihnen, dass ich …</span></td><td>Ersatzprobe: Kann man «dieses» oder «welches» einsetzen? Nein → dass. («denen» ist umgangssprachlich, besser «ihnen».)</td></tr>
+      <tr><td><span class="orig">fürchtlicher</span></td><td><span class="better">fürchterlicher</span></td><td>Wortfamilie: fürchterlich, schrecklich, schauerlich. Langsam sprechen: fürch-ter-lich.</td></tr>
+      <tr><td><span class="orig">runter klettern</span></td><td><span class="better">runterklettern</span> (besser: hinunterklettern)</td><td>Richtungswort + Verb im Infinitiv zusammen: hinunterklettern, hinaufsteigen, zurückgehen.</td></tr>
+      <tr><td><span class="orig">rief stop</span></td><td><span class="better">rief: «Stopp!»</span></td><td>Im Deutschen mit pp. Als Ausruf in Redezeichen und gross.</td></tr>
+      <tr><td><span class="orig">Schwiessperlen</span></td><td><span class="better">Schweissperlen</span></td><td>«ei» klingt wie in «Eis», «ie» ist ein langes i wie in «Liebe». Schweiss → ei.</td></tr>
+      <tr><td><span class="orig">schliess und endlich</span></td><td><span class="better">schliesslich</span></td><td>Die feste Wendung heisst «schlussendlich» oder einfach «schliesslich». Wort bis zum Ende schreiben!</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Gruppe 3: Zeitformen und Verbformen (3 Fehler)</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Falsch</th><th>Richtig</th><th>Warum</th></tr></thead>
+    <tbody>
+      <tr><td><span class="orig">Nachdem ich duschte</span></td><td><span class="better">Nachdem ich geduscht hatte</span></td><td>Nachdem → Plusquamperfekt (es geschah <em>vorher</em>).</td></tr>
+      <tr><td><span class="orig">auf dem Wasser klatsche</span></td><td><span class="better">aufs Wasser klatschte</span></td><td>Präteritum: klatsch<strong>te</strong>. Das -t- nicht vergessen. (Wohin? → aufs Wasser.)</td></tr>
+      <tr><td><span class="orig">Es war meine Freunde</span></td><td><span class="better">Es waren meine Freunde</span></td><td>Das Verb richtet sich nach «meine Freunde» (Plural).</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Gruppe 4: Kommas und Redezeichen (3 Fehler und fehlende « »)</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Falsch</th><th>Richtig</th><th>Regel</th></tr></thead>
+    <tbody>
+      <tr><td><span class="orig">Am Schwimmbad angekommen war ich …</span></td><td><span class="better">Am Schwimmbad angekommen, war ich …</span></td><td>Wortgruppe mit Partizip am Satzanfang: Komma setzen (Regel 3).</td></tr>
+      <tr><td><span class="orig">Was wenn ich runter sprang</span></td><td><span class="better">Was, wenn ich …</span></td><td>«wenn» leitet einen Nebensatz ein (Regel 1).</td></tr>
+      <tr><td><span class="orig">ich spürte wie die Röte …</span></td><td><span class="better">ich spürte, wie die Röte …</span></td><td>«wie» leitet hier einen Nebensatz ein (Regel 1).</td></tr>
+      <tr><td><span class="orig">doch jemand rief stop</span></td><td><span class="better">doch jemand rief: «Stopp!»</span></td><td>Wörtliche Rede: Doppelpunkt und « » (siehe <a href="../hoehepunkt-schluss/#rede">Höhepunkt und Schluss</a>).</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="faelle">4. Fälle nach Präpositionen und Verben</h2>
+  <p>Hier nur das Wichtigste für den Aufsatz. Ausführliche Erklärungen und viele Übungen findest du in den Guides <a href="../dativ-akkusativ/">Dativ &amp; Akkusativ</a> und <a href="../artikel-kasus/">Nomen, Artikel &amp; Adjektive</a>.</p>
+
+  <h3>Die Artikel-Tabelle (muss sitzen!)</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th></th><th>männlich (der Mut)</th><th>weiblich (die Hand)</th><th>sächlich (das Gesicht)</th><th>Plural (die Hände)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Nominativ</strong> (wer?)</td><td>der / mein Mut</td><td>die / meine Hand</td><td>das / mein Gesicht</td><td>die / meine Hände</td></tr>
+      <tr><td><strong>Akkusativ</strong> (wen?)</td><td>de<strong>n</strong> / meine<strong>n</strong> Mut</td><td>die / meine Hand</td><td>das / mein Gesicht</td><td>die / meine Hände</td></tr>
+      <tr><td><strong>Dativ</strong> (wem?)</td><td>de<strong>m</strong> / meine<strong>m</strong> Mut</td><td>de<strong>r</strong> / meine<strong>r</strong> Hand</td><td>de<strong>m</strong> / meine<strong>m</strong> Gesicht</td><td>de<strong>n</strong> / meine<strong>n</strong> Hände<strong>n</strong></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip"><p><strong>Eselsbrücken:</strong> Nur <em>männlich</em> ändert sich im Akkusativ (der → de<strong>n</strong>). Dativ hat ein <strong>m</strong> (de<strong>m</strong>, meine<strong>m</strong>) ausser bei weiblich (de<strong>r</strong>). Dativ Plural bekommt <strong>zweimal n</strong>: de<strong>n</strong> Hände<strong>n</strong>.</p></div>
+
+  <h3>Wechselpräpositionen: Wo oder wohin?</h3>
+  <p><strong>an, auf, hinter, in, neben, über, unter, vor, zwischen</strong> (neun Wörter, am besten als Reihe auswendig lernen)</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Wo? (Ort, Ruhe) → Dativ</th><th>Wohin? (Richtung, Bewegung) → Akkusativ</th></tr></thead>
+    <tbody>
+      <tr><td>Schweissperlen bildeten sich auf mein<strong>en</strong> Händ<strong>en</strong>.</td><td>Ein Lächeln stahl sich auf mein Gesicht.</td></tr>
+      <tr><td>Ich stand auf de<strong>m</strong> Sprungbrett.</td><td>Ich stieg auf da<strong>s</strong> Sprungbrett.</td></tr>
+      <tr><td>Wir schwammen in de<strong>m</strong> (im) Becken.</td><td>Ich sprang in da<strong>s</strong> (ins) Becken.</td></tr>
+      <tr><td>Ich klammerte mich an de<strong>m</strong> Geländer fest.</td><td>Ich schob mich an di<strong>e</strong> Kante.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Immer Dativ / immer Akkusativ</h3>
+  <ul class="cols">
+    <li><strong>Immer Dativ:</strong> aus, bei, mit, nach, seit, von, zu, gegenüber («Aus-bei-mit-nach-seit-von-zu fährst du immer mit dem Dativ gut»)</li>
+    <li><strong>Immer Akkusativ:</strong> durch, für, gegen, ohne, um, bis, entlang («DOGFU»: durch, ohne, gegen, für, um)</li>
+  </ul>
+
+  <h3>Verben, die den Dativ wollen (wem?)</h3>
+  <p class="cols">glauben · helfen · danken · gefallen · gehören · folgen · begegnen · antworten · vertrauen · gratulieren · zuhören · zuschauen · fehlen · passen · schmecken · gehorchen · drohen · winken · zustimmen · verzeihen</p>
+  <p>Beispiele: Sie glaubten <strong>mir</strong> nicht. · Ich half <strong>meinem</strong> Bruder. · Der Bademeister winkte <strong>uns</strong>.</p>
+
+  <h3>Verben mit Person im Akkusativ (wen?)</h3>
+  <p class="cols">jemanden nervös / froh / wütend machen · fragen · kennen · besuchen · anrufen · stören · treffen · ärgern · auslachen · erschrecken · filmen · beobachten · überreden</p>
+  <div class="warn"><p><strong>Falle:</strong> «Das macht <strong>mich</strong> nervös» (Akkusativ), aber «<strong>Mir</strong> ist das egal / peinlich / kalt / schlecht» und «<strong>Mir</strong> wurde schwindlig» (Dativ). Mit <em>sein</em> oder <em>werden</em> + Gefühl steht die Person im Dativ.</p></div>
+
+  <h3>Feste Wendungen aus Erzählungen</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Wendung</th><th>Fall-Falle</th></tr></thead>
+    <tbody>
+      <tr><td>Ich nahm all mein<strong>en</strong> Mut zusammen. / Ich fasste mir ein Herz.</td><td>der Mut → meinen</td></tr>
+      <tr><td>Mir blieb d<strong>er</strong> Atem weg. / Mir stockte der Atem.</td><td>Der Atem ist das Subjekt.</td></tr>
+      <tr><td>Mir blieb fast d<strong>as</strong> Herz stehen.</td><td>Das Herz ist das Subjekt.</td></tr>
+      <tr><td>Die Röte stieg <strong>mir</strong> ins Gesicht.</td><td>mir (Dativ), ins (Akkusativ, Richtung)</td></tr>
+      <tr><td>Es lief <strong>mir</strong> kalt den Rücken hinunter.</td><td>mir (Dativ)</td></tr>
+      <tr><td>Ich konnte <strong>meinen</strong> Augen nicht trauen.</td><td>trauen + Dativ Plural: meinen Augen</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="zeit">5. Zeitformen: Präteritum und Plusquamperfekt</h2>
+  <p>Die ZAP-Aufgabe sagt oft: <strong>«Schreibe im Präteritum.»</strong> Daran musst du dich im ganzen Text halten (ausser in der wörtlichen Rede).</p>
+
+  <h3>Schwache Verben: -te nicht vergessen</h3>
+  <p>klatschen → klatsch<strong>te</strong> · duschen → dusch<strong>te</strong> · plappern → plapper<strong>te</strong> · zögern → zöger<strong>te</strong> · filmen → film<strong>te</strong> · spüren → spür<strong>te</strong> · warten → wart<strong>ete</strong></p>
+
+  <h3>Starke Verben für Erzählungen (auswendig lernen)</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Infinitiv</th><th>Präteritum</th><th>Partizip</th><th>Infinitiv</th><th>Präteritum</th><th>Partizip</th></tr></thead>
+    <tbody>
+      <tr><td>springen</td><td>sprang</td><td>ist gesprungen</td><td>rufen</td><td>rief</td><td>hat gerufen</td></tr>
+      <tr><td>gehen</td><td>ging</td><td>ist gegangen</td><td>schreien</td><td>schrie</td><td>hat geschrien</td></tr>
+      <tr><td>laufen</td><td>lief</td><td>ist gelaufen</td><td>sprechen</td><td>sprach</td><td>hat gesprochen</td></tr>
+      <tr><td>rennen</td><td>rannte</td><td>ist gerannt</td><td>sehen</td><td>sah</td><td>hat gesehen</td></tr>
+      <tr><td>kommen</td><td>kam</td><td>ist gekommen</td><td>stehen</td><td>stand</td><td>hat gestanden</td></tr>
+      <tr><td>steigen</td><td>stieg</td><td>ist gestiegen</td><td>sitzen</td><td>sass</td><td>hat gesessen</td></tr>
+      <tr><td>fallen</td><td>fiel</td><td>ist gefallen</td><td>liegen</td><td>lag</td><td>hat gelegen</td></tr>
+      <tr><td>schwimmen</td><td>schwamm</td><td>ist geschwommen</td><td>nehmen</td><td>nahm</td><td>hat genommen</td></tr>
+      <tr><td>bleiben</td><td>blieb</td><td>ist geblieben</td><td>greifen</td><td>griff</td><td>hat gegriffen</td></tr>
+      <tr><td>schleichen</td><td>schlich</td><td>ist geschlichen</td><td>ziehen</td><td>zog</td><td>hat gezogen</td></tr>
+      <tr><td>denken</td><td>dachte</td><td>hat gedacht</td><td>wissen</td><td>wusste</td><td>hat gewusst</td></tr>
+      <tr><td>bringen</td><td>brachte</td><td>hat gebracht</td><td>beginnen</td><td>begann</td><td>hat begonnen</td></tr>
+      <tr><td>schliessen</td><td>schloss</td><td>hat geschlossen</td><td>stossen</td><td>stiess</td><td>hat gestossen</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Plusquamperfekt: was noch früher geschah</h3>
+  <p>Form: <strong>hatte / war + Partizip</strong>. Du brauchst es, wenn etwas <em>vor</em> der eigentlichen Handlung passiert ist.</p>
+  <ul>
+    <li><strong>Nach «nachdem» immer:</strong> Nachdem ich geduscht <strong>hatte</strong>, gingen wir zum Becken. · Nachdem wir angekommen <strong>waren</strong>, …</li>
+    <li><strong>Bei Rückblicken:</strong> Ich erzählte ihnen, dass ich schon einmal vom Turm gesprungen <strong>war</strong>.</li>
+    <li><strong>Im Schluss:</strong> Ich hatte zu lange gezögert.</li>
+  </ul>
+  <div class="tip"><p><strong>Hatte oder war?</strong> Bewegung von A nach B und Veränderung → <em>war</em> (war gesprungen, war gegangen, war eingeschlafen). Alles andere → <em>hatte</em> (hatte geduscht, hatte gezögert).</p></div>
+
+  <h2 id="komma">6. Kommas: die sechs wichtigsten Regeln</h2>
+  <ol>
+    <li><strong>Vor Nebensätzen.</strong> Signalwörter: dass, weil, da, wenn, als, ob, obwohl, damit, nachdem, bevor, während, wie, sodass, und die Relativwörter der/die/das, welcher. → Ich spürte<strong>,</strong> wie mir die Röte ins Gesicht stieg. · Was<strong>,</strong> wenn ich falle?</li>
+    <li><strong>Steht der Nebensatz vorne, kommt das Komma danach.</strong> → Nachdem ich geduscht hatte<strong>,</strong> gingen wir hinaus.</li>
+    <li><strong>Nach einer Wortgruppe mit Partizip am Anfang.</strong> → Oben angekommen<strong>,</strong> blickte ich hinunter. · Am Schwimmbad angekommen<strong>,</strong> war ich fröhlich. (Das Komma ist hier erlaubt und macht den Satz klar. Setze es immer, dann ist es nie falsch.)</li>
+    <li><strong>Vor aber, doch, sondern.</strong> → Ich wollte springen<strong>,</strong> doch jemand rief: «Stopp!»</li>
+    <li><strong>Bei Aufzählungen</strong> (nicht vor «und»). → Ich sah das Wasser<strong>,</strong> die Leiter und die lange Schlange.</li>
+    <li><strong>Bei wörtlicher Rede</strong> mit Begleitsatz hinten. → «Stopp!»<strong>,</strong> rief jemand.</li>
+  </ol>
+  <div class="tip"><p><strong>Trick für Regel 1:</strong> Steht das Verb am Ende des Satzteils? «… wie mir die Röte ins Gesicht <em>stieg</em>.» Dann ist es ein Nebensatz, und davor kommt ein Komma.</p></div>
+
+  <h2 id="rs">7. Rechtschreibung: die Stolperfallen</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Falle</th><th>Regel und Trick</th></tr></thead>
+    <tbody>
+      <tr><td><strong>das oder dass</strong></td><td>Kann man «dieses», «jenes» oder «welches» einsetzen? → <em>das</em>. Sonst → <em>dass</em>. Das Buch, <em>das</em> (welches) ich lese. · Ich weiss, <em>dass</em> er kommt.</td></tr>
+      <tr><td><strong>ei oder ie</strong></td><td>ei = «ai» wie in Eis, Schweiss, weiss, reissen. ie = langes i wie in Liebe, Tiefe, schief. Laut und deutlich mitsprechen.</td></tr>
+      <tr><td><strong>Mundart-Fallen</strong></td><td>en → <em>ein</em> · denen → <em>ihnen</em> · runter → <em>hinunter</em> (in Erzählungen besser) · go schwimme → <em>schwimmen gehen</em> · als wie → <em>als</em></td></tr>
+      <tr><td><strong>Wortstamm</strong></td><td>Verwandte Wörter helfen: hoch → <em>hohe</em> (c fällt weg!), fürchten → <em>fürchterlich</em>, schliessen → <em>schliesslich</em>, Hand → <em>Hände</em> (ä, nicht e).</td></tr>
+      <tr><td><strong>zusammen oder getrennt</strong></td><td>Richtungswort + Verb im Infinitiv zusammen: hinunterklettern, hinaufsteigen, zurückgehen, weglaufen. Aber im Satz getrennt: Ich kletterte hinunter.</td></tr>
+      <tr><td><strong>gross oder klein</strong></td><td>Nomen gross, auch nach Artikel oder «beim», «zum»: beim Springen, das Zögern, zum Schwimmen. Erstes Wort in « » gross: rief: «Stopp!»</td></tr>
+      <tr><td><strong>ss statt ß</strong></td><td>In der Schweiz immer ss: Schweiss, schliesslich, grosse, draussen, liess.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="uebung">8. 20 Übungssätze</h2>
+  <p>In jedem Satz steckt <strong>ein</strong> Fehler. Finde und verbessere ihn. Tipp: Nimm die vier Durchgänge aus Abschnitt 2.</p>
+  <ol>
+    <li>Ich half meinen Bruder bei den Hausaufgaben.</li>
+    <li>Wir gingen in den Wald und spielten lange in den Wald.</li>
+    <li>Nachdem wir assen, gingen wir nach Hause.</li>
+    <li>Er sagte das er müde sei.</li>
+    <li>Am Bahnhof angekommen sahen wir den Zug abfahren.</li>
+    <li>Ich danke dich für das Geschenk.</li>
+    <li>Das Gewitter machte mir wütend.</li>
+    <li>Es war viele Leute im Bus.</li>
+    <li>Sie setzte sich auf den Stuhl und sass dann lange auf den Stuhl.</li>
+    <li>Ich weiss nicht ob er heute kommt.</li>
+    <li>Er sprang vom hochen Turm.</li>
+    <li>Ich fasste mein ganzen Mut zusammen.</li>
+    <li>Der Lehrer rief laut stop.</li>
+    <li>Am liebsten wollte ich sofort runter klettern.</li>
+    <li>Vor der Kasse stand eine grosser Schlange.</li>
+    <li>Mir lief den Schweiss über die Stirn.</li>
+    <li>Meine Freunde glaubten mich kein Wort.</li>
+    <li>Ich spürte wie mein Herz klopfte.</li>
+    <li>Gestern Abend spiele ich mit meinen Freunden Fussball.</li>
+    <li>Ich legte das Buch auf dem Tisch.</li>
+  </ol>
+  <details><summary>Lösungen anzeigen</summary>
+    <ol>
+      <li>Ich half <span class="better">meinem</span> Bruder. (helfen + Dativ)</li>
+      <li>… spielten lange <span class="better">im</span> Wald. (Wo? → Dativ)</li>
+      <li>Nachdem wir <span class="better">gegessen hatten</span>, … (nachdem → Plusquamperfekt)</li>
+      <li>Er sagte<span class="better">, dass</span> er müde sei. (Komma + dass)</li>
+      <li>Am Bahnhof angekommen<span class="better">,</span> sahen wir … (Partizipgruppe)</li>
+      <li>Ich danke <span class="better">dir</span> … (danken + Dativ)</li>
+      <li>Das Gewitter machte <span class="better">mich</span> wütend. (jemanden wütend machen)</li>
+      <li>Es <span class="better">waren</span> viele Leute im Bus. (Plural)</li>
+      <li>… sass dann lange auf <span class="better">dem</span> Stuhl. (Wo? → Dativ)</li>
+      <li>Ich weiss nicht<span class="better">,</span> ob er heute kommt. (Komma vor ob)</li>
+      <li>Er sprang vom <span class="better">hohen</span> Turm. (hoch → hohe)</li>
+      <li>Ich fasste <span class="better">meinen</span> ganzen Mut zusammen. (der Mut, Akkusativ)</li>
+      <li>Der Lehrer rief<span class="better">: «Stopp!»</span> (Redezeichen, pp, gross)</li>
+      <li>… sofort <span class="better">hinunterklettern</span>. (zusammen; hinunter statt runter)</li>
+      <li>… stand eine <span class="better">grosse</span> Schlange. (die Schlange, Nominativ)</li>
+      <li>Mir lief <span class="better">der</span> Schweiss über die Stirn. (Subjekt → Nominativ)</li>
+      <li>Meine Freunde glaubten <span class="better">mir</span> kein Wort. (glauben + Dativ)</li>
+      <li>Ich spürte<span class="better">,</span> wie mein Herz klopfte. (Komma vor wie)</li>
+      <li>Gestern Abend <span class="better">spielte</span> ich … (Präteritum, -te)</li>
+      <li>Ich legte das Buch auf <span class="better">den</span> Tisch. (Wohin? → Akkusativ)</li>
+    </ol>
+  </details>
+
+  <h2 id="liste">9. Meine persönliche Fehlerliste</h2>
+  <p>Schreibe nach jedem korrigierten Aufsatz deine Fehler in diese Liste (auf Papier oder in ein Heft). Wenn ein Fehler zum zweiten Mal kommt, mach ein Sternchen dazu. Die Wörter mit Sternchen schaust du vor jeder Prüfung an und suchst sie im 4. Durchgang gezielt.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Mein Fehler</th><th>Richtig</th><th>Regel in einem Satz</th><th>Wie oft?</th></tr></thead>
+    <tbody>
+      <tr><td>glaubten mich</td><td>glaubten mir</td><td>glauben + Dativ</td><td>★</td></tr>
+      <tr><td>auf meine Hände (wo?)</td><td>auf meinen Händen</td><td>Wo? → Dativ, Plural mit n</td><td>★</td></tr>
+      <tr><td>nachdem ich duschte</td><td>nachdem ich geduscht hatte</td><td>nachdem → hatte/war + Partizip</td><td>★</td></tr>
+      <tr><td>das / dass</td><td>dass</td><td>«welches» passt nicht → dass</td><td>★</td></tr>
+      <tr><td>en</td><td>ein</td><td>keine Mundart</td><td>★</td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="see">
+    <a href="../dativ-akkusativ/"><b>Dativ &amp; Akkusativ</b><span>Eselsbrücken, Verben mit festem Fall und 20 Übungssätze</span></a>
+    <a href="../artikel-kasus/"><b>Nomen, Artikel &amp; Adjektive</b><span>Alle Endungen in Tabellen, 135 Übungen</span></a>
+    <a href="../aufsatz/zu-lange-gezoegert/"><b>Review «Zu lange gezögert»</b><span>Die Auswertung und der 3-Wochen-Plan</span></a>
+  </div>
+
+  <footer>Erstellt als Teil der Langgymi-ZAP-Vorbereitung &middot; <a href="../deutsch/">Deutsch</a> &middot; gymi-prep/fehler-check</footer>
+</div>
+</body>
+</html>

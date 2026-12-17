@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wortfelder gegen Wiederholungen</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --ink: #2b2420;
+    --ink-soft: #5c524a;
+    --accent: #8a4b2e;
+    --accent-soft: #c97b4a;
+    --line: #e7ddd1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1814;
+      --panel: #26211c;
+      --ink: #f1ebe3;
+      --ink-soft: #c9bfb3;
+      --accent: #e0a179;
+      --accent-soft: #c97b4a;
+      --line: #3a332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1814;
+    --panel: #26211c;
+    --ink: #f1ebe3;
+    --ink-soft: #c9bfb3;
+    --accent: #e0a179;
+    --accent-soft: #c97b4a;
+    --line: #3a332c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Georgia", "Charter", serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    margin-bottom: 18px;
+  }
+  .back-link:hover { color: var(--accent); }
+  header.page {
+    padding: 8px 0 20px;
+    border-bottom: 2px solid var(--line);
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    color: var(--accent-soft);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  h1 { font-size: 1.9em; margin: 0 0 8px; color: var(--ink); }
+  .subtitle { color: var(--ink-soft); font-size: 1.02em; margin: 0; }
+  h2 {
+    font-size: 1.25em;
+    margin: 42px 0 14px;
+    color: var(--accent);
+    border-left: 4px solid var(--accent-soft);
+    padding-left: 12px;
+  }
+  h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.92em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    margin: 26px 0 10px;
+  }
+  p { margin: 0 0 14px; }
+  ol, ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92em;
+    margin: 10px 0 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    background: color-mix(in srgb, var(--panel) 92%, var(--accent-soft));
+  }
+  tr:last-child td { border-bottom: none; }
+  strong { color: var(--accent); }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.45em; }
+    th, td { padding: 7px; font-size: 0.85em; }
+  }
+  footer a { color: var(--ink-soft); }
+  a { color: var(--accent); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 0 0 18px; }
+  .tip { background: color-mix(in srgb, var(--panel) 85%, #22a06b); border: 1px solid color-mix(in srgb, var(--line) 60%, #22a06b); border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; }
+  .warn { background: color-mix(in srgb, var(--panel) 85%, #e5487c); border: 1px solid color-mix(in srgb, var(--line) 60%, #e5487c); border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; }
+  .tip > :last-child, .warn > :last-child, .card > :last-child { margin-bottom: 0; }
+  .orig { color: #b4441f; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .better { color: #2f7a46; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .orig { color: #f0a07d; } :root:not([data-theme="light"]) .better { color: #8fd3a0; } }
+  .tpl { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--panel); border: 1px dashed var(--accent-soft); border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; margin: 0 0 18px; line-height: 1.55; }
+  .story { background: var(--panel); border-left: 4px solid var(--accent-soft); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 0 0 18px; }
+  .story p { margin: 0 0 10px; }
+  .tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--panel) 70%, var(--accent-soft)); color: var(--ink); vertical-align: 2px; white-space: nowrap; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 18px; }
+  summary { cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700; font-size: 14px; color: var(--accent); }
+  details[open] summary { margin-bottom: 10px; }
+  nav.toc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin-bottom: 10px; }
+  nav.toc ol { margin: 6px 0 0; }
+  nav.toc li { margin-bottom: 2px; }
+  .see { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0 0 18px; }
+  .see a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--ink); }
+  .see a b { display: block; color: var(--accent); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .see a span { font-size: 0.9em; color: var(--ink-soft); }
+  .cols { columns: 2 220px; column-gap: 28px; }
+  .cols li { break-inside: avoid; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="../deutsch/">&larr; Deutsch</a>
+  <header class="page">
+    <p class="eyebrow">Langgymi &middot; Aufsatz &middot; Wortschatz</p>
+    <h1>Wortfelder: Nie mehr fünfmal «sprang»</h1>
+    <p class="subtitle">Über 300 Wörter und Wendungen für die Verben, Gefühle und Adjektive, die in Aufsätzen am häufigsten wiederholt werden, dazu fünf Tricks gegen Wiederholungen und Übungen mit Lösungen.</p>
+  </header>
+
+  <nav class="toc"><b>Inhalt</b>
+    <ol>
+      <li><a href="#warum">Warum Wiederholungen Punkte kosten</a></li>
+      <li><a href="#tricks">Fünf Tricks gegen Wiederholungen</a></li>
+      <li><a href="#verben">Wortfelder Verben: springen, gehen, sagen, sehen, denken, machen</a></li>
+      <li><a href="#gefuehle">Wortfelder Gefühle: Angst, Freude, Scham, Wut, Trauer, Überraschung</a></li>
+      <li><a href="#adjektive">Wortfelder Adjektive: gross, klein, schön, gut, schnell, langsam, laut, leise</a></li>
+      <li><a href="#satzanfaenge">Satzanfänge statt «dann», «jetzt», «plötzlich»</a></li>
+      <li><a href="#uebung-text">Übung 1: Den eigenen Text verbessern</a></li>
+      <li><a href="#uebung-saetze">Übung 2: Zwölf Sätze aufwerten</a></li>
+      <li><a href="#lernplan">So lernst du die Wortfelder</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="warum">1. Warum Wiederholungen Punkte kosten</h2>
+  <p>An der ZAP gibt es eine eigene Bewertung für <strong>Wiederholungen</strong> und eine für <strong>Wortwahl</strong>. Im Aufsatz <a href="../aufsatz/zu-lange-gezoegert/">«Zu lange gezögert»</a> gab es bei den Wiederholungen nur 2 von 5 Punkten:</p>
+  <ul>
+    <li>«sprang» stand <strong>fünfmal</strong> kurz hintereinander,</li>
+    <li>«Angst» stand <strong>dreimal</strong> in drei Sätzen,</li>
+    <li>«jetzt» kam immer wieder als Satzanfang.</li>
+  </ul>
+  <p>Der Leser merkt das sofort, und die Geschichte wirkt langweiliger, als sie ist. Die gute Nachricht: Das ist der Bereich, den man <strong>am schnellsten</strong> verbessern kann. Man braucht nur einen Vorrat an Wörtern im Kopf und eine kurze Kontrolle am Schluss.</p>
+
+  <h2 id="tricks">2. Fünf Tricks gegen Wiederholungen</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Trick</th><th>So geht es</th><th>Beispiel</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Genaueres Wort</strong></td><td>Ein Wort aus dem Wortfeld nehmen, das genauer sagt, <em>wie</em> etwas passiert.</td><td><span class="orig">ging</span> → <span class="better">schlich</span>, <span class="better">stapfte</span>, <span class="better">eilte</span></td></tr>
+      <tr><td><strong>2. Zeigen statt nennen</strong></td><td>Das Gefühl nicht nennen, sondern zeigen, was der Körper macht.</td><td><span class="orig">Ich hatte Angst.</span> → <span class="better">Meine Knie wurden weich wie Pudding.</span></td></tr>
+      <tr><td><strong>3. Nomen statt Verb</strong></td><td>Aus dem Verb ein Nomen machen und den Satz umbauen.</td><td><span class="orig">bevor ich sprang</span> → <span class="better">vor dem Sprung</span></td></tr>
+      <tr><td><strong>4. Pronomen oder anderer Name</strong></td><td>Ein Ding oder eine Person beim zweiten Mal anders nennen.</td><td>das Sprungbrett → <span class="better">es</span>, <span class="better">die Plattform</span>, <span class="better">der Zehnmeterturm</span></td></tr>
+      <tr><td><strong>5. Weglassen</strong></td><td>Wenn klar ist, worum es geht, das Wort einfach streichen.</td><td><span class="orig">Ich hatte Angst, ... also ging ich mit fürchterlicher Angst.</span> → <span class="better">Ich wollte nicht als Baby dastehen, also stieg ich hinauf.</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip"><p><strong>Faustregel:</strong> Dasselbe auffällige Wort (Verb, Adjektiv, Gefühl) höchstens <strong>einmal pro Absatz</strong>. Kleine Wörter wie «und», «ich», «der» zählen nicht.</p></div>
+
+  <h2 id="verben">3. Wortfelder Verben</h2>
+  <p>Die Wörter sind nach ihrer Bedeutung geordnet. Wähle immer das Wort, das am besten zeigt, <em>wie</em> etwas geschieht. In Klammern steht die Präteritum-Form, wenn sie unregelmässig ist.</p>
+
+  <h3>springen</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Moment</th><th>Wörter und Wendungen</th></tr></thead>
+    <tbody>
+      <tr><td>Absprung</td><td>sich abstossen (stiess ab), abspringen (sprang ab), sich vom Brett katapultieren, einen Satz machen, Anlauf nehmen, sich überwinden, den Schritt ins Leere wagen, sich fallen lassen (liess)</td></tr>
+      <tr><td>in der Luft</td><td>fliegen (flog), durch die Luft segeln, sausen, in die Tiefe stürzen, hinabsausen, fallen (fiel), wirbeln, sich drehen, einen Salto schlagen (schlug)</td></tr>
+      <tr><td>Aufprall</td><td>eintauchen, ins Wasser klatschen, platschen, aufschlagen (schlug auf), untertauchen, wie ein Stein versinken (versank), eine Fontäne aufspritzen lassen</td></tr>
+      <tr><td>besondere Sprünge</td><td>hechten, hüpfen, hopsen, einen Kopfsprung machen, eine «Arschbombe» machen (umgangssprachlich, nur in wörtlicher Rede), über etwas setzen</td></tr>
+      <tr><td>als Nomen</td><td>der Sprung, der Absprung, der Kopfsprung, der Satz, der Fall, der Sturz, das Eintauchen</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>gehen</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Wie?</th><th>Wörter</th></tr></thead>
+    <tbody>
+      <tr><td>langsam, gemütlich</td><td>schlendern, bummeln, spazieren, flanieren, trödeln, gemächlich laufen</td></tr>
+      <tr><td>müde, traurig, unwillig</td><td>schlurfen, trotten, sich schleppen, latschen (umgangssprachlich), stapfen, mit hängendem Kopf davontrotten</td></tr>
+      <tr><td>leise, vorsichtig, ängstlich</td><td>schleichen (schlich), tappen, sich anpirschen, auf Zehenspitzen gehen, sich vorantasten, mit weichen Knien gehen</td></tr>
+      <tr><td>schnell</td><td>eilen, hasten, rennen (rannte), flitzen, sausen, stürmen, hetzen, davonlaufen (lief davon), losspurten</td></tr>
+      <tr><td>unsicher</td><td>stolpern, taumeln, schwanken, wanken, torkeln, humpeln, hinken</td></tr>
+      <tr><td>nach oben oder unten</td><td>hinaufsteigen (stieg), klettern, erklimmen (erklomm), hinabsteigen, herunterklettern, Stufe für Stufe hochsteigen</td></tr>
+      <tr><td>bestimmt, stolz</td><td>marschieren, schreiten (schritt), stolzieren, stapfen</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>sagen</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Wie?</th><th>Wörter</th></tr></thead>
+    <tbody>
+      <tr><td>laut</td><td>rufen (rief), schreien (schrie), brüllen, kreischen, johlen, grölen, donnern, dröhnen</td></tr>
+      <tr><td>leise</td><td>flüstern, wispern, murmeln, nuscheln, hauchen, raunen</td></tr>
+      <tr><td>unsicher, ängstlich</td><td>stammeln, stottern, zögern, herausbringen (brachte heraus), kaum hörbar sagen</td></tr>
+      <tr><td>Frage und Antwort</td><td>fragen, sich erkundigen, nachhaken, antworten, erwidern, entgegnen, zurückgeben (gab zurück)</td></tr>
+      <tr><td>Meinung, Erklärung</td><td>meinen, finden (fand), erklären, behaupten, betonen, zugeben (gab zu), versprechen (versprach)</td></tr>
+      <tr><td>angeben, necken</td><td>prahlen, angeben (gab an), spotten, sticheln, necken, lachen (lachte), kichern, grinsen</td></tr>
+      <tr><td>Gefühl</td><td>seufzen, jammern, klagen, schluchzen, keuchen, zischen, knurren, fauchen, jubeln, jauchzen</td></tr>
+      <tr><td>Befehl, Bitte</td><td>befehlen (befahl), anordnen, drängen, auffordern, bitten (bat), betteln, flehen, warnen</td></tr>
+    </tbody>
+  </table></div>
+  <p>Mehr Wörter, mit denen man wörtliche Rede einleitet, stehen im Guide <a href="../aufsatz-phrasen/">Aufsatz-Phrasen</a> (Abschnitt 7).</p>
+
+  <h3>sehen</h3>
+  <ul class="cols">
+    <li><strong>kurz:</strong> blicken, einen Blick werfen (warf), zwinkern, blinzeln, linsen</li>
+    <li><strong>lange, genau:</strong> betrachten, mustern, beobachten, studieren, anstarren, fixieren</li>
+    <li><strong>neugierig, heimlich:</strong> spähen, lugen, gucken, äugen, durch den Spalt schielen</li>
+    <li><strong>überrascht:</strong> entdecken, erblicken, bemerken, wahrnehmen, ins Auge fallen, die Augen aufreissen (riss auf)</li>
+    <li><strong>ängstlich, beschämt:</strong> den Blick senken, zu Boden starren, wegschauen, die Augen zukneifen (kniff zu)</li>
+    <li><strong>nach unten:</strong> in die Tiefe blicken, hinabschauen, über die Kante spähen</li>
+  </ul>
+
+  <h3>denken</h3>
+  <ul class="cols">
+    <li>überlegen, nachdenken (dachte nach), grübeln, sich fragen</li>
+    <li>ahnen, vermuten, befürchten, hoffen, zweifeln</li>
+    <li>sich vorstellen, sich ausmalen, sich einreden</li>
+    <li>Ein Gedanke schoss mir durch den Kopf.</li>
+    <li>Tausend Gedanken wirbelten durch meinen Kopf.</li>
+    <li>In meinem Kopf überschlugen sich die Gedanken.</li>
+    <li>Eine innere Stimme flüsterte: …</li>
+    <li>Mir fiel ein, dass … / Mir wurde klar, dass …</li>
+  </ul>
+
+  <h3>machen (oft zu allgemein)</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Statt «machen»</th><th>Besser</th></tr></thead>
+    <tbody>
+      <tr><td>Hausaufgaben machen</td><td>Hausaufgaben erledigen, lösen</td></tr>
+      <tr><td>ein Foto machen</td><td>ein Foto knipsen, aufnehmen, schiessen</td></tr>
+      <tr><td>ein Feuer machen</td><td>ein Feuer anzünden, entfachen</td></tr>
+      <tr><td>einen Fehler machen</td><td>einen Fehler begehen, sich irren</td></tr>
+      <tr><td>Lärm machen</td><td>lärmen, toben, poltern</td></tr>
+      <tr><td>Angst machen</td><td>Angst einjagen, erschrecken, einschüchtern</td></tr>
+      <tr><td>die Tür zu machen</td><td>die Tür schliessen (schloss), zuschlagen, zuknallen</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="gefuehle">4. Wortfelder Gefühle</h2>
+  <p>Gefühle sind das Herz einer Erzählung. Jedes Gefühl hat drei Ebenen: das <strong>Wort</strong> (Angst), die <strong>Stärke</strong> (mulmig bis panisch) und den <strong>Körper</strong> (weiche Knie). Die Körper-Spalte ist am wertvollsten: Damit zeigst du das Gefühl, statt es nur zu nennen.</p>
+
+  <h3>Angst</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Stärke</th><th>Wörter</th><th>Körper zeigt es</th></tr></thead>
+    <tbody>
+      <tr><td>leicht</td><td>mulmig, unbehaglich, nervös, unsicher, kribbelig, ein ungutes Gefühl, Lampenfieber</td><td>Bauchkribbeln, feuchte Hände, auf der Lippe kauen, von einem Fuss auf den anderen treten</td></tr>
+      <tr><td>mittel</td><td>ängstlich, beklommen, eingeschüchtert, besorgt, bange, Furcht, Sorge, Beklemmung</td><td>Das Herz klopfte schneller. Ein Kloss sass im Hals. Der Magen zog sich zusammen. Gänsehaut lief über die Arme.</td></tr>
+      <tr><td>stark</td><td>panisch, entsetzt, starr vor Angst, kreidebleich, Panik, Entsetzen, Todesangst</td><td>Mein Herz hämmerte gegen die Brust. Die Knie wurden weich wie Pudding. Die Beine fühlten sich an wie Blei. Mir stockte der Atem. Das Blut rauschte in meinen Ohren. Ich war wie gelähmt.</td></tr>
+      <tr><td>Verben</td><td colspan="2">zittern, beben, schlottern, zusammenzucken, erstarren, zögern, zaudern, sich nicht trauen, kneifen (umgangssprachlich), sich klammern, zurückweichen (wich zurück)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Freude</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Stärke</th><th>Wörter</th><th>Körper zeigt es</th></tr></thead>
+    <tbody>
+      <tr><td>leicht</td><td>froh, zufrieden, gut gelaunt, heiter, vergnügt</td><td>ein Lächeln huschte über mein Gesicht, ich summte vor mich hin</td></tr>
+      <tr><td>stark</td><td>glücklich, begeistert, ausgelassen, überglücklich, Feuer und Flamme, im siebten Himmel</td><td>über das ganze Gesicht strahlen, Luftsprünge machen, jubeln, jauchzen, das Herz hüpfte vor Freude, die Augen leuchteten</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Scham und Peinlichkeit (passt oft zum Schluss)</h3>
+  <ul class="cols">
+    <li>verlegen, beschämt, kleinlaut, blamiert, peinlich berührt</li>
+    <li>Die Röte stieg mir ins Gesicht.</li>
+    <li>Ich wurde rot wie eine Tomate.</li>
+    <li>Am liebsten wäre ich im Boden versunken.</li>
+    <li>Ich senkte den Blick und starrte auf meine Schuhe.</li>
+    <li>mit hängendem Kopf, mit eingezogenen Schultern</li>
+    <li>Meine Ohren glühten.</li>
+  </ul>
+
+  <h3>Wut</h3>
+  <ul class="cols">
+    <li>verärgert, gereizt, wütend, zornig, empört, ausser sich</li>
+    <li>vor Wut kochen, schäumen, toben</li>
+    <li>die Fäuste ballen, mit den Zähnen knirschen</li>
+    <li>Mein Gesicht lief rot an.</li>
+    <li>Ich stampfte mit dem Fuss auf.</li>
+  </ul>
+
+  <h3>Trauer und Enttäuschung</h3>
+  <ul class="cols">
+    <li>traurig, betrübt, enttäuscht, niedergeschlagen, bedrückt, geknickt</li>
+    <li>Tränen stiegen mir in die Augen.</li>
+    <li>Mein Herz wurde schwer wie ein Stein.</li>
+    <li>Ein Kloss sass in meinem Hals.</li>
+    <li>Ich liess die Schultern hängen.</li>
+  </ul>
+
+  <h3>Überraschung und Schreck</h3>
+  <ul class="cols">
+    <li>verblüfft, erstaunt, verdutzt, fassungslos, sprachlos</li>
+    <li>wie vom Donner gerührt, wie vom Blitz getroffen</li>
+    <li>Mir blieb der Mund offen stehen.</li>
+    <li>Ich traute meinen Augen nicht.</li>
+    <li>Ich zuckte zusammen. Mir blieb fast das Herz stehen.</li>
+  </ul>
+
+  <h2 id="adjektive">5. Wortfelder Adjektive</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Statt</th><th>Besser (je nach Lage)</th></tr></thead>
+    <tbody>
+      <tr><td>gross</td><td>riesig, gewaltig, mächtig, hoch, turmhoch, breit, endlos (eine endlose Schlange), haushoch, gigantisch</td></tr>
+      <tr><td>klein</td><td>winzig, schmal, zierlich, schmächtig, mickrig, niedrig, kaum sichtbar, klein wie eine Briefmarke</td></tr>
+      <tr><td>schön</td><td>herrlich, prächtig, wunderbar, malerisch, glitzernd, funkelnd, strahlend (ein strahlender Sommertag), gemütlich</td></tr>
+      <tr><td>gut</td><td>toll, prima, ausgezeichnet, gelungen, hervorragend, grossartig, lecker (Essen), spannend (Buch, Film)</td></tr>
+      <tr><td>schlecht</td><td>miserabel, schrecklich, furchtbar, enttäuschend, mies (umgangssprachlich), verdorben (Essen)</td></tr>
+      <tr><td>schnell</td><td>blitzschnell, rasch, flink, hastig, eilig, im Nu, wie der Blitz, in Windeseile</td></tr>
+      <tr><td>langsam</td><td>gemächlich, zögernd, schleppend, Schritt für Schritt, im Schneckentempo, Sprosse für Sprosse</td></tr>
+      <tr><td>laut</td><td>ohrenbetäubend, dröhnend, schrill, gellend, lärmend, donnernd</td></tr>
+      <tr><td>leise</td><td>flüsternd, kaum hörbar, gedämpft, mucksmäuschenstill, totenstill</td></tr>
+      <tr><td>nass / kalt / warm</td><td>tropfnass, klatschnass, eiskalt, eisig, frisch, lauwarm, glühend heiss, brütend heiss</td></tr>
+    </tbody>
+  </table></div>
+  <div class="warn"><p><strong>Achtung bei Adjektiven:</strong> Ein gutes Adjektiv braucht die richtige Endung. «ein zehn Meter <span class="better">hohes</span> Sprungbrett», «vom <span class="better">hohen</span> Turm», «eine <span class="better">grosse</span> Schlange». Die Endungen übst du im Guide <a href="../artikel-kasus/#adjektivdeklination">Nomen, Artikel &amp; Adjektive</a>.</p></div>
+
+  <h2 id="satzanfaenge">6. Satzanfänge statt «dann», «jetzt», «plötzlich»</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Bedeutung</th><th>Satzanfänge</th></tr></thead>
+    <tbody>
+      <tr><td>danach</td><td>Danach … · Anschliessend … · Kurz darauf … · Wenig später … · Nach einer Weile … · Nachdem ich … hatte, …</td></tr>
+      <tr><td>gleichzeitig</td><td>Im selben Augenblick … · Währenddessen … · Inzwischen … · Gerade als …, … · In diesem Moment …</td></tr>
+      <tr><td>überraschend</td><td>Auf einmal … · Mit einem Mal … · Ohne Vorwarnung … · Wie aus dem Nichts … · Da …</td></tr>
+      <tr><td>sofort</td><td>Sofort … · Augenblicklich … · Ohne zu zögern … · Kaum hatte ich …, als …</td></tr>
+      <tr><td>am Ende</td><td>Schliesslich … · Endlich … · Am Ende … · Zum Schluss … · Nach einer gefühlten Ewigkeit …</td></tr>
+      <tr><td>Satz mit etwas anderem beginnen</td><td>mit dem Ort: «Oben auf dem Turm …» · mit dem Gefühl: «Mit zitternden Knien …» · mit einem Geräusch: «Ein schriller Pfiff …» · mit wörtlicher Rede: «Spring endlich!», rief …</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="uebung-text">7. Übung 1: Den eigenen Text verbessern</h2>
+  <p>Hier ist ein Teil aus dem Aufsatz «Zu lange gezögert». Die Grammatik ist schon korrigiert, aber die Wiederholungen sind noch drin. Schreibe den Text neu: höchstens einmal «sprang» und höchstens einmal «Angst».</p>
+  <div class="story">
+    <p>Ich erzählte ihnen, dass ich schon vom zehn Meter hohen Sprungbrett <u>gesprungen</u> war. Doch sie glaubten mir nicht und wollten, dass ich vor ihnen <u>sprang</u>. Ich hatte <u>Angst</u>, dass sie mich ein kleines Kind nannten, also ging ich mit fürchterlicher <u>Angst</u> hinauf. Oben wollte ich vor <u>Angst</u> gleich wieder hinunterklettern. […] Was, wenn ich nie <u>sprang</u> und für immer hier oben stecken blieb? Was, wenn ich <u>sprang</u> und aufs Wasser klatschte? […] Ich nahm meinen Mut zusammen und <u>sprang</u> gleich, doch jemand rief: «Stopp!»</p>
+  </div>
+  <details><summary>Musterlösung anzeigen</summary>
+    <div class="story">
+      <p>Ich prahlte, dass ich schon einmal vom Zehnmeterturm <span class="better">gesprungen</span> war. Doch sie glaubten mir nicht und verlangten, dass ich es ihnen <span class="better">bewies</span>. Ich wollte auf keinen Fall als Baby dastehen, also <span class="better">stieg ich mit weichen Knien</span> die Leiter hinauf. Oben <span class="better">packte mich die Panik</span>, und am liebsten wäre ich sofort wieder hinuntergeklettert. […] Was, wenn ich mich nie <span class="better">traute</span> und für immer hier oben festsass? Was, wenn ich wie ein nasser Sack <span class="better">aufs Wasser klatschte</span>? […] Ich nahm all meinen Mut zusammen und <span class="better">schob mich an die Kante</span>, da rief jemand: «Stopp!»</p>
+    </div>
+    <p>Benutzte Tricks: genaueres Verb (prahlte, verlangte, stieg), Zeigen statt nennen (mit weichen Knien), anderes Nomen (Panik), Umbau (es ihnen bewies, mich nie traute) und ein Vergleich (wie ein nasser Sack).</p>
+  </details>
+
+  <h2 id="uebung-saetze">8. Übung 2: Zwölf Sätze aufwerten</h2>
+  <p>Ersetze das unterstrichene Wort durch ein genaueres Wort oder zeige das Gefühl mit dem Körper.</p>
+  <ol>
+    <li>Ich <u>ging</u> langsam nach Hause, weil ich so müde war.</li>
+    <li>«Komm sofort her!», <u>sagte</u> der Lehrer laut.</li>
+    <li>«Ich war es nicht», <u>sagte</u> sie leise.</li>
+    <li>Ich <u>hatte Angst</u> vor dem grossen Hund.</li>
+    <li>Das Schloss war sehr <u>gross</u>.</li>
+    <li>Er <u>sah</u> das Geschenk lange an.</li>
+    <li>Wir <u>gingen</u> schnell zum Bahnhof, weil der Zug gleich fuhr.</li>
+    <li>Ich war sehr <u>froh</u> über die gute Note.</li>
+    <li><u>Dann</u> ging die Tür auf. <u>Dann</u> kam ein Mann herein.</li>
+    <li>Er <u>sprang</u> ins Wasser.</li>
+    <li>Ich war <u>traurig</u>, als mein Freund wegzog.</li>
+    <li>Sie <u>schaute</u> aus dem Fenster und <u>schaute</u> auf die Strasse.</li>
+  </ol>
+  <details><summary>Lösungsvorschläge anzeigen</summary>
+    <ol>
+      <li>Ich <span class="better">schlurfte</span> nach Hause. (oder: trottete, schleppte mich)</li>
+      <li>«Komm sofort her!», <span class="better">donnerte</span> der Lehrer. (oder: rief, brüllte)</li>
+      <li>«Ich war es nicht», <span class="better">flüsterte</span> sie. (oder: murmelte, hauchte)</li>
+      <li><span class="better">Als der Hund knurrte, klopfte mir das Herz bis zum Hals.</span></li>
+      <li>Das Schloss war <span class="better">riesig</span>. (oder: gewaltig, mächtig)</li>
+      <li>Er <span class="better">betrachtete</span> das Geschenk lange. (oder: musterte)</li>
+      <li>Wir <span class="better">eilten</span> zum Bahnhof. (oder: hasteten, rannten)</li>
+      <li><span class="better">Ich strahlte über das ganze Gesicht</span>, als ich die Note sah.</li>
+      <li><span class="better">Auf einmal</span> ging die Tür auf. <span class="better">Im selben Augenblick</span> kam ein Mann herein.</li>
+      <li>Er <span class="better">hechtete</span> ins Wasser. (oder: tauchte kopfüber ein)</li>
+      <li><span class="better">Tränen stiegen mir in die Augen</span>, als mein Freund wegzog.</li>
+      <li>Sie <span class="better">blickte</span> aus dem Fenster und <span class="better">spähte</span> auf die Strasse.</li>
+    </ol>
+    <p>Andere Lösungen sind auch richtig, wenn sie genau passen.</p>
+  </details>
+
+  <h2 id="lernplan">9. So lernst du die Wortfelder</h2>
+  <ol>
+    <li><strong>Jeden Tag ein Wortfeld (10 Minuten).</strong> Lies es laut, wähle <strong>fünf</strong> Wörter, die dir gefallen, und schreibe mit jedem einen eigenen Satz.</li>
+    <li><strong>Lieblingswörter-Liste.</strong> Pro Wortfeld drei Lieblingswörter auf eine Karte schreiben. Vor jedem Übungsaufsatz die Karten kurz anschauen.</li>
+    <li><strong>Wiederholungs-Jagd beim Korrigieren.</strong> Nach dem Schreiben alle Verben und Gefühlswörter mit Bleistift unterstreichen. Kommt ein Wort zweimal im selben Absatz vor? Dann eines austauschen. Das gehört zum <a href="../fehler-check/">5-Minuten-Fehlercheck</a>.</li>
+    <li><strong>Lesen mit Spürnase.</strong> Beim Lesen eines Buches drei schöne Wörter pro Kapitel herausschreiben.</li>
+  </ol>
+  <div class="see">
+    <a href="../hoehepunkt-schluss/"><b>Höhepunkt und Schluss</b><span>Hier setzt du die Gefühlswörter ein: Spannung aufbauen, Schluss runden</span></a>
+    <a href="../aufsatz-phrasen/"><b>Aufsatz-Phrasen</b><span>50 Redewendungen für lebendiges Erzählen</span></a>
+    <a href="../wortschatz/"><b>Wortschatz &amp; Phrasen</b><span>50 starke Wörter und 50 Redewendungen</span></a>
+  </div>
+
+  <footer>Erstellt als Teil der Langgymi-ZAP-Vorbereitung &middot; <a href="../deutsch/">Deutsch</a> &middot; gymi-prep/wortfelder</footer>
+</div>
+</body>
+</html>

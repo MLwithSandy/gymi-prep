@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Höhepunkt und Schluss</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --ink: #2b2420;
+    --ink-soft: #5c524a;
+    --accent: #8a4b2e;
+    --accent-soft: #c97b4a;
+    --line: #e7ddd1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1814;
+      --panel: #26211c;
+      --ink: #f1ebe3;
+      --ink-soft: #c9bfb3;
+      --accent: #e0a179;
+      --accent-soft: #c97b4a;
+      --line: #3a332c;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1814;
+    --panel: #26211c;
+    --ink: #f1ebe3;
+    --ink-soft: #c9bfb3;
+    --accent: #e0a179;
+    --accent-soft: #c97b4a;
+    --line: #3a332c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Georgia", "Charter", serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    margin-bottom: 18px;
+  }
+  .back-link:hover { color: var(--accent); }
+  header.page {
+    padding: 8px 0 20px;
+    border-bottom: 2px solid var(--line);
+    margin-bottom: 28px;
+  }
+  .eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    color: var(--accent-soft);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  h1 { font-size: 1.9em; margin: 0 0 8px; color: var(--ink); }
+  .subtitle { color: var(--ink-soft); font-size: 1.02em; margin: 0; }
+  h2 {
+    font-size: 1.25em;
+    margin: 42px 0 14px;
+    color: var(--accent);
+    border-left: 4px solid var(--accent-soft);
+    padding-left: 12px;
+  }
+  h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.92em;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    margin: 26px 0 10px;
+  }
+  p { margin: 0 0 14px; }
+  ol, ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92em;
+    margin: 10px 0 20px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    background: color-mix(in srgb, var(--panel) 92%, var(--accent-soft));
+  }
+  tr:last-child td { border-bottom: none; }
+  strong { color: var(--accent); }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.45em; }
+    th, td { padding: 7px; font-size: 0.85em; }
+  }
+  footer a { color: var(--ink-soft); }
+  a { color: var(--accent); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin: 0 0 18px; }
+  .tip { background: color-mix(in srgb, var(--panel) 85%, #22a06b); border: 1px solid color-mix(in srgb, var(--line) 60%, #22a06b); border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; }
+  .warn { background: color-mix(in srgb, var(--panel) 85%, #e5487c); border: 1px solid color-mix(in srgb, var(--line) 60%, #e5487c); border-radius: 12px; padding: 14px 18px; margin: 0 0 18px; }
+  .tip > :last-child, .warn > :last-child, .card > :last-child { margin-bottom: 0; }
+  .orig { color: #b4441f; text-decoration: line-through; text-decoration-thickness: 1px; }
+  .better { color: #2f7a46; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .orig { color: #f0a07d; } :root:not([data-theme="light"]) .better { color: #8fd3a0; } }
+  .tpl { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--panel); border: 1px dashed var(--accent-soft); border-radius: 10px; padding: 14px 16px; white-space: pre-wrap; margin: 0 0 18px; line-height: 1.55; }
+  .story { background: var(--panel); border-left: 4px solid var(--accent-soft); border-radius: 0 10px 10px 0; padding: 14px 18px; margin: 0 0 18px; }
+  .story p { margin: 0 0 10px; }
+  .tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--panel) 70%, var(--accent-soft)); color: var(--ink); vertical-align: 2px; white-space: nowrap; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 18px; }
+  summary { cursor: pointer; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-weight: 700; font-size: 14px; color: var(--accent); }
+  details[open] summary { margin-bottom: 10px; }
+  nav.toc { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; margin-bottom: 10px; }
+  nav.toc ol { margin: 6px 0 0; }
+  nav.toc li { margin-bottom: 2px; }
+  .see { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0 0 18px; }
+  .see a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; text-decoration: none; color: var(--ink); }
+  .see a b { display: block; color: var(--accent); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .see a span { font-size: 0.9em; color: var(--ink-soft); }
+  .cols { columns: 2 220px; column-gap: 28px; }
+  .cols li { break-inside: avoid; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="../deutsch/">&larr; Deutsch</a>
+  <header class="page">
+    <p class="eyebrow">Langgymi &middot; Aufsatz &middot; Aufbau</p>
+    <h1>Höhepunkt und Schluss: Spannung aufbauen, sicher landen</h1>
+    <p class="subtitle">Wie du den spannendsten Moment langsam erzählst, und fünf Arten, eine Geschichte rund zu beenden. Mit Vorlagen zum Ausfüllen, einem Vorher-nachher-Beispiel und Übungen.</p>
+  </header>
+
+  <nav class="toc"><b>Inhalt</b>
+    <ol>
+      <li><a href="#bogen">Der Spannungsbogen: Wie viel Platz bekommt welcher Teil?</a></li>
+      <li><a href="#zeitlupe">Der Höhepunkt: die Zeitlupen-Technik</a></li>
+      <li><a href="#vorlage-hp">Vorlage für den Höhepunkt</a></li>
+      <li><a href="#werkzeuge">Sechs Spannungs-Werkzeuge</a></li>
+      <li><a href="#uebergang">Vom Höhepunkt zum Schluss: nicht springen!</a></li>
+      <li><a href="#schluss">Fünf Arten von Schluss, mit Vorlagen</a></li>
+      <li><a href="#vorher-nachher">Vorher und nachher: «Zu lange gezögert»</a></li>
+      <li><a href="#rede">Wörtliche Rede richtig setzen</a></li>
+      <li><a href="#check">Checkliste</a></li>
+      <li><a href="#uebungen">Übungen</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="bogen">1. Der Spannungsbogen</h2>
+  <p>Eine Erzählung ist wie ein Berg: Man steigt langsam hinauf, erlebt oben den spannendsten Moment und kommt dann ruhig wieder herunter.</p>
+  <svg viewBox="0 0 640 220" role="img" aria-label="Spannungsbogen: Einleitung, Hauptteil steigt an, Höhepunkt oben, Schluss fällt ab" style="width:100%;height:auto;margin:4px 0 14px">
+    <path d="M20 190 L150 170 L330 70 L420 40 L500 120 L620 175" fill="none" stroke="#c97b4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="420" cy="40" r="9" fill="#e5487c"/>
+    <g font-family="-apple-system, Segoe UI, sans-serif" font-size="14" fill="currentColor" text-anchor="middle">
+      <text x="85" y="210">Einleitung</text><text x="85" y="160" font-size="12" opacity=".7">ca. 15 %</text>
+      <text x="245" y="210">Hauptteil</text><text x="215" y="100" font-size="12" opacity=".7">ca. 35 %</text>
+      <text x="420" y="210">Höhepunkt</text><text x="420" y="22" font-size="12" opacity=".7">ca. 35 %</text>
+      <text x="565" y="210">Schluss</text><text x="595" y="130" font-size="12" opacity=".7">ca. 15 %</text>
+    </g>
+  </svg>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Teil</th><th>Aufgabe</th><th>Bei ca. 300 Wörtern</th></tr></thead>
+    <tbody>
+      <tr><td>Einleitung</td><td>Wer? Wo? Wann? Stimmung. Kurz halten.</td><td>40 bis 50 Wörter</td></tr>
+      <tr><td>Hauptteil</td><td>Das Problem entsteht, die Spannung steigt Schritt für Schritt.</td><td>ca. 100 Wörter</td></tr>
+      <tr><td><strong>Höhepunkt</strong></td><td>Der wichtigste Moment, <strong>langsam</strong> erzählt.</td><td><strong>100 Wörter oder mehr</strong></td></tr>
+      <tr><td>Schluss</td><td>Wie geht es aus? Was fühlt oder denkt die Hauptfigur jetzt?</td><td>40 bis 50 Wörter</td></tr>
+    </tbody>
+  </table></div>
+  <div class="warn"><p><strong>Der häufigste Fehler:</strong> Der Höhepunkt ist nur zwei Sätze lang, und der Schluss kommt in einem einzigen Satz. Im Aufsatz «Zu lange gezögert» hiess es darum im Bericht: «Das Ende kommt etwas zu schnell» und «Der Übergang vom Bademeister zur Uhrzeit ist zu hastig». Das kostete Punkte bei Kohärenz und Textmuster.</p></div>
+
+  <h2 id="zeitlupe">2. Der Höhepunkt: die Zeitlupen-Technik</h2>
+  <p>Im Höhepunkt vergeht in der Geschichte <strong>nur wenig Zeit</strong> (ein paar Sekunden), aber du schreibst <strong>viele Zeilen</strong>. Wie in einem Film, der auf Zeitlupe schaltet. Dafür baust du den Moment aus diesen Bausteinen:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Baustein</th><th>Frage</th><th>Beispiel</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Stopp-Satz</strong></td><td>Wie zeige ich: Jetzt wird es ernst?</td><td>«Jetzt oder nie.» · «Da geschah es.» · «Ich stand an der Kante.»</td></tr>
+      <tr><td><strong>2. Sinne</strong></td><td>Was sehe, höre, rieche, spüre ich genau?</td><td>«Tief unter mir glitzerte das Wasser, klein wie eine Briefmarke.» · «Irgendwo kreischte ein Kind.»</td></tr>
+      <tr><td><strong>3. Körper</strong></td><td>Was macht mein Körper?</td><td>«Mein Herz hämmerte gegen meine Brust.» · «Meine Zehen krallten sich um die Kante.»</td></tr>
+      <tr><td><strong>4. Gedanken</strong></td><td>Was geht mir durch den Kopf?</td><td>«Was, wenn ich mit dem Bauch aufschlage? Was, wenn alle lachen?»</td></tr>
+      <tr><td><strong>5. Wörtliche Rede</strong></td><td>Was sagen oder rufen die anderen?</td><td>«Spring endlich!», rief jemand hinter mir.</td></tr>
+      <tr><td><strong>6. Wendung</strong></td><td>Was passiert Unerwartetes?</td><td>«Doch in diesem Moment schrillte ein Pfiff über das Gelände.»</td></tr>
+      <tr><td><strong>7. Reaktion</strong></td><td>Was tue ich sofort danach?</td><td>«Ich zuckte zusammen und klammerte mich am Geländer fest.»</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tip"><p><strong>Merke:</strong> Im Höhepunkt helfen <strong>kurze Sätze</strong>. Sie wirken wie schneller Herzschlag. «Ich holte Luft. Beugte die Knie. Eins. Zwei.» In ruhigen Teilen dürfen die Sätze wieder länger sein.</p></div>
+
+  <h2 id="vorlage-hp">3. Vorlage für den Höhepunkt</h2>
+  <p>Diese Vorlage kannst du in jedem Übungsaufsatz verwenden. Fülle die Lücken aus und streiche, was nicht passt. Sie ergibt etwa 100 Wörter.</p>
+  <div class="tpl">[STOPP-SATZ, 2 bis 5 Wörter]  Jetzt oder nie. / Da geschah es.
+[ORT GENAU, 1 Satz mit einem Sinn]  Vor / Unter / Hinter mir ______________.
+[KÖRPER, 1 bis 2 Sätze]  Mein Herz ______. Meine Hände / Knie ______.
+[GEDANKEN, 1 bis 2 Fragen]  Was, wenn ______? Und was, wenn ______?
+[WÖRTLICHE REDE, 1 bis 2 Sätze]  «______!», rief / flüsterte ______.
+[WENDUNG, 1 Satz]  Doch genau in diesem Moment ______.
+[REAKTION, 1 Satz]  Ich ______ und ______.</div>
+  <p><strong>Ausgefüllt zum Thema «Die Mutprobe im Wald»:</strong></p>
+  <div class="story"><p>Jetzt oder nie. Vor mir lag der dunkle Waldweg, und irgendwo knackte ein Ast. Mein Herz pochte so laut, dass ich glaubte, die anderen müssten es hören. Was, wenn sich dort jemand versteckte? Und was, wenn ich mich verlief? «Du schaffst das nie!», rief Mia hinter mir und kicherte. Ich biss die Zähne zusammen und machte den ersten Schritt. Doch genau in diesem Moment flackerte meine Taschenlampe und ging aus. Ich erstarrte und tastete mit zitternden Fingern nach dem Schalter.</p></div>
+
+  <h2 id="werkzeuge">4. Sechs Spannungs-Werkzeuge</h2>
+  <ol>
+    <li><strong>Die tickende Uhr.</strong> Es bleibt nur wenig Zeit. «Noch fünf Minuten bis Badeschluss.» Das passt besonders gut zu Themen wie «Zu lange gezögert» oder «Zu spät».</li>
+    <li><strong>Das Hindernis.</strong> Etwas oder jemand stellt sich in den Weg: die Schlange auf der Leiter, eine verschlossene Tür, ein bellender Hund.</li>
+    <li><strong>Die Andeutung.</strong> Früh im Text ein kleiner Hinweis, der später wichtig wird. «Ich warf einen Blick auf die grosse Uhr über dem Kiosk.» Am Ende versteht der Leser: Darum!</li>
+    <li><strong>Das Verzögern.</strong> Kurz vor der Entscheidung kommt eine Unterbrechung. Der Leser will wissen, wie es weitergeht.</li>
+    <li><strong>Die Frage im Kopf.</strong> Gedanken als Fragen ziehen den Leser mit: «Sollte ich wirklich?»</li>
+    <li><strong>Der Wechsel der Satzlänge.</strong> Lange Sätze bauen auf, kurze Sätze lassen es knallen.</li>
+  </ol>
+
+  <h2 id="uebergang">5. Vom Höhepunkt zum Schluss: nicht springen!</h2>
+  <p>Nach dem Höhepunkt braucht der Leser zwei oder drei Sätze, um «landen» zu können. Erzähle, <strong>was direkt danach passiert</strong> und <strong>wie die Hauptfigur reagiert</strong>. Erst dann kommt der eigentliche Schluss.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Zu schnell</th><th>Mit Brücke</th></tr></thead>
+    <tbody>
+      <tr><td><span class="orig">… und diesmal war es der Bademeister. Es war schon fünf vor acht und ich hatte zu lange gezögert.</span></td>
+      <td>… «Badeschluss!», dröhnte die Stimme des Bademeisters aus dem Lautsprecher. <span class="better">Ich öffnete die Augen. Die Uhr über dem Kiosk zeigte fünf vor acht. Einer nach dem anderen kletterte die Leiter hinunter, und zum Schluss stieg auch ich hinab, Sprosse für Sprosse.</span> Ich hatte zu lange gezögert.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tpl">Brücken-Sätze:
+Als ich wieder klar denken konnte, ______.
+Erst jetzt bemerkte ich, dass ______.
+Langsam / Nach einer Weile ______.
+Einer nach dem anderen ______, und zum Schluss auch ich.</div>
+
+  <h2 id="schluss">6. Fünf Arten von Schluss</h2>
+  <p>Ein guter Schluss ist kurz (3 bis 5 Sätze), aber er beantwortet die Frage: <strong>Was bedeutet das Erlebnis für die Hauptfigur?</strong> Wähle eine der fünf Arten.</p>
+
+  <h3>A. Der Kreis: zurück zum Anfang</h3>
+  <p>Ein Bild oder Satz aus der Einleitung kommt am Ende wieder, aber verändert. Korrektoren mögen das besonders.</p>
+  <div class="tpl">Einleitung:  ... [Bild X] ...
+Schluss:     Von [Bild X] war nichts mehr übrig. / Wieder [Bild X], aber diesmal ______.</div>
+  <div class="story"><p><em>Einleitung:</em> «Ein Lächeln stahl sich auf mein Gesicht.»<br><em>Schluss:</em> «Von meinem Lächeln vom Nachmittag war nichts mehr übrig. Stumm radelte ich hinter den anderen her und spürte, wie mir die Röte ins Gesicht stieg.»</p></div>
+
+  <h3>B. Die Erkenntnis: was ich gelernt habe</h3>
+  <p>Die Hauptfigur merkt etwas Wichtiges. Wichtig: in einem Satz, nicht als Predigt.</p>
+  <div class="tpl">An diesem Tag begriff ich, dass ______.
+Seit diesem Abend weiss ich: ______.
+Erst viel später verstand ich, warum ______.</div>
+  <div class="story"><p>«Seit diesem Abend weiss ich: Je länger man nachdenkt, desto höher wird der Turm.»</p></div>
+
+  <h3>C. Die Pointe: die Überraschung am Ende</h3>
+  <p>Der letzte Satz bringt eine kleine Wendung oder einen Witz.</p>
+  <div class="tpl">Doch das Beste / Schlimmste kam erst noch: ______.
+Was ich nicht wusste: ______.</div>
+  <div class="story"><p>«Am nächsten Morgen schickte mir Luca das Video. Es war genau elf Minuten lang und zeigte nichts als meine zitternden Knie.»</p></div>
+
+  <h3>D. Das Gefühlsbild</h3>
+  <p>Das Gefühl am Ende wird gezeigt, nicht genannt: mit Körper und Umgebung.</p>
+  <div class="tpl">Ich ______ (Körper), während ______ (Umgebung).
+Nur ______ war zu hören.</div>
+  <div class="story"><p>«Auf dem Heimweg sprach keiner ein Wort. Nur das Quietschen unserer Velobremsen war zu hören. Ich starrte auf den Asphalt und spürte, wie meine Ohren glühten.»</p></div>
+
+  <h3>E. Der Ausblick: was jetzt kommt</h3>
+  <p>Die Hauptfigur fasst einen Entschluss für die Zukunft.</p>
+  <div class="tpl">Doch eines wusste ich schon jetzt: ______.
+Nächstes Mal ______.</div>
+  <div class="story"><p>«Doch eines wusste ich schon jetzt: Nächsten Samstag würde ich als Erster auf dem Turm stehen, und diesmal würde ich nicht nachdenken.»</p></div>
+
+  <div class="tip"><p><strong>Profi-Tipp:</strong> Zwei Arten kombinieren. Zum Beispiel D + E: zuerst das Gefühlsbild, dann der Ausblick. So wird der Schluss rund, ohne lang zu werden.</p></div>
+
+  <div class="warn"><p><strong>Diese Schlüsse kosten Punkte:</strong></p>
+    <ul>
+      <li>«Dann ging ich nach Hause und schlief.» (nichtssagend)</li>
+      <li>«Zum Glück war alles nur ein Traum.» (macht die ganze Geschichte wertlos)</li>
+      <li>«Die Moral von der Geschichte ist …» (Predigt)</li>
+      <li>Ein neues Problem im letzten Satz, das nicht mehr gelöst wird.</li>
+      <li>Ein Schluss, der nichts mit dem Titel zu tun hat. Der Titel sollte im Schluss noch einmal anklingen («Ich hatte zu lange gezögert.»).</li>
+    </ul>
+  </div>
+
+  <h2 id="vorher-nachher">7. Vorher und nachher: «Zu lange gezögert»</h2>
+  <p><strong>Vorher</strong> (Absatz 3 und 4 des Aufsatzes, Grammatik bereits korrigiert, ca. 80 Wörter):</p>
+  <div class="story"><p>Ich nahm meinen Mut zusammen und wollte springen, doch jemand rief: «Stopp!», und mir blieb das Herz stehen. Es waren meine Freunde. Sie filmten mich, und jetzt bildeten sich Schweissperlen auf meinen Händen. Schliesslich war mir alles egal, und ich wollte springen, doch zum zweiten Mal wurde ich unterbrochen, diesmal vom Bademeister.</p>
+  <p>Es war schon fünf vor acht, und ich hatte zu lange gezögert. Auf dem Heimweg sprach keiner, und ich spürte, wie mir die Röte ins Gesicht stieg.</p></div>
+
+  <p><strong>Nachher</strong> (ca. 210 Wörter; die Bausteine sind markiert):</p>
+  <div class="story">
+    <p>Ich ballte die Fäuste. Jetzt oder nie! <span class="tag">Stopp-Satz</span> Langsam schob ich mich bis an die Kante. Tief unter mir glitzerte das Wasser, klein wie eine Briefmarke. <span class="tag">Sinne</span> Ich holte Luft, beugte die Knie …</p>
+    <p>«Stopp! Warte!» <span class="tag">Rede</span></p>
+    <p>Ich zuckte zusammen und klammerte mich am Geländer fest. <span class="tag">Reaktion</span> Unten am Beckenrand standen meine Freunde und hielten ihre Handys hoch. «Wir wollen das filmen!», rief Luca grinsend. «Jetzt darfst du!»</p>
+    <p>Filmen? Auch das noch! <span class="tag">Gedanken</span> Meine Hände wurden feucht, und das Blut rauschte in meinen Ohren. <span class="tag">Körper</span> Hinter mir murrte jemand: «Geht's heute noch?» Ich kniff die Augen zusammen. Egal. Bei drei springe ich. Eins … zwei …</p>
+    <p>Da schrillte ein Pfiff über das Gelände. «Badeschluss!», dröhnte die Stimme des Bademeisters aus dem Lautsprecher. <span class="tag">Wendung</span></p>
+    <p>Ich öffnete die Augen. Die Uhr über dem Kiosk zeigte fünf vor acht. Einer nach dem anderen kletterte die Leiter hinunter, und zum Schluss stieg auch ich hinab, Sprosse für Sprosse, so langsam wie noch nie. <span class="tag">Brücke</span></p>
+    <p>Auf dem Heimweg sprach keiner ein Wort. Nur das Quietschen unserer Velobremsen war zu hören. Ich starrte auf den Asphalt und spürte, wie mir die Röte ins Gesicht stieg. <span class="tag">Gefühlsbild</span> Hinauf hatte ich es geschafft. Für den Weg hinunter hatte ich zu lange gezögert. <span class="tag">Titel</span> Doch eines wusste ich schon jetzt: Nächsten Samstag würde ich als Erster springen. <span class="tag">Ausblick</span></p>
+  </div>
+  <p>Was sich verändert hat: Der Höhepunkt ist fast dreimal so lang, obwohl in der Geschichte nur etwa eine Minute vergeht. Es gibt wörtliche Rede (die im Bericht gefehlt hat), die Uhrzeit wird nicht einfach genannt, sondern auf einer Uhr <em>gesehen</em>, und der Schluss nimmt den Titel auf.</p>
+  <div class="tip"><p><strong>Platz schaffen:</strong> Ein längerer Höhepunkt heisst nicht, dass der ganze Aufsatz länger werden muss. Kürze dafür die Einleitung (z. B. «Natürlich ging ich mit.» und das Duschen können weg) und den Anfang des Hauptteils.</p></div>
+
+  <h2 id="rede">8. Wörtliche Rede richtig setzen</h2>
+  <p>Im Aufsatz fehlten bei «doch jemand rief stop» die Redezeichen. In der Schweiz schreibt man die Anführungszeichen meist so: <strong>« »</strong>. Es gibt vier Muster:</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Muster</th><th>Beispiel</th><th>Achte auf</th></tr></thead>
+    <tbody>
+      <tr><td>Begleitsatz vorne</td><td>Luca rief<strong>: «</strong>Spring endlich!<strong>»</strong></td><td>Doppelpunkt vor der Rede, Satzzeichen <em>in</em> den Zeichen.</td></tr>
+      <tr><td>Begleitsatz hinten</td><td><strong>«</strong>Ich springe jetzt<strong>»,</strong> sagte ich.</td><td>Der Punkt der Rede fällt weg, dafür kommt nach » ein Komma.</td></tr>
+      <tr><td>Frage oder Ausruf, Begleitsatz hinten</td><td><strong>«</strong>Kommst du?<strong>»,</strong> fragte sie. · <strong>«</strong>Stopp!<strong>»,</strong> rief jemand.</td><td>? und ! bleiben, trotzdem Komma nach ».</td></tr>
+      <tr><td>Begleitsatz in der Mitte</td><td><strong>«</strong>Wenn du nicht springst<strong>»,</strong> lachte Luca, <strong>«</strong>bist du ein Feigling.<strong>»</strong></td><td>Komma vor und nach dem Begleitsatz, danach klein weiter.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Gedanken darfst du auch ohne Redezeichen schreiben, zum Beispiel als Frage: <em>Was, wenn ich mich nie traute?</em></p>
+
+  <h2 id="check">9. Checkliste Höhepunkt und Schluss</h2>
+  <ul>
+    <li>☐ Ist der Höhepunkt der <strong>längste Teil</strong> der Geschichte?</li>
+    <li>☐ Kommen mindestens <strong>drei Bausteine</strong> vor (Sinne, Körper, Gedanken, Rede, Wendung)?</li>
+    <li>☐ Gibt es mindestens <strong>zwei Sätze wörtliche Rede</strong>, richtig gesetzt?</li>
+    <li>☐ Gibt es einen <strong>eigenen Vergleich</strong> (… wie eine Briefmarke, … weich wie Pudding)?</li>
+    <li>☐ Gibt es eine <strong>Brücke</strong> zwischen Höhepunkt und Schluss?</li>
+    <li>☐ Sagt der Schluss, was das Erlebnis für die Hauptfigur <strong>bedeutet</strong>?</li>
+    <li>☐ Klingt der <strong>Titel</strong> im Schluss noch einmal an?</li>
+  </ul>
+
+  <h2 id="uebungen">10. Übungen</h2>
+  <ol>
+    <li><strong>Zeitlupe (15 Minuten):</strong> Schreibe nur den Höhepunkt (ca. 100 Wörter) mit der Vorlage aus Abschnitt 3. Themen zur Auswahl: «Der Moment vor dem Elfmeter», «Die Tür im Keller», «Der erste Auftritt auf der Bühne».</li>
+    <li><strong>Fünf Schlüsse (10 Minuten):</strong> Schreibe zu derselben Geschichte alle fünf Schluss-Arten (A bis E) in je zwei bis drei Sätzen. Welche gefällt dir am besten? Warum?</li>
+    <li><strong>Eigenen Aufsatz umbauen (20 Minuten):</strong> Nimm einen deiner alten Aufsätze. Markiere den Höhepunkt. Ist er kürzer als die Einleitung? Dann schreibe ihn neu, mit mindestens vier Bausteinen.</li>
+    <li><strong>Redezeichen-Drill (5 Minuten):</strong> Setze die Zeichen: <em>komm sofort runter rief der bademeister</em> · <em>der turm ist so hoch flüsterte ich kann ich nicht einfach zurück</em> · <em>sie fragte bist du bereit</em></li>
+  </ol>
+  <details><summary>Lösung zu Übung 4</summary>
+    <ul>
+      <li>«Komm sofort runter!», rief der Bademeister.</li>
+      <li>«Der Turm ist so hoch», flüsterte ich. «Kann ich nicht einfach zurück?»</li>
+      <li>Sie fragte: «Bist du bereit?»</li>
+    </ul>
+  </details>
+
+  <div class="see">
+    <a href="../wortfelder/"><b>Wortfelder</b><span>Wörter für Körper, Gefühle und Bewegungen, die du im Höhepunkt brauchst</span></a>
+    <a href="../aufsatz-phrasen/"><b>Aufsatz-Phrasen</b><span>Phrasen für Spannung, Wendepunkte und runden Schluss</span></a>
+    <a href="../aufsatz/zu-lange-gezoegert/"><b>Review «Zu lange gezögert»</b><span>Die Auswertung des Aufsatzes und der 3-Wochen-Plan</span></a>
+  </div>
+
+  <footer>Erstellt als Teil der Langgymi-ZAP-Vorbereitung &middot; <a href="../deutsch/">Deutsch</a> &middot; gymi-prep/hoehepunkt-schluss</footer>
+</div>
+</body>
+</html>
