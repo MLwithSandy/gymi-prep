@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logik-Landkarte: Erzählung planen</title>
+<style>
+  :root { --bg:#faf8f5; --panel:#fff; --ink:#2b2420; --ink-soft:#5c524a; --accent:#8a4b2e; --accent-soft:#c97b4a; --line:#d9ccbd; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#1c1814; --panel:#26211c; --ink:#f1ebe3; --ink-soft:#c9bfb3; --accent:#e0a179; --accent-soft:#c97b4a; --line:#4a4138; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Iowan Old Style", Georgia, Charter, serif; line-height:1.45; }
+  .ui { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .wrap { max-width:820px; margin:0 auto; padding:28px 16px 70px; }
+  .back-link { display:inline-block; font-size:13px; color:var(--ink-soft); text-decoration:none; margin-bottom:14px; }
+  .back-link:hover { color:var(--accent); }
+  .intro { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:22px; font-size:15px; }
+  .intro p { margin:0 0 8px; } .intro p:last-child { margin:0; }
+  .print-btn { font-size:14px; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:999px; padding:9px 18px; cursor:pointer; }
+  .sheet { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:22px 26px; margin-bottom:22px; }
+  .sheet-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; border-bottom:2px solid var(--accent-soft); padding-bottom:6px; margin-bottom:12px; }
+  .sheet-head h1 { font-size:1.5em; margin:0; }
+  .sheet-head .side { font-size:12px; color:var(--ink-soft); white-space:nowrap; }
+  .fields { display:grid; grid-template-columns:2fr 1fr; gap:6px 18px; font-size:13px; margin-bottom:14px; }
+  .fields span { display:block; border-bottom:1px solid var(--ink-soft); padding-top:14px; }
+  h2 { font-size:1.08em; color:var(--accent); margin:14px 0 8px; }
+  .box { border:1.5px solid var(--accent-soft); border-radius:10px; padding:7px 12px 4px; }
+  .box b { font-size:15px; }
+  .box .q { font-size:12.5px; color:var(--ink-soft); margin-left:8px; }
+  .line { border-bottom:1px solid var(--line); height:27px; }
+  .link { text-align:center; font-size:13px; font-weight:700; color:var(--accent); padding:3px 0; }
+  .hint { font-size:12.5px; color:var(--ink-soft); margin:6px 0 0; }
+  table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:5px 7px; text-align:left; vertical-align:top; }
+  th { font-size:12px; background:color-mix(in srgb, var(--panel) 90%, var(--accent-soft)); }
+  th small { display:block; font-weight:400; color:var(--ink-soft); }
+  td { height:34px; }
+  .check { list-style:none; padding:0; margin:0; }
+  .check li { display:flex; gap:10px; padding:7px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .check li::before { content:""; flex:none; width:15px; height:15px; border:1.5px solid var(--ink); border-radius:3px; margin-top:2px; }
+  .notes .line { height:26px; }
+  footer { margin-top:30px; font-size:12px; color:var(--ink-soft); text-align:center; }
+  footer a { color:var(--ink-soft); }
+  @media (max-width:520px) { .sheet { padding:16px; } .fields { grid-template-columns:1fr; } th, td { font-size:11.5px; padding:4px; } }
+
+  @page { size:A4; margin:11mm 12mm; }
+  @media print {
+    :root, :root:not([data-theme="light"]) { --bg:#fff; --panel:#fff; --ink:#000; --ink-soft:#444; --accent:#000; --accent-soft:#666; --line:#999; }
+    body { font-size:11pt; }
+    .wrap { max-width:none; padding:0; }
+    .no-print { display:none !important; }
+    .sheet { border:0; border-radius:0; padding:0; margin:0; }
+    .sheet + .sheet { break-before:page; }
+    th { background:#eee; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .box, table, .check li { break-inside:avoid; }
+    .line { height:8.5mm; }
+    td { height:10mm; }
+    .gegenstand td { height:13mm; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="no-print ui">
+    <a class="back-link" href="../geschichte-planen/">&larr; Geschichte planen</a> &nbsp;·&nbsp; <a class="back-link" href="../deutsch/">Deutsch</a>
+    <div class="intro">
+      <p><strong>Wofür?</strong> Diese Vorlage hilft, die Handlung einer Erzählung <strong>vor</strong> dem Schreiben zu planen und <strong>nach</strong> dem Schreiben auf Logikfehler zu prüfen. Sie passt zu jedem Thema.</p>
+      <p><strong>So geht’s:</strong> Vorderseite in Stichworten ausfüllen (ca. 5 Minuten), dann schreiben. Am Schluss die Rückseite: Gegenstände prüfen und den Logik-Check abhaken. Ausführliche Erklärungen stehen im Guide <a href="../geschichte-planen/">Geschichte planen und Logik prüfen</a>.</p>
+      <p><button class="print-btn ui" onclick="window.print()">Drucken (2 Seiten A4, beidseitig = 1 Blatt)</button></p>
+    </div>
+  </div>
+
+  <section class="sheet">
+    <div class="sheet-head"><h1>Logik-Landkarte</h1><span class="side ui">Vorderseite · vor dem Schreiben</span></div>
+    <div class="fields ui"><div>Titel / Thema<span>&nbsp;</span></div><div>Datum<span>&nbsp;</span></div></div>
+
+    <h2 class="ui">1. Die Handlungskette</h2>
+    <div class="box"><b>Anfang</b><span class="q ui">Wer? Wo? Wann? Was will die Hauptfigur?</span><div class="line"></div><div class="line"></div></div>
+    <div class="link ui">↓ aber dann …</div>
+    <div class="box"><b>Problem</b><span class="q ui">Was kommt dazwischen? Was steht auf dem Spiel?</span><div class="line"></div><div class="line"></div></div>
+    <div class="link ui">↓ deshalb …</div>
+    <div class="box"><b>Steigerung</b><span class="q ui">Was tut die Figur? Warum wird es schwieriger?</span><div class="line"></div><div class="line"></div></div>
+    <div class="link ui">↓ aber dann …</div>
+    <div class="box"><b>Wendung</b><span class="q ui">Was überrascht? Wie merkt es die Figur? Welcher Hinweis kam schon vorher?</span><div class="line"></div><div class="line"></div></div>
+    <div class="link ui">↓ deshalb …</div>
+    <div class="box"><b>Schluss</b><span class="q ui">Wie geht es aus? Was fühlt oder denkt die Figur jetzt? Passt es zum Titel?</span><div class="line"></div><div class="line"></div></div>
+    <p class="hint ui">Lies die Kette laut mit «aber dann» und «deshalb». Passt keines der beiden Wörter? Dann fehlt ein Grund oder ein Schritt.</p>
+
+    <h2 class="ui">2. Wer weiss was?</h2>
+    <table class="ui">
+      <tr><th>Figur</th><th>Weiss was?</th><th>Woher?<small>gesehen, gehört, erfahren …</small></th><th>Tut deshalb was?</th></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+    </table>
+  </section>
+
+  <section class="sheet">
+    <div class="sheet-head"><h1>Logik-Landkarte</h1><span class="side ui">Rückseite · beim und nach dem Schreiben</span></div>
+
+    <h2 class="ui">3. Wo ist der Gegenstand?</h2>
+    <p class="hint ui" style="margin:0 0 6px">Die ein bis zwei Dinge, um die sich alles dreht (Schlüssel, Brief, Handy, Tier …). Wo sind sie in jedem Teil?</p>
+    <table class="ui gegenstand">
+      <tr><th>Gegenstand</th><th>Anfang</th><th>Mitte</th><th>Wendung</th><th>Schluss</th></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+
+    <h2 class="ui">4. Zeitleiste</h2>
+    <p class="hint ui" style="margin:0 0 6px">Die wichtigsten Ereignisse in der richtigen Reihenfolge. Kann jedes Ereignis wirklich erst nach dem vorherigen passieren?</p>
+    <table class="ui">
+      <tr><th style="width:8%">#</th><th>Was passiert?</th><th style="width:26%">Ort</th></tr>
+      <tr><td>1</td><td></td><td></td></tr>
+      <tr><td>2</td><td></td><td></td></tr>
+      <tr><td>3</td><td></td><td></td></tr>
+      <tr><td>4</td><td></td><td></td></tr>
+      <tr><td>5</td><td></td><td></td></tr>
+    </table>
+
+    <h2 class="ui">5. Logik-Check nach dem Schreiben</h2>
+    <ul class="check ui">
+      <li><span><b>Grund:</b> Jede Figur hat einen erkennbaren Grund für das, was sie tut.</span></li>
+      <li><span><b>Reaktion:</b> Jede Figur reagiert so, wie es ein echter Mensch täte.</span></li>
+      <li><span><b>Wissen:</b> Der Text zeigt, woher jemand etwas weiss.</span></li>
+      <li><span><b>Gegenstand:</b> Nichts verschwindet oder taucht auf, ohne dass es erklärt wird.</span></li>
+      <li><span><b>Zeit und Ort:</b> Reihenfolge, Dauer und Wege sind möglich.</span></li>
+      <li><span><b>Schluss:</b> Das Ende folgt aus der Geschichte und passt zum Titel.</span></li>
+    </ul>
+
+    <h2 class="ui">Notizen: Was muss ich noch ändern?</h2>
+    <div class="notes"><div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div></div>
+  </section>
+
+  <footer class="no-print ui">gymi-prep · <a href="../geschichte-planen/">Geschichte planen</a> · <a href="../deutsch/">Deutsch</a></footer>
+</div>
+</body>
+</html>
